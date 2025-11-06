@@ -1,4 +1,330 @@
+/**************************************************************************
+ * Copyright(C),2025,BNE
+ * 模块名称:   动画系统完整示例
+ * 文件名:     AllAnimationExample.qml
+ * 模块功能:   演示Qt Quick动画系统的各种功能和用法
+ * 创建者:     zhangyu
+ * 创建日期:   2025-11-06
+ * 版本号:     V1.0.0
+ ***************************************************************************/
+
 import QtQuick
+import QtQuick.Controls
+import QtQuick.Layouts
+
+ApplicationWindow {
+    id: rootWindow
+    
+    // 窗口属性
+    visible: true
+    width: 1200
+    height: 800
+    title: qsTr("第七章：动画系统完整示例")
+    
+    // 标签页切换
+    TabBar {
+        id: tabBar
+        
+        anchors {
+            top: parent.top
+            left: parent.left
+            right: parent.right
+        }
+        
+        TabButton { text: "7.1 属性动画" }
+        TabButton { text: "7.2 Behavior" }
+        TabButton { text: "7.3 顺序动画" }
+        TabButton { text: "7.4 并行动画" }
+        TabButton { text: "7.5 动画对比" }
+        TabButton { text: "7.6 路径动画" }
+        TabButton { text: "7.7 综合案例" }
+    }
+    
+    StackLayout {
+        anchors {
+            top: tabBar.bottom
+            left: parent.left
+            right: parent.right
+            bottom: parent.bottom
+        }
+        currentIndex: tabBar.currentIndex
+        
+        // 7.1 属性动画
+        PropertyAnimationPage { }
+        
+        // 7.2 Behavior
+        BehaviorAnimationPage { }
+        
+        // 7.3 顺序动画
+        SequentialAnimationPage { }
+        
+        // 7.4 并行动画
+        ParallelAnimationPage { }
+        
+        // 7.5 动画对比
+        AnimationComparisonPage { }
+        
+        // 7.6 路径动画
+        PathAnimationPage { }
+        
+        // 7.7 综合案例
+        ComprehensivePage { }
+    }
+    
+    // 属性动画页面组件
+    component PropertyAnimationPage: Item {
+        Rectangle {
+            anchors.fill: parent
+            color: "#f5f5f5"
+            
+            Column {
+                anchors.centerIn: parent
+                spacing: 50
+                
+                // 基本属性动画
+                AnimatedBox {
+                    id: moveBox
+                    
+                    color: "#2196F3"
+                    buttonText: "点击移动"
+                    
+                    PropertyAnimation {
+                        id: moveAnimation
+                        
+                        target: moveBox
+                        property: "x"
+                        from: 0
+                        to: 500
+                        duration: 2000
+                        easing.type: Easing.InOutQuad
+                    }
+                    
+                    onClicked: {
+                        if (moveAnimation.running) {
+                            moveAnimation.stop()
+                            x = 0
+                        } else {
+                            moveAnimation.start()
+                        }
+                    }
+                }
+                
+                // 颜色动画
+                AnimatedBox {
+                    id: colorBox
+                    
+                    color: "#4CAF50"
+                    buttonText: "点击变色"
+                    
+                    ColorAnimation {
+                        id: colorAnimation
+                        
+                        target: colorBox
+                        property: "color"
+                        from: "#4CAF50"
+                        to: "#F44336"
+                        duration: 1000
+                    }
+                    
+                    onClicked: colorAnimation.start()
+                }
+                
+                // 旋转动画
+                AnimatedBox {
+                    id: rotationBox
+                    
+                    color: "#FF9800"
+                    buttonText: "点击旋转"
+                    
+                    RotationAnimation {
+                        id: rotationAnimation
+                        
+                        target: rotationBox
+                        property: "rotation"
+                        from: 0
+                        to: 360
+                        duration: 1000
+                        direction: RotationAnimation.Clockwise
+                    }
+                    
+                    onClicked: rotationAnimation.start()
+                }
+            }
+        }
+    }
+    
+    // Behavior动画页面组件
+    component BehaviorAnimationPage: Item {
+        Rectangle {
+            anchors.fill: parent
+            color: "white"
+            
+            Column {
+                anchors {
+                    fill: parent
+                    margins: 50
+                }
+                spacing: 40
+                
+                Text {
+                    text: "Behavior 动画示例"
+                    
+                    font {
+                        pixelSize: 28
+                        bold: true
+                    }
+                }
+                
+                // 位置行为动画
+                BehaviorFollowBox { }
+                
+                // 大小行为动画
+                BehaviorSizeBox { }
+                
+                // 不透明度行为动画
+                BehaviorOpacityRow { }
+                
+                // 颜色行为动画
+                BehaviorColorBox { }
+            }
+        }
+    }
+    
+    // 顺序动画页面组件
+    component SequentialAnimationPage: Item {
+        Rectangle {
+            anchors.fill: parent
+            color: "#f5f5f5"
+            
+            Rectangle {
+                id: sequentialBox
+                
+                // 尺寸和位置
+                width: 100
+                height: 100
+                x: 50
+                y: 250
+                
+                // 外观
+                color: "#2196F3"
+                radius: 10
+                
+                Text {
+                    anchors.centerIn: parent
+                    text: "点击开始"
+                    color: "white"
+                    
+                    font {
+                        pixelSize: 14
+                    }
+                }
+                
+                SequentialAnimation {
+                    id: sequenceAnimation
+                    
+                    running: false
+                    
+                    PropertyAnimation {
+                        target: sequentialBox
+                        property: "x"
+                        to: 650
+                        duration: 1000
+                        easing.type: Easing.InOutQuad
+                    }
+                    
+                    ColorAnimation {
+                        target: sequentialBox
+                        property: "color"
+                        to: "#4CAF50"
+                        duration: 500
+                    }
+                    
+                    PropertyAnimation {
+                        target: sequentialBox
+                        property: "y"
+                        to: 450
+                        duration: 1000
+                        easing.type: Easing.InOutQuad
+                    }
+                    
+                    RotationAnimation {
+                        target: sequentialBox
+                        property: "rotation"
+                        to: 360
+                        duration: 800
+                    }
+                    
+                    PropertyAnimation {
+                        target: sequentialBox
+                        property: "x"
+                        to: 50
+                        duration: 1000
+                        easing.type: Easing.InOutQuad
+                    }
+                    
+                    ParallelAnimation {
+                        ColorAnimation {
+                            target: sequentialBox
+                            property: "color"
+                            to: "#FF9800"
+                            duration: 500
+                        }
+                        
+                        PropertyAnimation {
+                            target: sequentialBox
+                            property: "y"
+                            to: 250
+                            duration: 1000
+                            easing.type: Easing.InOutQuad
+                        }
+                    }
+                    
+                    ParallelAnimation {
+                        PropertyAnimation {
+                            target: sequentialBox
+                            property: "rotation"
+                            to: 0
+                            duration: 500
+                        }
+                        
+                        ColorAnimation {
+                            target: sequentialBox
+                            property: "color"
+                            to: "#2196F3"
+                            duration: 500
+                        }
+                    }
+                    
+                    onFinished: {
+                        console.log("动画完成")
+                    }
+                }
+                
+                MouseArea {
+                    anchors.fill: parent
+                    
+                    onClicked: {
+                        if (!sequenceAnimation.running) {
+                            sequenceAnimation.start()
+                        }
+                    }
+                }
+            }
+            
+            // 控制按钮
+            AnimationControlButtons {
+                anchors {
+                    bottom: parent.bottom
+                    horizontalCenter: parent.horizontalCenter
+                    bottomMargin: 30
+                }
+                
+                animation: sequenceAnimation
+                resetTarget: sequentialBox
+            }
+        }
+    }
+}import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 
