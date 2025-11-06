@@ -1,0 +1,28 @@
+build/
+# 有时会出现CMakeLists.txt.5a76e3d这样的乱码文件
+CMakeLists.txt.*
+# 显式声明一些文件不应该被追踪，用于临时调试
+# 比如 `TestMyButton-no-track.qml` `widgetWIP-no-track.cpp`
+*no-track*
+# *.png
+*.zip
+bin/*
+*.a
+*.exe
+*.dll
+bin/test/*
+bin/test/qml/tst_*.qml
+bin/*.exe
+lib/*
+bin/*.a
+/bin/*
+*.a
+*.exe
+*.dll
+bin/test/*
+bin/test/qml/tst_*.qml
+bin/*.exe
+lib/*
+bin/*.a
+bin
+CMakeLists.txt.user.*

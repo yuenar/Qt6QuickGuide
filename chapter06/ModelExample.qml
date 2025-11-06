@@ -180,17 +180,17 @@ Window {
                 font.pixelSize: 14
                 color: "#4CAF50"
             }
-            
-            function getCompletedCount() {
-                var count = 0
-                for (var i = 0; i < taskModel.count; i++) {
-                    if (taskModel.get(i).completed) {
-                        count++
-                    }
-                }
-                return count
+        }
+    }
+    
+    function getCompletedCount() {
+        var count = 0
+        for (var i = 0; i < taskModel.count; i++) {
+            if (taskModel.get(i).completed) {
+                count++
             }
         }
+        return count
     }
     
     function addTask() {

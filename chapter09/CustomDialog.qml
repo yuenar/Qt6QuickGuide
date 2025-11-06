@@ -18,6 +18,7 @@ Item {
     // 覆盖整个父窗口
     anchors.fill: parent
     z: 1000
+    visible: root.dialogVisible
     
     // 背景遮罩
     Rectangle {
@@ -34,39 +35,44 @@ Item {
         MouseArea {
             anchors.fill: parent
             onClicked: {
-                if (root.showCancel) {
-                    root.dialogVisible = false
-                    root.cancelled()
-                }
+                // 点击背景不做任何操作，避免误触
             }
         }
     }
     
     // 对话框主体
-    Rectangle {
-        id: dialog
-        
-        width: 400
-        height: 200
-        anchors.centerIn: parent
-        color: "white"
-        radius: 12
-        
-        scale: root.dialogVisible ? 1 : 0.8
-        opacity: root.dialogVisible ? 1 : 0
-        
-        Behavior on scale {
-            NumberAnimation {
-                duration: 200
-                easing.type: Easing.OutBack
+        Rectangle {
+            id: dialog
+            
+            width: 400
+            height: 200
+            anchors.centerIn: parent
+            color: "white"
+            radius: 12
+            
+            scale: root.dialogVisible ? 1 : 0.8
+            opacity: root.dialogVisible ? 1 : 0
+            
+            Behavior on scale {
+                NumberAnimation {
+                    duration: 200
+                    easing.type: Easing.OutBack
+                }
             }
-        }
-        
-        Behavior on opacity {
-            NumberAnimation {
-                duration: 200
+            
+            Behavior on opacity {
+                NumberAnimation {
+                    duration: 200
+                }
             }
-        }
+            
+            // 阻止点击事件传播到背景
+            MouseArea {
+                anchors.fill: parent
+                onClicked: {
+                    // 阻止事件传播
+                }
+            }
         
         // 阴影效果
         Rectangle {
@@ -129,6 +135,8 @@ Item {
                             root.dialogVisible = false
                             root.cancelled()
                         }
+                        // 阻止事件传播到背景
+                        propagateComposedEvents: false
                     }
                 }
                 
@@ -152,6 +160,8 @@ Item {
                             root.dialogVisible = false
                             root.confirmed()
                         }
+                        // 阻止事件传播到背景
+                        propagateComposedEvents: false
                     }
                 }
             }
