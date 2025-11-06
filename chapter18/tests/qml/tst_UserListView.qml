@@ -88,10 +88,9 @@ TestCase {
     function test_user_removal() {
         testModel.addUser("待删除用户", "delete@example.com")
 
-        var signalSpy = SignalSpy {
-            target: userListView
-            signalName: "testUserRemoved"
-        }
+        var signalSpy = createTemporaryObject(signalSpyComponent, testCase);
+        signalSpy.target = userListView;
+        signalSpy.signalName = "testUserRemoved";
 
         // 模拟点击删除按钮
         var removeButton = findChild(userListView, "//Button[text='删除']")
@@ -104,10 +103,9 @@ TestCase {
     function test_double_click_selection() {
         testModel.addUser("双击测试用户", "doubleclick@example.com")
 
-        var signalSpy = SignalSpy {
-            target: userListView
-            signalName: "testUserSelected"
-        }
+        var signalSpy = createTemporaryObject(signalSpyComponent, testCase);
+        signalSpy.target = userListView;
+        signalSpy.signalName = "testUserSelected";
 
         // 模拟双击列表项
         var delegate = findChild(userListView, "//Rectangle[1]")

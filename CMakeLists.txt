@@ -5,13 +5,22 @@ project(QtQuickGuide VERSION 1.0.0 LANGUAGES CXX)
 # 设置C++标准
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
-
+#多核编译
+if(NOT DEFINED CMAKE_BUILD_PARALLEL_LEVEL)
+    include(ProcessorCount)
+    ProcessorCount(N)
+    if(N GREATER 0)
+        set(CMAKE_BUILD_PARALLEL_LEVEL ${N})
+    endif()
+endif()
 # 查找Qt6包
 find_package(Qt6  REQUIRED COMPONENTS Core Quick QuickControls2 Widgets Qml)
 
 # 启用Qt的自动处理
 qt_standard_project_setup()
 
+
+set(QT_NO_PRIVATE_MODULE_WARNING ON)
 # 设置Qt Quick编译器
 qt_policy(SET QTP0001 NEW)
 

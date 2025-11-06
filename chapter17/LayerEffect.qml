@@ -440,6 +440,5 @@ ApplicationWindow {
         anchors.bottomMargin: 30
         color: "#7f8c8d"
         font.pixelSize: 14
-        anchors.horizontalCenter: parent.horizontalCenter
     }
 }

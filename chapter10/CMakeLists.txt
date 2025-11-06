@@ -38,16 +38,30 @@ target_link_libraries(InputControlsExample PRIVATE Qt6::Core Qt6::Quick Qt6::Qui
 
 # 新增：Button 示例
 qt_add_executable(ButtonExample
-    ButtonExample.qml
+    button_example.cpp
     MANUAL_FINALIZATION
+)
+
+qt_add_qml_module(ButtonExample
+    URI Chapter10.Button
+    VERSION 1.0
+    QML_FILES
+        ButtonExample.qml
 )
 
 target_link_libraries(ButtonExample PRIVATE Qt6::Core Qt6::Quick Qt6::QuickControls2)
 
 # 新增：CheckBox 示例
 qt_add_executable(CheckBoxExample
-    CheckBoxExample.qml
+    checkbox_example.cpp
     MANUAL_FINALIZATION
+)
+
+qt_add_qml_module(CheckBoxExample
+    URI Chapter10.CheckBox
+    VERSION 1.0
+    QML_FILES
+        CheckBoxExample.qml
 )
 
 target_link_libraries(CheckBoxExample PRIVATE Qt6::Core Qt6::Quick Qt6::QuickControls2)

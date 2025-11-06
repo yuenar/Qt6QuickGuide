@@ -1,11 +1,28 @@
 # C++ 单元测试
-add_executable(tst_usermodel cpp/tst_usermodel.cpp src/usermodel.cpp)
-add_executable(tst_viewmodel cpp/tst_viewmodel.cpp src/viewmodel.cpp src/usermodel.cpp src/asyncservice.cpp)
+add_executable(tst_usermodel 
+    cpp/tst_usermodel.cpp 
+    src/usermodel.cpp
+    ../include/usermodel.h
+)
+
+add_executable(tst_viewmodel 
+    cpp/tst_viewmodel.cpp 
+    src/viewmodel.cpp 
+    src/usermodel.cpp 
+    src/asyncservice.cpp
+    ../include/viewmodel.h
+    ../include/usermodel.h
+    ../include/asyncservice.h
+)
 
 target_include_directories(tst_usermodel PRIVATE ../include)
 target_include_directories(tst_viewmodel PRIVATE ../include)
 
-target_link_libraries(tst_usermodel PRIVATE Qt6::Core Qt6::Test )
+# 启用 MOC 自动处理
+set_target_properties(tst_usermodel PROPERTIES AUTOMOC ON)
+set_target_properties(tst_viewmodel PROPERTIES AUTOMOC ON)
+
+target_link_libraries(tst_usermodel PRIVATE Qt6::Core Qt6::Test)
 target_link_libraries(tst_viewmodel PRIVATE Qt6::Core Qt6::Test Qt6::Concurrent)
 
 # QML 单元测试
@@ -14,7 +31,10 @@ qt_add_executable(tst_qml
     MANUAL_FINALIZATION
 )
 
-target_link_libraries(tst_qml PRIVATE Qt6::Core Qt6::Test  Qt6::QuickTest)
+# 设置 QUICK_TEST_SOURCE_DIR 宏
+target_compile_definitions(tst_qml PRIVATE QUICK_TEST_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
+
+target_link_libraries(tst_qml PRIVATE Qt6::Core Qt6::QuickTest Qt6::Qml)
 
 # 添加 QML 测试文件
 qt_add_qml_module(tst_qml
@@ -36,3 +56,5 @@ set_tests_properties(tst_usermodel tst_viewmodel tst_qml PROPERTIES
     TIMEOUT 30
     WORKING_DIRECTORY ${CMAKE_CURRENT_BINARY_DIR}
 )
+
+qt_finalize_executable(tst_qml)

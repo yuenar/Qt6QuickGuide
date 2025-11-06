@@ -2,6 +2,7 @@
 #include <QSGGeometry>
 #include <QDateTime>
 #include <QtMath>
+#include <QSGFlatColorMaterial>
 #include <QRandomGenerator>
 
 PerformanceItem::PerformanceItem(QQuickItem *parent)
@@ -132,7 +133,7 @@ QSGNode *PerformanceItem::updatePaintNode(QSGNode *oldNode, UpdatePaintNodeData 
         node->setFlag(QSGNode::OwnsGeometry);
         
         // 使用顶点颜色材质
-        QSGMaterial *material = new QSGVertexColorMaterial;
+        QSGMaterial *material = new QSGFlatColorMaterial;
         node->setMaterial(material);
         node->setFlag(QSGNode::OwnsMaterial);
     } else {
