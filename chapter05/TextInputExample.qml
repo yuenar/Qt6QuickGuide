@@ -1,0 +1,448 @@
+import QtQuick
+import QtQuick.Window
+
+Window {
+    width: 800
+    height: 900
+    visible: true
+    title: qsTr("TextInput 单行文本输入示例")
+    color: "#f5f5f5"
+    
+    Flickable {
+        anchors.fill: parent
+        contentHeight: column.height + 60
+        
+        Column {
+            id: column
+            anchors.left: parent.left
+            anchors.right: parent.right
+            anchors.margins: 30
+            spacing: 30
+            
+            Text {
+                text: "TextInput 单行文本输入示例"
+                font.pixelSize: 28
+                font.bold: true
+                color: "#333"
+            }
+            
+            // 基本文本输入
+            Column {
+                spacing: 15
+                width: parent.width
+                
+                Text {
+                    text: "1. 基本文本输入"
+                    font.pixelSize: 18
+                    font.bold: true
+                    color: "#2196F3"
+                }
+                
+                Rectangle {
+                    width: parent.width
+                    height: 60
+                    color: "white"
+                    border.color: basicInput.activeFocus ? "#2196F3" : "#e0e0e0"
+                    border.width: 2
+                    radius: 8
+                    
+                    Row {
+                        anchors.fill: parent
+                        anchors.margins: 15
+                        spacing: 10
+                        
+                        Text {
+                            text: "姓名:"
+                            anchors.verticalCenter: parent.verticalCenter
+                            font.pixelSize: 16
+                            color: "#666"
+                            width: 60
+                        }
+                        
+                        TextInput {
+                            id: basicInput
+                            width: parent.width - 80
+                            height: parent.height
+                            font.pixelSize: 16
+                            verticalAlignment: TextInput.AlignVCenter
+                            color: "#333"
+                            
+                            Text {
+                                text: "请输入您的姓名..."
+                                color: "#999"
+                                font.pixelSize: 16
+                                anchors.verticalCenter: parent.verticalCenter
+                                visible: parent.text.length === 0 && !parent.activeFocus
+                            }
+                        }
+                    }
+                }
+                
+                Text {
+                    text: "输入内容: " + basicInput.text
+                    font.pixelSize: 12
+                    color: "#666"
+                }
+            }
+            
+            // 密码输入
+            Column {
+                spacing: 15
+                width: parent.width
+                
+                Text {
+                    text: "2. 密码输入"
+                    font.pixelSize: 18
+                    font.bold: true
+                    color: "#2196F3"
+                }
+                
+                Rectangle {
+                    width: parent.width
+                    height: 60
+                    color: "white"
+                    border.color: passwordInput.activeFocus ? "#2196F3" : "#e0e0e0"
+                    border.width: 2
+                    radius: 8
+                    
+                    Row {
+                        anchors.fill: parent
+                        anchors.margins: 15
+                        spacing: 10
+                        
+                        Text {
+                            text: "密码:"
+                            anchors.verticalCenter: parent.verticalCenter
+                            font.pixelSize: 16
+                            color: "#666"
+                            width: 60
+                        }
+                        
+                        TextInput {
+                            id: passwordInput
+                            width: parent.width - 120
+                            height: parent.height
+                            font.pixelSize: 16
+                            echoMode: showPassword ? TextInput.Normal : TextInput.Password
+                            verticalAlignment: TextInput.AlignVCenter
+                            color: "#333"
+                            
+                            property bool showPassword: false
+                            
+                            Text {
+                                text: "请输入密码..."
+                                color: "#999"
+                                font.pixelSize: 16
+                                anchors.verticalCenter: parent.verticalCenter
+                                visible: parent.text.length === 0 && !parent.activeFocus
+                            }
+                        }
+                        
+                        Rectangle {
+                            width: 40
+                            height: 40
+                            color: "transparent"
+                            anchors.verticalCenter: parent.verticalCenter
+                            
+                            Text {
+                                text: passwordInput.showPassword ? "🙈" : "👁"
+                                anchors.centerIn: parent
+                                font.pixelSize: 20
+                            }
+                            
+                            MouseArea {
+                                anchors.fill: parent
+                                onClicked: {
+                                    passwordInput.showPassword = !passwordInput.showPassword
+                                }
+                            }
+                        }
+                    }
+                }
+                
+                Text {
+                    text: "密码长度: " + passwordInput.text.length + " 字符"
+                    font.pixelSize: 12
+                    color: "#666"
+                }
+            }
+            
+            // 数字输入
+            Column {
+                spacing: 15
+                width: parent.width
+                
+                Text {
+                    text: "3. 数字输入验证"
+                    font.pixelSize: 18
+                    font.bold: true
+                    color: "#2196F3"
+                }
+                
+                Rectangle {
+                    width: parent.width
+                    height: 60
+                    color: "white"
+                    border.color: numberInput.activeFocus ? "#2196F3" : "#e0e0e0"
+                    border.width: 2
+                    radius: 8
+                    
+                    Row {
+                        anchors.fill: parent
+                        anchors.margins: 15
+                        spacing: 10
+                        
+                        Text {
+                            text: "年龄:"
+                            anchors.verticalCenter: parent.verticalCenter
+                            font.pixelSize: 16
+                            color: "#666"
+                            width: 60
+                        }
+                        
+                        TextInput {
+                            id: numberInput
+                            width: parent.width - 140
+                            height: parent.height
+                            font.pixelSize: 16
+                            validator: IntValidator { bottom: 0; top: 150 }
+                            verticalAlignment: TextInput.AlignVCenter
+                            color: "#333"
+                            
+                            Text {
+                                text: "请输入年龄 (0-150)"
+                                color: "#999"
+                                font.pixelSize: 16
+                                anchors.verticalCenter: parent.verticalCenter
+                                visible: parent.text.length === 0 && !parent.activeFocus
+                            }
+                        }
+                        
+                        Text {
+                            text: numberInput.acceptableInput ? "✓" : "✗"
+                            color: numberInput.acceptableInput ? "#4CAF50" : "#F44336"
+                            font.pixelSize: 24
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: numberInput.text.length > 0
+                        }
+                    }
+                }
+                
+                Text {
+                    text: "有效输入: " + (numberInput.acceptableInput ? "是" : "否")
+                    font.pixelSize: 12
+                    color: numberInput.acceptableInput ? "#4CAF50" : "#F44336"
+                }
+            }
+            
+            // Email 验证
+            Column {
+                spacing: 15
+                width: parent.width
+                
+                Text {
+                    text: "4. Email 地址验证"
+                    font.pixelSize: 18
+                    font.bold: true
+                    color: "#2196F3"
+                }
+                
+                Rectangle {
+                    width: parent.width
+                    height: 60
+                    color: "white"
+                    border.color: emailInput.activeFocus ? "#2196F3" : "#e0e0e0"
+                    border.width: 2
+                    radius: 8
+                    
+                    Row {
+                        anchors.fill: parent
+                        anchors.margins: 15
+                        spacing: 10
+                        
+                        Text {
+                            text: "邮箱:"
+                            anchors.verticalCenter: parent.verticalCenter
+                            font.pixelSize: 16
+                            color: "#666"
+                            width: 60
+                        }
+                        
+                        TextInput {
+                            id: emailInput
+                            width: parent.width - 140
+                            height: parent.height
+                            font.pixelSize: 16
+                            validator: RegularExpressionValidator {
+                                regularExpression: /^[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}$/
+                            }
+                            verticalAlignment: TextInput.AlignVCenter
+                            color: "#333"
+                            
+                            Text {
+                                text: "example@domain.com"
+                                color: "#999"
+                                font.pixelSize: 16
+                                anchors.verticalCenter: parent.verticalCenter
+                                visible: parent.text.length === 0 && !parent.activeFocus
+                            }
+                        }
+                        
+                        Text {
+                            text: emailInput.acceptableInput ? "✓" : "✗"
+                            color: emailInput.acceptableInput ? "#4CAF50" : "#F44336"
+                            font.pixelSize: 24
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: emailInput.text.length > 0
+                        }
+                    }
+                }
+                
+                Text {
+                    text: "邮箱格式: " + (emailInput.acceptableInput ? "正确" : "错误")
+                    font.pixelSize: 12
+                    color: emailInput.acceptableInput ? "#4CAF50" : "#F44336"
+                }
+            }
+            
+            // 字符限制
+            Column {
+                spacing: 15
+                width: parent.width
+                
+                Text {
+                    text: "5. 字符长度限制"
+                    font.pixelSize: 18
+                    font.bold: true
+                    color: "#2196F3"
+                }
+                
+                Rectangle {
+                    width: parent.width
+                    height: 60
+                    color: "white"
+                    border.color: limitedInput.activeFocus ? "#2196F3" : "#e0e0e0"
+                    border.width: 2
+                    radius: 8
+                    
+                    Row {
+                        anchors.fill: parent
+                        anchors.margins: 15
+                        spacing: 10
+                        
+                        Text {
+                            text: "简介:"
+                            anchors.verticalCenter: parent.verticalCenter
+                            font.pixelSize: 16
+                            color: "#666"
+                            width: 60
+                        }
+                        
+                        TextInput {
+                            id: limitedInput
+                            width: parent.width - 140
+                            height: parent.height
+                            font.pixelSize: 16
+                            maximumLength: 50
+                            verticalAlignment: TextInput.AlignVCenter
+                            color: "#333"
+                            
+                            Text {
+                                text: "最多50个字符..."
+                                color: "#999"
+                                font.pixelSize: 16
+                                anchors.verticalCenter: parent.verticalCenter
+                                visible: parent.text.length === 0 && !parent.activeFocus
+                            }
+                        }
+                        
+                        Text {
+                            text: limitedInput.text.length + "/50"
+                            color: limitedInput.text.length >= 50 ? "#F44336" : "#666"
+                            font.pixelSize: 14
+                            anchors.verticalCenter: parent.verticalCenter
+                        }
+                    }
+                }
+                
+                Rectangle {
+                    width: parent.width
+                    height: 8
+                    color: "#e0e0e0"
+                    radius: 4
+                    
+                    Rectangle {
+                        width: parent.width * (limitedInput.text.length / 50)
+                        height: parent.height
+                        color: limitedInput.text.length >= 50 ? "#F44336" : 
+                               limitedInput.text.length >= 40 ? "#FF9800" : "#4CAF50"
+                        radius: parent.radius
+                        
+                        Behavior on width {
+                            NumberAnimation { duration: 200 }
+                        }
+                    }
+                }
+            }
+            
+            // 表单汇总
+            Rectangle {
+                width: parent.width
+                height: 200
+                color: "white"
+                border.color: "#e0e0e0"
+                border.width: 1
+                radius: 8
+                
+                Column {
+                    anchors.fill: parent
+                    anchors.margins: 20
+                    spacing: 15
+                    
+                    Text {
+                        text: "表单汇总"
+                        font.pixelSize: 18
+                        font.bold: true
+                        color: "#333"
+                    }
+                    
+                    Text {
+                        text: "姓名: " + basicInput.text
+                        font.pixelSize: 14
+                        color: "#666"
+                        width: parent.width
+                        wrapMode: Text.WordWrap
+                    }
+                    
+                    Text {
+                        text: "密码: " + (passwordInput.text.length > 0 ? "•".repeat(passwordInput.text.length) : "未设置")
+                        font.pixelSize: 14
+                        color: "#666"
+                    }
+                    
+                    Text {
+                        text: "年龄: " + numberInput.text + (numberInput.acceptableInput ? " ✓" : " ✗")
+                        font.pixelSize: 14
+                        color: numberInput.acceptableInput ? "#4CAF50" : "#F44336"
+                    }
+                    
+                    Text {
+                        text: "邮箱: " + emailInput.text + (emailInput.acceptableInput ? " ✓" : " ✗")
+                        font.pixelSize: 14
+                        color: emailInput.acceptableInput ? "#4CAF50" : "#F44336"
+                        width: parent.width
+                        wrapMode: Text.WordWrap
+                    }
+                    
+                    Text {
+                        text: "简介: " + limitedInput.text
+                        font.pixelSize: 14
+                        color: "#666"
+                        width: parent.width
+                        wrapMode: Text.WordWrap
+                    }
+                }
+            }
+        }
+    }
+}
