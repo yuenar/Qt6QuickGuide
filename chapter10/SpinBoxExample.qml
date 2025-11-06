@@ -1,16 +1,17 @@
 import QtQuick
-import QtQuick.Controls
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 ApplicationWindow {
     visible: true
     width: 500
-    height: 600
+    height: 800
     title: "数字选择器和下拉框"
     
     ScrollView {
         anchors.fill: parent
         contentWidth: availableWidth
+        contentHeight: availableHeight
         
         ColumnLayout {
             width: parent.width
@@ -313,74 +314,41 @@ ApplicationWindow {
                         }
                         
                         ComboBox {
+                            id: statusComboBox
                             model: ["在线", "忙碌", "离开", "隐身"]
                             currentIndex: 0
                             Layout.preferredWidth: 200
                             
+                            onCurrentTextChanged: {
+                                console.log("状态切换到:", currentText)
+                            }
+                            
                             background: Rectangle {
                                 implicitWidth: 120
                                 implicitHeight: 40
-                                border.color: parent.pressed ? "#2196F3" : "#CCCCCC"
-                                border.width: parent.visualFocus ? 2 : 1
+                                border.color: statusComboBox.pressed ? "#2196F3" : "#CCCCCC"
+                                border.width: statusComboBox.visualFocus ? 2 : 1
                                 radius: 6
                                 color: "#FFFFFF"
                             }
                             
                             contentItem: Text {
                                 leftPadding: 10
-                                rightPadding: parent.indicator.width + 10
+                                rightPadding: 30
                                 
-                                text: parent.displayText
-                                font: parent.font
+                                text: statusComboBox.displayText
+                                font: statusComboBox.font
                                 color: "#000000"
                                 verticalAlignment: Text.AlignVCenter
                                 elide: Text.ElideRight
                             }
                             
-                            indicator: Canvas {
-                                id: canvas
-                                x: parent.width - width - 10
-                                y: parent.topPadding + (parent.availableHeight - height) / 2
-                                width: 12
-                                height: 8
-                                contextType: "2d"
-                                
-                                Connections {
-                                    target: parent
-                                    function onPressedChanged() { canvas.requestPaint(); }
-                                }
-                                
-                                onPaint: {
-                                    context.reset();
-                                    context.moveTo(0, 0);
-                                    context.lineTo(width, 0);
-                                    context.lineTo(width / 2, height);
-                                    context.closePath();
-                                    context.fillStyle = parent.pressed ? "#2196F3" : "#666666";
-                                    context.fill();
-                                }
-                            }
-                            
-                            popup: Popup {
-                                y: parent.height - 1
-                                width: parent.width
-                                implicitHeight: contentItem.implicitHeight
-                                padding: 1
-                                
-                                contentItem: ListView {
-                                    clip: true
-                                    implicitHeight: contentHeight
-                                    model: parent.popup.visible ? parent.delegateModel : null
-                                    currentIndex: parent.highlightedIndex
-                                    
-                                    ScrollIndicator.vertical: ScrollIndicator { }
-                                }
-                                
-                                background: Rectangle {
-                                    border.color: "#CCCCCC"
-                                    radius: 6
-                                    color: "#FFFFFF"
-                                }
+                            indicator: Text {
+                                x: statusComboBox.width - width - 10
+                                y: statusComboBox.topPadding + (statusComboBox.availableHeight - height) / 2
+                                text: "▼"
+                                font.pixelSize: 12
+                                color: "#666666"
                             }
                         }
                         

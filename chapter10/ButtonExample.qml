@@ -5,7 +5,7 @@ import QtQuick.Controls.Basic
 ApplicationWindow {
     visible: true
     width: 600
-    height: 500
+    height: 800
     title: "Button 示例"
 
     Column {

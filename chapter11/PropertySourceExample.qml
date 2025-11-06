@@ -3,7 +3,7 @@ import QtQuick.Controls
 
 ApplicationWindow {
     width: 600
-    height: 500
+    height: 700
     visible: true
     title: "属性值源示例"
     color: "white"

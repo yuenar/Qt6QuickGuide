@@ -1,5 +1,4 @@
 // WorkerScript 后台计算脚本
-.pragma library
 
 function fibonacci(n) {
     if (n <= 1) return n;
@@ -7,7 +6,7 @@ function fibonacci(n) {
 }
 
 // WorkerScript 消息处理函数
-function calculateFibonacci(message) {
+WorkerScript.onMessage = function(message) {
     var result = fibonacci(message.n);
-    return { result: result };
+    WorkerScript.sendMessage({ result: result });
 }

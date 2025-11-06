@@ -172,6 +172,7 @@ ApplicationWindow {
                         width: parent.width
                         
                         Column {
+                            id: dateColumn
                             spacing: 10
                             width: parent.width
                             
@@ -182,7 +183,7 @@ ApplicationWindow {
                                 running: true
                                 repeat: true
                                 onTriggered: {
-                                    parent.currentDate = new Date()
+                                    dateColumn.currentDate = new Date()
                                 }
                             }
                             
@@ -200,27 +201,27 @@ ApplicationWindow {
                                     spacing: 5
                                     
                                     Text {
-                                        text: "标准格式: " + Utils.formatDate(parent.currentDate, 'YYYY-MM-DD')
+                                        text: "标准格式: " + Utils.formatDate(dateColumn.currentDate, 'YYYY-MM-DD')
                                         font.pixelSize: 12
                                     }
                                     
                                     Text {
-                                        text: "欧洲格式: " + Utils.formatDate(parent.currentDate, 'DD/MM/YYYY')
+                                        text: "欧洲格式: " + Utils.formatDate(dateColumn.currentDate, 'DD/MM/YYYY')
                                         font.pixelSize: 12
                                     }
                                     
                                     Text {
-                                        text: "时间: " + Utils.formatDate(parent.currentDate, 'HH:MM:SS')
+                                        text: "时间: " + Utils.formatDate(dateColumn.currentDate, 'HH:MM:SS')
                                         font.pixelSize: 12
                                     }
                                     
                                     Text {
-                                        text: "完整: " + Utils.formatDate(parent.currentDate, 'YYYY-MM-DD HH:MM:SS')
+                                        text: "完整: " + Utils.formatDate(dateColumn.currentDate, 'YYYY-MM-DD HH:MM:SS')
                                         font.pixelSize: 12
                                     }
                                     
                                     Text {
-                                        text: "7天后: " + Utils.formatDate(Utils.addDays(parent.currentDate, 7), 'YYYY-MM-DD')
+                                        text: "7天后: " + Utils.formatDate(Utils.addDays(dateColumn.currentDate, 7), 'YYYY-MM-DD')
                                         font.pixelSize: 12
                                     }
                                 }
@@ -246,7 +247,7 @@ ApplicationWindow {
                                 radius: 4
                                 
                                 Text {
-                                    text: parent.randomColor
+                                    text: parent.randomColor || "#000000"
                                     anchors.centerIn: parent
                                     color: "white"
                                     font.bold: true

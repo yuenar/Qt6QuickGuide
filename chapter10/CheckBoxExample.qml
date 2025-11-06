@@ -4,7 +4,7 @@ import QtQuick.Controls
 ApplicationWindow {
     visible: true
     width: 500
-    height: 600
+    height: 800
     title: "复选框和单选按钮"
     
     Column {

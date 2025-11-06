@@ -41,6 +41,8 @@ ApplicationWindow {
                     width: parent.width
                     onClicked: {
                         resultText.text = "计算中..."
+                        progressBar.visible = true
+                        workerScript.running = true
                         worker.sendMessage({ n: fibInput.value })
                     }
                 }

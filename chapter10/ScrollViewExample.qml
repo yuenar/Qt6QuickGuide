@@ -47,6 +47,9 @@ ApplicationWindow {
                         height: 150
                         clip: true
                         
+                        contentWidth: 1000
+                        contentHeight: 300
+                        
                         Rectangle {
                             width: 1000
                             height: 300

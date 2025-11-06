@@ -101,9 +101,10 @@ ApplicationWindow {
                 }
 
                 ListView {
+                    id: signalListView
                     width: parent.width
                     height: 100
-                    model: ListModel {}
+                    model: signalListModel
                     
                     delegate: Text {
                         text: model.display
@@ -122,16 +123,16 @@ ApplicationWindow {
         
         function onDataReady(data, value) {
             signalText.text = "收到 C++ 信号 - 数据: " + data + ", 值: " + value
-            signalListView.model.insert(0, {display: "信号: " + data + " (值: " + value + ")"})
+            signalListModel.insert(0, {display: "信号: " + data + " (值: " + value + ")"})
             
             // 保持列表不超过10项
-            if (signalListView.model.count > 10) {
-                signalListView.model.remove(9)
+            if (signalListModel.count > 10) {
+                signalListModel.remove(9)
             }
         }
     }
 
     ListModel {
-        id: signalListView
+        id: signalListModel
     }
 }
