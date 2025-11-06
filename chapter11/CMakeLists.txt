@@ -12,14 +12,12 @@ qt_standard_project_setup()
 # 属性绑定机制示例
 qt_add_executable(PropertyBindingExample
     property_binding_example.cpp
-    MANUAL_FINALIZATION
 )
 
 qt_add_qml_module(PropertyBindingExample
-    URI Chapter11.PropertyBinding
+    URI PropertyBindingExample
     VERSION 1.0
-    QML_FILES
-        PropertyBindingExample.qml
+    QML_FILES PropertyBindingExample.qml
 )
 
 target_link_libraries(PropertyBindingExample PRIVATE Qt6::Core Qt6::Quick)
@@ -27,14 +25,12 @@ target_link_libraries(PropertyBindingExample PRIVATE Qt6::Core Qt6::Quick)
 # 自定义属性示例
 qt_add_executable(CustomPropertiesExample
     custom_properties_example.cpp
-    MANUAL_FINALIZATION
 )
 
 qt_add_qml_module(CustomPropertiesExample
-    URI Chapter11.CustomProperties
+    URI CustomPropertiesExample
     VERSION 1.0
-    QML_FILES
-        CustomPropertiesExample.qml
+    QML_FILES CustomPropertiesExample.qml
 )
 
 target_link_libraries(CustomPropertiesExample PRIVATE Qt6::Core Qt6::Quick)
@@ -42,14 +38,12 @@ target_link_libraries(CustomPropertiesExample PRIVATE Qt6::Core Qt6::Quick)
 # 属性分组示例
 qt_add_executable(PropertyGroupExample
     property_group_example.cpp
-    MANUAL_FINALIZATION
 )
 
 qt_add_qml_module(PropertyGroupExample
-    URI Chapter11.PropertyGroup
+    URI PropertyGroupExample
     VERSION 1.0
-    QML_FILES
-        PropertyGroupExample.qml
+    QML_FILES PropertyGroupExample.qml
 )
 
 target_link_libraries(PropertyGroupExample PRIVATE Qt6::Core Qt6::Quick)
@@ -57,14 +51,12 @@ target_link_libraries(PropertyGroupExample PRIVATE Qt6::Core Qt6::Quick)
 # 附加属性示例
 qt_add_executable(AttachedPropertiesExample
     attached_properties_example.cpp
-    MANUAL_FINALIZATION
 )
 
 qt_add_qml_module(AttachedPropertiesExample
-    URI Chapter11.AttachedProperties
+    URI AttachedPropertiesExample
     VERSION 1.0
-    QML_FILES
-        AttachedPropertiesExample.qml
+    QML_FILES AttachedPropertiesExample.qml
 )
 
 target_link_libraries(AttachedPropertiesExample PRIVATE Qt6::Core Qt6::Quick)
@@ -72,20 +64,19 @@ target_link_libraries(AttachedPropertiesExample PRIVATE Qt6::Core Qt6::Quick)
 # 属性值源示例
 qt_add_executable(PropertySourceExample
     property_source_example.cpp
-    MANUAL_FINALIZATION
 )
 
 qt_add_qml_module(PropertySourceExample
-    URI Chapter11.PropertySource
+    URI PropertySourceExample
     VERSION 1.0
-    QML_FILES
-        PropertySourceExample.qml
+    QML_FILES PropertySourceExample.qml
 )
 
 target_link_libraries(PropertySourceExample PRIVATE Qt6::Core Qt6::Quick)
 
-qt_finalize_executable(PropertyBindingExample)
-qt_finalize_executable(CustomPropertiesExample)
-qt_finalize_executable(PropertyGroupExample)
-qt_finalize_executable(AttachedPropertiesExample)
-qt_finalize_executable(PropertySourceExample)
+# 设置可执行文件属性
+set_target_properties(PropertyBindingExample CustomPropertiesExample PropertyGroupExample AttachedPropertiesExample PropertySourceExample
+    PROPERTIES
+        WIN32_EXECUTABLE TRUE
+        MACOSX_BUNDLE TRUE
+)
