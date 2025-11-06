@@ -8,13 +8,15 @@ ApplicationWindow {
     visible: true
     title: qsTr("Canvas 画布绘制示例")
     
-    Row {
+    ScrollView {
         anchors.fill: parent
-        anchors.margins: 10
-        spacing: 10
+        
+        Row {
+            anchors.margins: 20
+            spacing: 20
         
         // 左侧：基本绘制
-        Column {
+            Column {
             width: 280
             height: parent.height
             spacing: 10
@@ -31,8 +33,19 @@ ApplicationWindow {
                 width: parent.width
                 height: 200
                 
+                Component.onCompleted: {
+                    // 确保画布在组件完成后立即绘制
+                    requestPaint()
+                }
+                
                 onPaint: {
                     var ctx = getContext("2d")
+                    if (!ctx) {
+                        console.log("无法获取2D上下文")
+                        return
+                    }
+                    
+                    // 清除画布
                     ctx.clearRect(0, 0, width, height)
                     
                     // 绘制矩形
@@ -60,7 +73,7 @@ ApplicationWindow {
                     ctx.stroke()
                     
                     // 绘制文本
-                    ctx.fillStyle = "#FFEAA7"
+                    ctx.fillStyle = "#333333"
                     ctx.font = "16px Arial"
                     ctx.fillText("Canvas 绘制", 10, 140)
                     
@@ -74,19 +87,26 @@ ApplicationWindow {
             }
             
             Row {
-                spacing: 10
+                spacing: 15
+                anchors.horizontalCenter: parent.horizontalCenter
                 
                 Button {
                     text: "重绘"
-                    onClicked: basicCanvas.requestPaint()
+                    onClicked: {
+                        console.log("重绘基本画布")
+                        basicCanvas.requestPaint()
+                    }
                 }
                 
                 Button {
                     text: "清除"
                     onClicked: {
+                        console.log("清除基本画布")
                         var ctx = basicCanvas.getContext("2d")
-                        ctx.clearRect(0, 0, basicCanvas.width, basicCanvas.height)
-                        basicCanvas.requestPaint()
+                        if (ctx) {
+                            ctx.clearRect(0, 0, basicCanvas.width, basicCanvas.height)
+                            basicCanvas.requestPaint()
+                        }
                     }
                 }
             }
@@ -125,15 +145,15 @@ ApplicationWindow {
                     onPositionChanged: {
                         if (parent.drawing && parent.lastPoint) {
                             var ctx = parent.getContext("2d")
-                            ctx.strokeStyle = parent.currentColor
-                            ctx.lineWidth = parent.brushSize
-                            ctx.lineCap = "round"
-                            ctx.lineJoin = "round"
+                                ctx.strokeStyle = parent.currentColor
+                                ctx.lineWidth = parent.brushSize
+                                ctx.lineCap = "round"
+                                ctx.lineJoin = "round"
                             
-                            ctx.beginPath()
+                                ctx.beginPath()
                             ctx.moveTo(parent.lastPoint.x, parent.lastPoint.y)
                             ctx.lineTo(mouseX, mouseY)
-                            ctx.stroke()
+                                ctx.stroke()
                             
                             parent.lastPoint = Qt.point(mouseX, mouseY)
                             parent.requestPaint()
@@ -171,8 +191,8 @@ ApplicationWindow {
                     width: 40
                     height: 30
                     onClicked: {
-                        var ctx = interactiveCanvas.getContext("2d")
-                        ctx.clearRect(0, 0, interactiveCanvas.width, interactiveCanvas.height)
+                        console.log("清除画布")
+                        interactiveCanvas.allPaths = []
                         interactiveCanvas.requestPaint()
                     }
                 }
@@ -194,10 +214,9 @@ ApplicationWindow {
         }
         
         // 中间：图形绘制
-        Column {
-            width: 300
-            height: parent.height
-            spacing: 10
+            Column {
+                width: 340
+                spacing: 15
             
             Text {
                 text: "图形与路径绘制"
@@ -208,11 +227,11 @@ ApplicationWindow {
             
             Canvas {
                 id: shapesCanvas
-                width: parent.width
-                height: 300
+                width: parent.width - 20
+                height: 320
+                anchors.horizontalCenter: parent.horizontalCenter
                 
                 property real animationProgress: 0
-                
                 onPaint: {
                     var ctx = getContext("2d")
                     ctx.clearRect(0, 0, width, height)
@@ -287,6 +306,7 @@ ApplicationWindow {
                 }
                 
                 NumberAnimation {
+                    id: shapeAnimation
                     target: shapesCanvas
                     property: "animationProgress"
                     from: 0
@@ -294,24 +314,47 @@ ApplicationWindow {
                     duration: 3000
                     running: true
                     loops: Animation.Infinite
-                    onValueChanged: shapesCanvas.requestPaint()
+                }
+                
+                Connections {
+                    target: shapesCanvas
+                    function onAnimationProgressChanged() {
+                        shapesCanvas.requestPaint()
+                    }
                 }
             }
             
             Row {
-                spacing: 10
+                spacing: 15
+                anchors.horizontalCenter: parent.horizontalCenter
                 
                 Button {
-                    text: "开始动画"
+                    text: "重置动画"
                     onClicked: {
+                        console.log("重置图形动画")
+                        shapeAnimation.stop()
                         shapesCanvas.animationProgress = 0
                         shapesCanvas.requestPaint()
+                        shapeAnimation.start()
+                    }
+                }
+                
+                Button {
+                    text: "暂停/继续"
+                    onClicked: {
+                        console.log("切换动画状态")
+                        if (shapeAnimation.running) {
+                            shapeAnimation.pause()
+                        } else {
+                            shapeAnimation.resume()
+                        }
                     }
                 }
                 
                 Button {
                     text: "保存图像"
                     onClicked: {
+                        console.log("保存图形画布")
                         shapesCanvas.save("canvas_shapes.png")
                         console.log("图像已保存")
                     }
@@ -320,10 +363,9 @@ ApplicationWindow {
         }
         
         // 右侧：高级效果
-        Column {
-            width: 280
-            height: parent.height
-            spacing: 10
+            Column {
+                width: 320
+                spacing: 15
             
             Text {
                 text: "高级绘制效果"
@@ -334,8 +376,9 @@ ApplicationWindow {
             
             Canvas {
                 id: effectsCanvas
-                width: parent.width
-                height: 300
+                width: parent.width - 20
+                height: 320
+                anchors.horizontalCenter: parent.horizontalCenter
                 
                 property real time: 0
                 
@@ -448,19 +491,22 @@ ApplicationWindow {
             }
             
             Row {
-                spacing: 10
+                spacing: 15
+                anchors.horizontalCenter: parent.horizontalCenter
                 
                 Button {
                     text: "截图"
                     onClicked: {
+                        console.log("保存效果画布")
                         effectsCanvas.save("canvas_effects.png")
                         console.log("效果图已保存")
                     }
                 }
                 
                 Button {
-                    text: "重置"
+                    text: "重置动画"
                     onClicked: {
+                        console.log("重置效果动画")
                         effectsCanvas.time = 0
                         effectsCanvas.requestPaint()
                     }
@@ -497,6 +543,7 @@ ApplicationWindow {
                     }
                 }
             }
+        }
         }
     }
 }

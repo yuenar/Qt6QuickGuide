@@ -364,7 +364,6 @@ ApplicationWindow {
                 source: currentSong.cover
                 width: 48
                 height: 48
-                radius: 4
                 fillMode: Image.PreserveAspectCrop
             }
             

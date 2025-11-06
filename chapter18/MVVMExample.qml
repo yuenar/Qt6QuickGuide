@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Chapter18.MVVM 1.0
+import MVVMExample 1.0
 
 ApplicationWindow {
     id: window

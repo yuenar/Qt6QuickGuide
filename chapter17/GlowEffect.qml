@@ -90,7 +90,7 @@ Item {
                     value: 0.005
                     stepSize: 0.001
                 }
-                Text { text: radiusSlider.value.toFixed(3); anchorslCenter: parent.verticalCenter }
+                Text { text: radiusSlider.value.toFixed(3); anchors.verticalCenter: parent.verticalCenter }
             }
             
             Row {

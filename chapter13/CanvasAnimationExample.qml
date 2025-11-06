@@ -4,7 +4,7 @@ import QtQuick.Controls
 
 ApplicationWindow {
     width: 800
-    height: 600
+    height: 800
     visible: true
     title: qsTr("Canvas 动画示例")
 
@@ -25,11 +25,12 @@ ApplicationWindow {
             title: "基本动画 - 旋转与缩放"
             width: parent.width
 
+            height: 200
+
             Canvas {
                 id: basicAnimationCanvas
-                width: parent.width
-                height: 200
-                
+
+                anchors.fill: parent
                 property real rotationAngle: 0
                 property real scaleFactor: 1.0
                 property real bounceValue: 0
@@ -85,30 +86,30 @@ ApplicationWindow {
                 // 缩放动画
                 SequentialAnimation on scaleFactor {
                     loops: Animation.Infinite
-                    NumberAnimation { 
-                        from: 1.0; to: 1.5; 
-                        duration: 1000; 
-                        easing.type: Easing.InOutQuad 
+                    NumberAnimation {
+                        from: 1.0; to: 1.5;
+                        duration: 1000;
+                        easing.type: Easing.InOutQuad
                     }
-                    NumberAnimation { 
-                        from: 1.5; to: 1.0; 
-                        duration: 1000; 
-                        easing.type: Easing.InOutQuad 
+                    NumberAnimation {
+                        from: 1.5; to: 1.0;
+                        duration: 1000;
+                        easing.type: Easing.InOutQuad
                     }
                 }
                 
                 // 弹跳动画
                 SequentialAnimation on bounceValue {
                     loops: Animation.Infinite
-                    NumberAnimation { 
-                        from: 0; to: -20; 
-                        duration: 500; 
-                        easing.type: Easing.OutQuad 
+                    NumberAnimation {
+                        from: 0; to: -20;
+                        duration: 500;
+                        easing.type: Easing.OutQuad
                     }
-                    NumberAnimation { 
-                        from: -20; to: 0; 
-                        duration: 500; 
-                        easing.type: Easing.InQuad 
+                    NumberAnimation {
+                        from: -20; to: 0;
+                        duration: 500;
+                        easing.type: Easing.InQuad
                     }
                 }
                 
@@ -123,11 +124,11 @@ ApplicationWindow {
         GroupBox {
             title: "粒子系统"
             width: parent.width
+            height: 200
 
             Canvas {
                 id: particleCanvas
-                width: parent.width
-                height: 200
+                anchors.fill: parent
                 
                 property real time: 0
                 
@@ -187,12 +188,12 @@ ApplicationWindow {
         GroupBox {
             title: "波形动画"
             width: parent.width
+            height: 200
 
             Canvas {
                 id: waveCanvas
-                width: parent.width
-                height: 150
-                
+
+                anchors.fill: parent
                 property real time: 0
                 property real amplitude: 20
                 property real frequency: 0.02
@@ -204,10 +205,10 @@ ApplicationWindow {
                     
                     // 绘制多个波形
                     var waves = [
-                        { color: "#2196F3", offset: 0, speed: 0.08 },
-                        { color: "#4CAF50", offset: Math.PI / 2, speed: 0.12 },
-                        { color: "#FF9800", offset: Math.PI, speed: 0.1 }
-                    ]
+                                { color: "#2196F3", offset: 0, speed: 0.08 },
+                                { color: "#4CAF50", offset: Math.PI / 2, speed: 0.12 },
+                                { color: "#FF9800", offset: Math.PI, speed: 0.1 }
+                            ]
                     
                     waves.forEach(function(wave, index) {
                         ctx.strokeStyle = wave.color
@@ -216,8 +217,8 @@ ApplicationWindow {
                         
                         for (var x = 0; x < width; x += 2) {
                             var y = height / 2 + amplitude * Math.sin(
-                                x * frequency + time * wave.speed + wave.offset
-                            )
+                                        x * frequency + time * wave.speed + wave.offset
+                                        )
                             
                             if (x === 0) {
                                 ctx.moveTo(x, y)
