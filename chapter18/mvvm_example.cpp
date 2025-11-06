@@ -6,20 +6,16 @@
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-
     QQmlApplicationEngine engine;
     
-    qmlRegisterType<ViewModel>("Chapter18.MVVM", 1, 0, "ViewModel");
-    qmlRegisterType<UserModel>("Chapter18.MVVM", 1, 0, "UserModel");
+    qmlRegisterType<ViewModel>("MVVMExample", 1, 0, "ViewModel");
+    qmlRegisterType<UserModel>("MVVMExample", 1, 0, "UserModel");
     
-    const QUrl url(QStringLiteral("qrc:/qt/qml/Chapter18/MVVM/MVVMExample.qml"));
-    QObject::connect(&engine, &QQmlApplicationEngine::objectCreated,
-                     &app, [url](QObject *obj, const QUrl &objUrl) {
-        if (!obj && url == objUrl)
-            QCoreApplication::exit(-1);
-    }, Qt::QueuedConnection);
-    
-    engine.load(url);
+    const QUrl url(u"qrc:/qt/qml/MVVMExample/MVVMExample.qml"_qs);
 
+    QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
+                     &app, []() { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
+
+    engine.load(url);
     return app.exec();
 }

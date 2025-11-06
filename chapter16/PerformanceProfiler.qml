@@ -1,7 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
-import Chapter16.Profiler 1.0
+import PerformanceProfiler 1.0
 
 ApplicationWindow {
     id: window

@@ -1,7 +1,7 @@
 import QtQuick 
 import QtQuick.Controls 
 import QtQuick.Layouts 
-import Chapter16.ListView 1.0
+import ListViewOptimization 1.0
 
 ApplicationWindow {
     id: window

@@ -1,20 +1,15 @@
-#include <QGuiApplication>
+#include <QCoreApplication>
 #include <QQmlApplicationEngine>
 
 int main(int argc, char *argv[])
 {
-    QGuiApplication app(argc, argv);
-
+    QCoreApplication app(argc, argv);
     QQmlApplicationEngine engine;
-    
-    const QUrl url(QStringLiteral("qrc:/qt/qml/Chapter16/Binding/BindingOptimization.qml"));
-    QObject::connect(&engine, &QQmlApplicationEngine::objectCreated,
-                     &app, [url](QObject *obj, const QUrl &objUrl) {
-        if (!obj && url == objUrl)
-            QCoreApplication::exit(-1);
-    }, Qt::QueuedConnection);
-    
-    engine.load(url);
+    const QUrl url(u"qrc:/qt/qml/BindingOptimization/BindingOptimization.qml"_qs);
 
+    QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
+                     &app, []() { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
+
+    engine.load(url);
     return app.exec();
 }

@@ -217,9 +217,10 @@ Window {
                     duration: 3000
                     running: true
                     loops: Animation.Infinite
+                    property real value: 0
                 }
                 
-                property real value: 0
+
             }
         }
         

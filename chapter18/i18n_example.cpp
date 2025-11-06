@@ -10,18 +10,19 @@ int main(int argc, char *argv[])
     QTranslator translator;
     const QStringList uiLanguages = QLocale::system().uiLanguages();
     for (const QString &locale : uiLanguages) {
-        const QString baseName = "i18n_" + QLocale(locale).name();
-        if (translator.load(":/i18n/" + baseName)) {
+        const QString baseName = "app_" + QLocale(locale).name();
+        if (translator.load(":/translations/" + baseName)) {
             app.installTranslator(&translator);
             break;
         }
     }
 
     QQmlApplicationEngine engine;
-    engine.load(QUrl(QStringLiteral("qrc:/Chapter18/I18n/I18nExample.qml")));
+    const QUrl url(u"qrc:/qt/qml/I18nExample/I18nExample.qml"_qs);
 
-    if (engine.rootObjects().isEmpty())
-        return -1;
+    QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
+                     &app, []() { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
 
+    engine.load(url);
     return app.exec();
 }

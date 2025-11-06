@@ -1,6 +1,6 @@
 import QtQuick
 import QtQuick.Controls
-import Chapter15.Performance 1.0
+import PerformanceItemExample 1.0
 
 ApplicationWindow {
     id: window

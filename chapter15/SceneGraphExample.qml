@@ -1,6 +1,6 @@
 import QtQuick 
 import QtQuick.Controls 
-import Chapter15.SceneGraph 1.0
+import SceneGraphExample 1.0
 
 ApplicationWindow {
     id: window

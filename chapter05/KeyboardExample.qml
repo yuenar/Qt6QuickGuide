@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Window
+import QtQuick.Controls
 
 Window {
     id: root
@@ -10,7 +11,7 @@ Window {
     color: "#f5f5f5"
     
     // 设置焦点以接收键盘事件
-    focus: true
+    // focus: true
     
     property string lastKey: "无"
     property string keyInfo: ""
@@ -259,6 +260,7 @@ Window {
                             }
                             
                             Rectangle {
+                                id:rec
                                 width: 2
                                 height: 20
                                 color: "#FF9800"
@@ -270,14 +272,14 @@ Window {
                                     running: true
                                     loops: Animation.Infinite
                                     NumberAnimation {
-                                        target: parent
+                                        target: rec
                                         property: "opacity"
                                         from: 1
                                         to: 0
                                         duration: 500
                                     }
                                     NumberAnimation {
-                                        target: parent
+                                        target: rec
                                         property: "opacity"
                                         from: 0
                                         to: 1

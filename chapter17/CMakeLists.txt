@@ -1,4 +1,3 @@
-# 第17章：高级渲染技术
 cmake_minimum_required(VERSION 3.16)
 
 project(Chapter17AdvancedRendering VERSION 1.0.0 LANGUAGES CXX)
@@ -10,154 +9,101 @@ find_package(Qt6 REQUIRED COMPONENTS Core Quick Qml)
 
 qt_standard_project_setup()
 
-# Blur Effects 实战项目
+# Blur Effects 示例
 qt_add_executable(BlurEffects
     blur_effects.cpp
-    MANUAL_FINALIZATION
 )
 
 qt_add_qml_module(BlurEffects
-    URI Chapter17.BlurEffects
+    URI BlurEffects
     VERSION 1.0
-    QML_FILES
-        BlurEffect.qml
+    QML_FILES BlurEffect.qml
 )
 
-target_link_libraries(BlurEffects PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-)
+target_link_libraries(BlurEffects PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
 # ShaderEffect示例
-qt_add_executable(shader_effects
+qt_add_executable(ShaderEffects
     shader_effects.cpp
-    MANUAL_FINALIZATION
 )
 
-qt_add_qml_module(shader_effects
-    URI Chapter17.Shaders
+qt_add_qml_module(ShaderEffects
+    URI ShaderEffects
     VERSION 1.0
-    QML_FILES
-        ShaderEffects.qml
-        WaveEffect.qml
-        GlowEffect.qml
-    RESOURCES
-        shaders/wave.frag
-        shaders/glow.frag
-        shaders/noise.frag
+    QML_FILES ShaderEffects.qml WaveEffect.qml GlowEffect.qml
+    RESOURCES shaders/wave.frag shaders/glow.frag shaders/noise.frag
 )
 
-target_link_libraries(shader_effects PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-)
+target_link_libraries(ShaderEffects PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
 # 粒子系统示例
-qt_add_executable(particle_system
+qt_add_executable(ParticleSystem
     particle_system.cpp
-    MANUAL_FINALIZATION
 )
 
-qt_add_qml_module(particle_system
-    URI Chapter17.Particles
+qt_add_qml_module(ParticleSystem
+    URI ParticleSystem
     VERSION 1.0
-    QML_FILES
-        ParticleSystem.qml
-        FireEffect.qml
-        SnowEffect.qml
+    QML_FILES ParticleSystem.qml FireEffect.qml SnowEffect.qml
 )
 
-target_link_libraries(particle_system PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-)
+target_link_libraries(ParticleSystem PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
-# 3D Effects 实战项目
+# 3D Effects 示例
 qt_add_executable(ThreeDEffects
     three_d_effects.cpp
-    MANUAL_FINALIZATION
 )
 
 qt_add_qml_module(ThreeDEffects
-    URI Chapter17.ThreeDEffects
+    URI ThreeDEffects
     VERSION 1.0
-    QML_FILES
-        ThreeDEffect.qml
+    QML_FILES ThreeDEffect.qml
 )
 
-target_link_libraries(ThreeDEffects PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-)
+target_link_libraries(ThreeDEffects PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
 # 3D变换示例
-qt_add_executable(transform_3d
+qt_add_executable(Transform3D
     transform_3d.cpp
-    MANUAL_FINALIZATION
 )
 
-qt_add_qml_module(transform_3d
-    URI Chapter17.Transform3D
+qt_add_qml_module(Transform3D
+    URI Transform3D
     VERSION 1.0
-    QML_FILES
-        Transform3D.qml
-        CubeExample.qml
-        PerspectiveExample.qml
+    QML_FILES Transform3D.qml CubeExample.qml PerspectiveExample.qml
 )
 
-target_link_libraries(transform_3d PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-)
+target_link_libraries(Transform3D PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
-# Layer Effects 实战项目
+# Layer Effects 示例
 qt_add_executable(LayerEffects
     layer_effects.cpp
-    MANUAL_FINALIZATION
 )
 
 qt_add_qml_module(LayerEffects
-    URI Chapter17.LayerEffects
+    URI LayerEffects
     VERSION 1.0
-    QML_FILES
-        LayerEffect.qml
+    QML_FILES LayerEffect.qml
 )
 
-target_link_libraries(LayerEffects PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-)
+target_link_libraries(LayerEffects PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
 # Layer和混合模式示例
-qt_add_executable(layer_blending
+qt_add_executable(LayerBlending
     layer_blending.cpp
-    MANUAL_FINALIZATION
 )
 
-qt_add_qml_module(layer_blending
-    URI Chapter17.Layers
+qt_add_qml_module(LayerBlending
+    URI LayerBlending
     VERSION 1.0
-    QML_FILES
-        LayerBlending.qml
-        BlendModeExample.qml
+    QML_FILES LayerBlending.qml BlendModeExample.qml
 )
 
-target_link_libraries(layer_blending PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-)
+target_link_libraries(LayerBlending PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
-qt_finalize_executable(BlurEffects)
-qt_finalize_executable(shader_effects)
-qt_finalize_executable(particle_system)
-qt_finalize_executable(ThreeDEffects)
-qt_finalize_executable(transform_3d)
-qt_finalize_executable(LayerEffects)
-qt_finalize_executable(layer_blending)
+# 设置可执行文件属性
+set_target_properties(BlurEffects ShaderEffects ParticleSystem ThreeDEffects Transform3D LayerEffects LayerBlending
+    PROPERTIES
+        WIN32_EXECUTABLE TRUE
+        MACOSX_BUNDLE TRUE
+)

@@ -1,4 +1,3 @@
-# 第16章：性能优化与最佳实践
 cmake_minimum_required(VERSION 3.16)
 
 project(Chapter16Performance VERSION 1.0.0 LANGUAGES CXX)
@@ -11,91 +10,66 @@ find_package(Qt6 REQUIRED COMPONENTS Core Quick Qml)
 qt_standard_project_setup()
 
 # 性能分析工具示例
-qt_add_executable(performance_profiler
+qt_add_executable(PerformanceProfiler
     performance_profiler.cpp
     performancemonitor.h
     performancemonitor.cpp
-    MANUAL_FINALIZATION
 )
 
-qt_add_qml_module(performance_profiler
-    URI Chapter16.Profiler
+qt_add_qml_module(PerformanceProfiler
+    URI PerformanceProfiler
     VERSION 1.0
-    QML_FILES
-        PerformanceProfiler.qml
+    QML_FILES PerformanceProfiler.qml
 )
 
-target_link_libraries(performance_profiler PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-)
+target_link_libraries(PerformanceProfiler PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
 # 属性绑定优化示例
-qt_add_executable(binding_optimization
+qt_add_executable(BindingOptimization
     binding_optimization.cpp
-    MANUAL_FINALIZATION
 )
 
-qt_add_qml_module(binding_optimization
-    URI Chapter16.Binding
+qt_add_qml_module(BindingOptimization
+    URI BindingOptimization
     VERSION 1.0
-    QML_FILES
-        BindingOptimization.qml
-        OptimizedComponent.qml
-        UnoptimizedComponent.qml
+    QML_FILES BindingOptimization.qml OptimizedComponent.qml UnoptimizedComponent.qml
 )
 
-target_link_libraries(binding_optimization PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-)
+target_link_libraries(BindingOptimization PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
 # ListView优化示例
-qt_add_executable(listview_optimization
+qt_add_executable(ListViewOptimization
     listview_optimization.cpp
     optimizedmodel.h
     optimizedmodel.cpp
-    MANUAL_FINALIZATION
 )
 
-qt_add_qml_module(listview_optimization
-    URI Chapter16.ListView
+qt_add_qml_module(ListViewOptimization
+    URI ListViewOptimization
     VERSION 1.0
-    QML_FILES
-        ListViewOptimization.qml
-        OptimizedDelegate.qml
+    QML_FILES ListViewOptimization.qml OptimizedDelegate.qml
 )
 
-target_link_libraries(listview_optimization PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-)
+target_link_libraries(ListViewOptimization PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
 # 对象池模式示例
-qt_add_executable(object_pool_example
+qt_add_executable(ObjectPoolExample
     object_pool_example.cpp
     objectpool.h
     objectpool.cpp
-    MANUAL_FINALIZATION
 )
 
-qt_add_qml_module(object_pool_example
-    URI Chapter16.ObjectPool
+qt_add_qml_module(ObjectPoolExample
+    URI ObjectPoolExample
     VERSION 1.0
-    QML_FILES
-        ObjectPoolExample.qml
+    QML_FILES ObjectPoolExample.qml
 )
 
-target_link_libraries(object_pool_example PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-)
+target_link_libraries(ObjectPoolExample PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
-qt_finalize_executable(performance_profiler)
-qt_finalize_executable(binding_optimization)
-qt_finalize_executable(listview_optimization)
-qt_finalize_executable(object_pool_example)
+# 设置可执行文件属性
+set_target_properties(PerformanceProfiler BindingOptimization ListViewOptimization ObjectPoolExample
+    PROPERTIES
+        WIN32_EXECUTABLE TRUE
+        MACOSX_BUNDLE TRUE
+)
