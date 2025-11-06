@@ -1,7 +1,28 @@
+/**************************************************************************
+ * Copyright(C), 2025, BNE
+ * 模块名称:   Row行布局示例
+ * 文件名:     RowExample.qml
+ * 模块功能:  
+ *          - 展示Row布局的基本用法
+ *          - 演示不同spacing效果
+ *          - 展示RTL布局和动态元素
+ * 创建者:     zhangyu
+ * 创建日期:   2025-11-06
+ * 版本号:     V1.0.0
+ * 说明:      Qt Quick布局教程第4章示例
+ * 历史记录:
+ * 1、修改者:   zhangyu
+ *    修改日期: 2025-11-06
+ *    修改内容: 初版,创建文件
+ ***************************************************************************/
+
 import QtQuick
 import QtQuick.Window
 
 Window {
+    id: root
+    
+    // 窗口属性
     width: 900
     height: 700
     visible: true
@@ -10,195 +31,241 @@ Window {
     
     Flickable {
         anchors.fill: parent
-        contentHeight: column.height + 60
+        contentHeight: mainColumn.height + 60
         
         Column {
-            id: column
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.margins: 30
+            id: mainColumn
+            
+            anchors {
+                left: parent.left
+                right: parent.right
+                margins: 30
+            }
+            
             spacing: 40
             
+            // 标题
             Text {
-                text: "Row 行布局示例"
-                font.pixelSize: 28
-                font.bold: true
+                text: qsTr("Row 行布局示例")
+                font {
+                    pixelSize: 28
+                    bold: true
+                }
                 color: "#333"
             }
             
-            // 基本行布局
+            // 1. 基本行布局
             Column {
-                spacing: 15
                 width: parent.width
+                spacing: 15
                 
                 Text {
-                    text: "1. 基本行布局"
-                    font.pixelSize: 18
-                    font.bold: true
+                    text: qsTr("1. 基本行布局")
+                    font {
+                        pixelSize: 18
+                        bold: true
+                    }
                     color: "#2196F3"
                 }
                 
                 Row {
                     spacing: 10
                     
-                    Rectangle { 
-                        width: 80; height: 60; color: "#2196F3"; radius: 5
-                        Text { text: "1"; anchors.centerIn: parent; color: "white"; font.bold: true }
-                    }
-                    Rectangle { 
-                        width: 80; height: 60; color: "#4CAF50"; radius: 5
-                        Text { text: "2"; anchors.centerIn: parent; color: "white"; font.bold: true }
-                    }
-                    Rectangle { 
-                        width: 80; height: 60; color: "#FF9800"; radius: 5
-                        Text { text: "3"; anchors.centerIn: parent; color: "white"; font.bold: true }
-                    }
-                    Rectangle { 
-                        width: 80; height: 60; color: "#F44336"; radius: 5
-                        Text { text: "4"; anchors.centerIn: parent; color: "white"; font.bold: true }
+                    Repeater {
+                        model: 4
+                        
+                        Rectangle {
+                            width: 80
+                            height: 60
+                            radius: 5
+                            color: {
+                                switch(index) {
+                                    case 0: return "#2196F3"
+                                    case 1: return "#4CAF50"
+                                    case 2: return "#FF9800"
+                                    case 3: return "#F44336"
+                                    default: return "#999"
+                                }
+                            }
+                            
+                            Text {
+                                text: index + 1
+                                anchors.centerIn: parent
+                                color: "white"
+                                font.bold: true
+                            }
+                        }
                     }
                 }
                 
                 Text {
-                    text: "spacing: 10 - 元素间距为10像素"
+                    text: qsTr("spacing: 10 - 元素间距为10像素")
                     font.pixelSize: 12
                     color: "#666"
                 }
             }
             
-            // 自定义间距
+            // 2. 自定义间距
             Column {
-                spacing: 15
                 width: parent.width
+                spacing: 15
                 
                 Text {
-                    text: "2. 自定义间距"
-                    font.pixelSize: 18
-                    font.bold: true
+                    text: qsTr("2. 自定义间距")
+                    font {
+                        pixelSize: 18
+                        bold: true
+                    }
                     color: "#2196F3"
                 }
                 
                 Row {
                     spacing: 30
                     
-                    Rectangle { 
-                        width: 60; height: 60; color: "#9C27B0"; radius: 30
-                        Text { text: "A"; anchors.centerIn: parent; color: "white"; font.bold: true }
-                    }
-                    Rectangle { 
-                        width: 60; height: 60; color: "#9C27B0"; radius: 30
-                        Text { text: "B"; anchors.centerIn: parent; color: "white"; font.bold: true }
-                    }
-                    Rectangle { 
-                        width: 60; height: 60; color: "#9C27B0"; radius: 30
-                        Text { text: "C"; anchors.centerIn: parent; color: "white"; font.bold: true }
+                    Repeater {
+                        model: ["A", "B", "C"]
+                        
+                        Rectangle {
+                            width: 60
+                            height: 60
+                            radius: 30
+                            color: "#9C27B0"
+                            
+                            Text {
+                                text: modelData
+                                anchors.centerIn: parent
+                                color: "white"
+                                font.bold: true
+                            }
+                        }
                     }
                 }
                 
                 Text {
-                    text: "spacing: 30 - 更大的元素间距"
+                    text: qsTr("spacing: 30 - 更大的元素间距")
                     font.pixelSize: 12
                     color: "#666"
                 }
             }
             
-            // 右对齐（RTL布局）
+            // 3. 右对齐布局
             Column {
-                spacing: 15
                 width: parent.width
+                spacing: 15
                 
                 Text {
-                    text: "3. 右对齐布局"
-                    font.pixelSize: 18
-                    font.bold: true
+                    text: qsTr("3. 右对齐布局")
+                    font {
+                        pixelSize: 18
+                        bold: true
+                    }
                     color: "#2196F3"
                 }
                 
                 Rectangle {
                     width: 400
                     height: 80
-                    color: "#f8f9fa"
-                    border.color: "#dee2e6"
-                    border.width: 1
                     radius: 8
+                    color: "#f8f9fa"
+                    border {
+                        color: "#dee2e6"
+                        width: 1
+                    }
                     
                     Row {
-                        anchors.fill: parent
-                 anchors.margins: 15
+                        anchors {
+                            fill: parent
+                            margins: 15
+                        }
                         spacing: 10
                         layoutDirection: Qt.RightToLeft
                         
-                        Rectangle { 
-                            width: 70; height: 50; color: "#00BCD4"; radius: 5
-                            Text { text: "第一"; anchors.centerIn: parent; color: "white"; font.pixelSize: 12 }
-                        }
-                        Rectangle { 
-                            width: 70; height: 50; color: "#00BCD4"; radius: 5
-                            Text { text: "第二"; anchors.centerIn: parent; color: "white"; font.pixelSize: 12 }
-                        }
-                        Rectangle { 
-                            width: 70; height: 50; color: "#00BCD4"; radius: 5
-                            Text { text: "第三"; anchors.centerIn: parent; color: "white"; font.pixelSize: 12 }
+                        Repeater {
+                            model: [qsTr("第一"), qsTr("第二"), qsTr("第三")]
+                            
+                            Rectangle {
+                                width: 70
+                                height: 50
+                                radius: 5
+                                color: "#00BCD4"
+                                
+                                Text {
+                                    text: modelData
+                                    anchors.centerIn: parent
+                                    color: "white"
+                                    font.pixelSize: 12
+                                }
+                            }
                         }
                     }
                 }
                 
                 Text {
-                    text: "layoutDirection: Qt.RightToLeft - 从右到左排列"
+                    text: qsTr("layoutDirection: Qt.RightToLeft - 从右到左排列")
                     font.pixelSize: 12
                     color: "#666"
                 }
             }
             
-            // 不同高度的垂直对齐
+            // 4. 不同高度元素的对齐
             Column {
-                spacing: 15
                 width: parent.width
+                spacing: 15
                 
                 Text {
-                    text: "4. 不同高度元素的对齐"
-                    font.pixelSize: 18
-                    font.bold: true
+                    text: qsTr("4. 不同高度元素的对齐")
+                    font {
+                        pixelSize: 18
+                        bold: true
+                    }
                     color: "#2196F3"
                 }
                 
                 Row {
                     spacing: 15
                     
-                    Rectangle { 
-                        width: 60; height: 40; color: "#E91E63"; radius: 5
-                        Text { text: "短"; anchors.centerIn: parent; color: "white"; font.pixelSize: 12 }
-                    }
-                    Rectangle { 
-                        width: 60; height: 80; color: "#E91E63"; radius: 5
-                        Text { text: "高"; anchors.centerIn: parent; color: "white"; font.pixelSize: 12 }
-                    }
-                    Rectangle { 
-                        width: 60; height: 60; color: "#E91E63"; radius: 5
-                        Text { text: "中"; anchors.centerIn: parent; color: "white"; font.pixelSize: 12 }
-                    }
-                    Rectangle { 
-                        width: 60; height: 100; color: "#E91E63"; radius: 5
-                        Text { text: "很高"; anchors.centerIn: parent; color: "white"; font.pixelSize: 12 }
+                    Repeater {
+                        model: [
+                            { text: qsTr("短"), height: 40 },
+                            { text: qsTr("高"), height: 80 },
+                            { text: qsTr("中"), height: 60 },
+                            { text: qsTr("很高"), height: 100 }
+                        ]
+                        
+                        Rectangle {
+                            width: 60
+                            height: modelData.height
+                            radius: 5
+                            color: "#E91E63"
+                            
+                            Text {
+                                text: modelData.text
+                                anchors.centerIn: parent
+                                color: "white"
+                                font.pixelSize: 12
+                            }
+                        }
                     }
                 }
                 
                 Text {
-                    text: "Row 会自动对齐到顶部，不同高度的元素从顶部开始排列"
+                    text: qsTr("Row 会自动对齐到顶部,不同高度的元素从顶部开始排列")
                     font.pixelSize: 12
                     color: "#666"
                 }
             }
             
-            // 包含不同类型的元素
+            // 5. 混合元素类型
             Column {
-                spacing: 15
                 width: parent.width
+                spacing: 15
                 
                 Text {
-                    text: "5. 混合元素类型"
-                    font.pixelSize: 18
-                    font.bold: true
+                    text: qsTr("5. 混合元素类型")
+                    font {
+                        pixelSize: 18
+                        bold: true
+                    }
                     color: "#2196F3"
                 }
                 
@@ -209,8 +276,8 @@ Window {
                     Rectangle {
                         width: 50
                         height: 50
-                        color: "#673AB7"
                         radius: 25
+                        color: "#673AB7"
                         
                         Text {
                             text: "📱"
@@ -220,7 +287,7 @@ Window {
                     }
                     
                     Text {
-                        text: "带图标的文本内容"
+                        text: qsTr("带图标的文本内容")
                         font.pixelSize: 18
                         anchors.verticalCenter: parent.verticalCenter
                         color: "#333"
@@ -229,11 +296,11 @@ Window {
                     Rectangle {
                         width: 80
                         height: 35
-                        color: "#2196F3"
                         radius: 5
+                        color: "#2196F3"
                         
                         Text {
-                            text: "按钮"
+                            text: qsTr("按钮")
                             anchors.centerIn: parent
                             color: "white"
                             font.bold: true
@@ -241,37 +308,38 @@ Window {
                         
                         MouseArea {
                             anchors.fill: parent
-                            onClicked: {
-                                console.log("按钮被点击")
-                            }
+                            onClicked: console.log("按钮被点击")
                         }
                     }
                 }
                 
                 Text {
-                    text: "Row 可以包含任意类型的元素：Rectangle、Text、Image等"
+                    text: qsTr("Row 可以包含任意类型的元素:Rectangle、Text、Image等")
                     font.pixelSize: 12
                     color: "#666"
                 }
             }
             
-            // 动态添加元素
+            // 6. 动态元素
             Column {
-                spacing: 15
                 width: parent.width
+                spacing: 15
                 
                 Text {
-                    text: "6. 动态元素"
-                    font.pixelSize: 18
-                    font.bold: true
+                    text: qsTr("6. 动态元素")
+                    font {
+                        pixelSize: 18
+                        bold: true
+                    }
                     color: "#2196F3"
                 }
                 
                 Row {
                     id: dynamicRow
-                    spacing: 10
                     
                     property int itemCount: 3
+                    
+                    spacing: 10
                     
                     Repeater {
                         model: dynamicRow.itemCount
@@ -279,8 +347,8 @@ Window {
                         Rectangle {
                             width: 50
                             height: 50
-                            color: "#795548"
                             radius: 5
+                            color: "#795548"
                             
                             Text {
                                 text: index + 1
@@ -298,11 +366,11 @@ Window {
                     Rectangle {
                         width: 60
                         height: 30
-                        color: "#4CAF50"
                         radius: 5
+                        color: "#4CAF50"
                         
                         Text {
-                            text: "添加"
+                            text: qsTr("添加")
                             anchors.centerIn: parent
                             color: "white"
                             font.pixelSize: 12
@@ -321,11 +389,11 @@ Window {
                     Rectangle {
                         width: 60
                         height: 30
-                        color: "#F44336"
                         radius: 5
+                        color: "#F44336"
                         
                         Text {
-                            text: "删除"
+                            text: qsTr("删除")
                             anchors.centerIn: parent
                             color: "white"
                             font.pixelSize: 12
@@ -343,7 +411,7 @@ Window {
                 }
                 
                 Text {
-                    text: "使用 Repeater 可以动态生成 Row 中的元素"
+                    text: qsTr("使用 Repeater 可以动态生成 Row 中的元素")
                     font.pixelSize: 12
                     color: "#666"
                 }

@@ -7,22 +7,24 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 find_package(Qt6 REQUIRED COMPONENTS Core Quick)
 
-qt_standard_project_setup(REQUIRES 6.5)
+qt_standard_project_setup()
 
-qt_add_executable(Chapter07Animation
+# Animation 示例
+qt_add_executable(AnimationExample
     main.cpp
-    chapter07.qrc
-    MANUAL_FINALIZATION
 )
 
-target_link_libraries(Chapter07Animation PRIVATE 
-    Qt6::Core 
-    Qt6::Quick
+qt_add_qml_module(AnimationExample
+    URI AnimationExample
+    VERSION 1.0
+    QML_FILES AllAnimationExample.qml
 )
 
-set_target_properties(Chapter07Animation PROPERTIES
-    WIN32_EXECUTABLE TRUE
-    MACOSX_BUNDLE TRUE
-)
+target_link_libraries(AnimationExample PRIVATE Qt6::Core Qt6::Quick)
 
-qt_finalize_executable(Chapter07Animation)
+# 设置可执行文件属性
+set_target_properties(AnimationExample
+    PROPERTIES
+        WIN32_EXECUTABLE TRUE
+        MACOSX_BUNDLE TRUE
+)

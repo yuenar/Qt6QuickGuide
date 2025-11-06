@@ -15,14 +15,11 @@ int main(int argc, char *argv[])
     // 注册 C++ 对象到 QML 上下文
     engine.rootContext()->setContextProperty("cppBackend", &backend);
 
-    const QUrl url(u"qrc:/Chapter12/CppIntegration/CppIntegrationExample.qml"_qs);
-    
-    QObject::connect(
-        &engine, &QQmlApplicationEngine::objectCreationFailed,
-        &app, []() { QCoreApplication::exit(-1); },
-        Qt::QueuedConnection);
-    
-    engine.load(url);
+    const QUrl url(u"qrc:/qt/qml/CppIntegrationExample/CppIntegrationExample.qml"_qs);
 
+    QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
+                     &app, []() { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
+
+    engine.load(url);
     return app.exec();
 }
