@@ -1,6 +1,6 @@
 import QtQuick
 
-Rectangle {
+Item {
     id: root
     
     // 对话框属性
@@ -9,7 +9,7 @@ Rectangle {
     property string confirmText: "确认"
     property string cancelText: "取消"
     property bool showCancel: true
-    property bool visible: false
+    property bool dialogVisible: false
     
     // 信号
     signal confirmed()
@@ -17,14 +17,13 @@ Rectangle {
     
     // 覆盖整个父窗口
     anchors.fill: parent
-    color: "transparent"
     z: 1000
     
     // 背景遮罩
     Rectangle {
         anchors.fill: parent
         color: "#80000000"
-        opacity: root.visible ? 1 : 0
+        opacity: root.dialogVisible ? 1 : 0
         
         Behavior on opacity {
             NumberAnimation {
@@ -36,7 +35,7 @@ Rectangle {
             anchors.fill: parent
             onClicked: {
                 if (root.showCancel) {
-                    root.visible = false
+                    root.dialogVisible = false
                     root.cancelled()
                 }
             }
@@ -53,8 +52,8 @@ Rectangle {
         color: "white"
         radius: 12
         
-        scale: root.visible ? 1 : 0.8
-        opacity: root.visible ? 1 : 0
+        scale: root.dialogVisible ? 1 : 0.8
+        opacity: root.dialogVisible ? 1 : 0
         
         Behavior on scale {
             NumberAnimation {
@@ -127,7 +126,7 @@ Rectangle {
                     MouseArea {
                         anchors.fill: parent
                         onClicked: {
-                            root.visible = false
+                            root.dialogVisible = false
                             root.cancelled()
                         }
                     }
@@ -150,7 +149,7 @@ Rectangle {
                     MouseArea {
                         anchors.fill: parent
                         onClicked: {
-                            root.visible = false
+                            root.dialogVisible = false
                             root.confirmed()
                         }
                     }

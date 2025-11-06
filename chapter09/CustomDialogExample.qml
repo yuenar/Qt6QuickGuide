@@ -36,7 +36,7 @@ Window {
 
             MouseArea {
                 anchors.fill: parent
-                onClicked: basicDialog.visible = true
+                onClicked: basicDialog.dialogVisible = true
             }
         }
 
@@ -56,7 +56,7 @@ Window {
 
             MouseArea {
                 anchors.fill: parent
-                onClicked: confirmDialog.visible = true
+                onClicked: confirmDialog.dialogVisible = true
             }
         }
 
@@ -76,7 +76,7 @@ Window {
 
             MouseArea {
                 anchors.fill: parent
-                onClicked: warningDialog.visible = true
+                onClicked: warningDialog.dialogVisible = true
             }
         }
 
@@ -96,7 +96,7 @@ Window {
 
             MouseArea {
                 anchors.fill: parent
-                onClicked: deleteDialog.visible = true
+                onClicked: deleteDialog.dialogVisible = true
             }
         }
     }
