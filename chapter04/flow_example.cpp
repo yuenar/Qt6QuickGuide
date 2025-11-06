@@ -6,7 +6,7 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
 
     QQmlApplicationEngine engine;
-    const QUrl url(u"qrc:/Chapter04/Flow/FlowExample.qml"_qs);
+    const QUrl url(QUrl::fromLocalFile("FlowExample.qml"));
     
     QObject::connect(
         &engine, &QQmlApplicationEngine::objectCreationFailed,

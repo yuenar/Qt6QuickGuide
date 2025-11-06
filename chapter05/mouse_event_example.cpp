@@ -6,7 +6,7 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
 
     QQmlApplicationEngine engine;
-    const QUrl url(u"qrc:/Chapter05/MouseEvent/MouseEventExample.qml"_qs);
+    const QUrl url(QUrl::fromLocalFile("MouseEventExample.qml"));
     
     QObject::connect(
         &engine, &QQmlApplicationEngine::objectCreationFailed,
