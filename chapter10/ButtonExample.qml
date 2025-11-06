@@ -1,5 +1,6 @@
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.Basic
 
 ApplicationWindow {
     visible: true
@@ -22,9 +23,10 @@ ApplicationWindow {
         // 带图标的按钮
         Button {
             text: "刷新"
-            icon.source: "refresh.png"
-            icon.color: "transparent"
 
+            // 移除图标，因为图片文件不存在
+            // icon.source: "refresh.png"
+            // icon.color: "transparent"
             onClicked: {
                 console.log("刷新")
             }

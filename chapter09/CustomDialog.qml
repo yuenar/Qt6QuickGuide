@@ -3,127 +3,145 @@ import QtQuick
 Rectangle {
     id: root
     
+    // 对话框属性
     property string title: "标题"
-    property string subtitle: "副标题"
-    property string description: "这是卡片的描述内容"
-    property string image: ""
-    property color cardColor: "white"
-    property bool elevated: true
+    property string message: "消息内容"
+    property string confirmText: "确认"
+    property string cancelText: "取消"
+    property bool showCancel: true
+    property bool visible: false
     
-    signal clicked()
-    signal actionClicked()
+    // 信号
+    signal confirmed()
+    signal cancelled()
     
-    width: 300
-    height: 400
-    color: cardColor
-    radius: 12
+    // 覆盖整个父窗口
+    anchors.fill: parent
+    color: "transparent"
+    z: 1000
     
-    // 阴影效果
-    layer.enabled: elevated
-    layer.effect: ShaderEffect {
-        property real shadowOpacity: 0.3
+    // 背景遮罩
+    Rectangle {
+        anchors.fill: parent
+        color: "#80000000"
+        opacity: root.visible ? 1 : 0
+        
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 200
+            }
+        }
+        
+        MouseArea {
+            anchors.fill: parent
+            onClicked: {
+                if (root.showCancel) {
+                    root.visible = false
+                    root.cancelled()
+                }
+            }
+        }
     }
     
-    Column {
-        anchors.fill: parent
-        spacing: 0
+    // 对话框主体
+    Rectangle {
+        id: dialog
         
-        // 图片区域
-        Rectangle {
-            width: parent.width
-            height: 180
-            color: "#E3F2FD"
-            radius: root.radius
-            
-            Text {
-                text: root.image.length > 0 ? root.image : "🖼️"
-                anchors.centerIn: parent
-                font.pixelSize: 64
-            }
-            
-            // 只有顶部圆角
-            Rectangle {
-                anchors.left: parent.left
-                anchors.right: parent.right
-                anchors.bottom: parent.bottom
-                height: parent.radius
-                color: parent.color
+        width: 400
+        height: 200
+        anchors.centerIn: parent
+        color: "white"
+        radius: 12
+        
+        scale: root.visible ? 1 : 0.8
+        opacity: root.visible ? 1 : 0
+        
+        Behavior on scale {
+            NumberAnimation {
+                duration: 200
+                easing.type: Easing.OutBack
             }
         }
         
-        // 内容区域
+        Behavior on opacity {
+            NumberAnimation {
+                duration: 200
+            }
+        }
+        
+        // 阴影效果
+        Rectangle {
+            anchors.fill: parent
+            anchors.margins: -2
+            color: "#20000000"
+            radius: parent.radius + 2
+            z: -1
+        }
+        
         Column {
-            width: parent.width
-            padding: 20
-            spacing: 10
+            anchors.fill: parent
+            anchors.margins: 20
+            spacing: 20
             
+            // 标题
             Text {
                 text: root.title
-                font.pixelSize: 22
+                font.pixelSize: 20
                 font.bold: true
-                width: parent.width - 40
-                wrapMode: Text.WordWrap
-            }
-            
-            Text {
-                text: root.subtitle
-                font.pixelSize: 14
-                color: "#666"
-                width: parent.width - 40
-                wrapMode: Text.WordWrap
-            }
-            
-            Text {
-                text: root.description
-                font.pixelSize: 14
                 color: "#333"
-                width: parent.width - 40
+                width: parent.width
                 wrapMode: Text.WordWrap
-                maximumLineCount: 3
-                elide: Text.ElideRight
             }
-        }
-        
-        // 操作按钮区域
-        Item {
-            width: parent.width
-            height: 60
             
+            // 消息内容
+            Text {
+                text: root.message
+                font.pixelSize: 16
+                color: "#666"
+                width: parent.width
+                wrapMode: Text.WordWrap
+            }
+            
+            // 按钮区域
             Row {
                 anchors.right: parent.right
-                anchors.verticalCenter: parent.verticalCenter
-                anchors.rightMargin: 20
                 spacing: 10
                 
+                // 取消按钮
                 Rectangle {
                     width: 80
                     height: 36
                     color: "transparent"
-                    border.color: "#2196F3"
-                    border.width: 2
-                    radius: 18
+                    border.color: "#999"
+                    border.width: 1
+                    radius: 6
+                    visible: root.showCancel
                     
                     Text {
-                        text: "取消"
+                        text: root.cancelText
                         anchors.centerIn: parent
-                        color: "#2196F3"
+                        color: "#666"
                         font.pixelSize: 14
                     }
                     
                     MouseArea {
                         anchors.fill: parent
-                        onClicked: root.clicked()
+                        onClicked: {
+                            root.visible = false
+                            root.cancelled()
+                        }
                     }
                 }
                 
+                // 确认按钮
                 Rectangle {
                     width: 80
                     height: 36
                     color: "#2196F3"
-                    radius: 18
+                    radius: 6
                     
                     Text {
-                        text: "操作"
+                        text: root.confirmText
                         anchors.centerIn: parent
                         color: "white"
                         font.pixelSize: 14
@@ -131,32 +149,13 @@ Rectangle {
                     
                     MouseArea {
                         anchors.fill: parent
-                        onClicked: root.actionClicked()
+                        onClicked: {
+                            root.visible = false
+                            root.confirmed()
+                        }
                     }
                 }
             }
-        }
-    }
-    
-    // 鼠标悬停效果
-    MouseArea {
-        anchors.fill: parent
-        hoverEnabled: true
-        propagateComposedEvents: true
-        
-        onEntered: {
-            root.scale = 1.02
-        }
-        
-        onExited: {
-            root.scale = 1.0
-        }
-    }
-    
-    Behavior on scale {
-        NumberAnimation {
-            duration: 200
-            easing.type: Easing.OutQuad
         }
     }
 }
