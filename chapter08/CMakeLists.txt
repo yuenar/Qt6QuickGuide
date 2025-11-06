@@ -11,14 +11,8 @@ qt_standard_project_setup()
 
 qt_add_executable(Chapter08States
     main.cpp
+    chapter08.qrc
     MANUAL_FINALIZATION
-)
-
-qt_add_qml_module(Chapter08States
-    URI Chapter08.States
-    VERSION 1.0
-    QML_FILES
-        StateExample.qml
 )
 
 target_link_libraries(Chapter08States PRIVATE 

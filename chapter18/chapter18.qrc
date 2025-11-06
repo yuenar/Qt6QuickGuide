@@ -1,0 +1,16 @@
+<RCC>
+    <qresource prefix="/">
+        <file>AsyncExample.qml</file>
+        <file>I18nExample.qml</file>
+        <file>MVVMExample.qml</file>
+        <file>SingletonExample.qml</file>
+        <file>TaskView.qml</file>
+        <file>UserListView.qml</file>
+        <file>UserView.qml</file>
+        <file>qml/main.qml</file>
+        <file>qml/UserListView.qml</file>
+        <file>qml/UserView.qml</file>
+        <file>translations/app_en_US.qm</file>
+        <file>translations/app_zh_CN.qm</file>
+    </qresource>
+</RCC>

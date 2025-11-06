@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/">
+        <file>MouseEventExample.qml</file>
+        <file>KeyboardExample.qml</file>
+        <file>TextInputExample.qml</file>
+        <file>TextEditExample.qml</file>
+        <file>DragDropExample.qml</file>
+    </qresource>
+</RCC>

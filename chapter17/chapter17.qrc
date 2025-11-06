@@ -1,0 +1,21 @@
+<RCC>
+    <qresource prefix="/">
+        <file>BlurEffect.qml</file>
+        <file>LayerEffect.qml</file>
+        <file>LayerBlending.qml</file>
+        <file>BlendModeExample.qml</file>
+        <file>ShaderEffects.qml</file>
+        <file>GlowEffect.qml</file>
+        <file>WaveEffect.qml</file>
+        <file>FireEffect.qml</file>
+        <file>SnowEffect.qml</file>
+        <file>ThreeDEffect.qml</file>
+        <file>Transform3D.qml</file>
+        <file>CubeExample.qml</file>
+        <file>PerspectiveExample.qml</file>
+        <file>ParticleSystem.qml</file>
+        <file>shaders/glow.frag</file>
+        <file>shaders/noise.frag</file>
+        <file>shaders/wave.frag</file>
+    </qresource>
+</RCC>

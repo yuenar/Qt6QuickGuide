@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/">
+        <file>ButtonExample.qml</file>
+        <file>ButtonControlsExample.qml</file>
+        <file>CheckBoxExample.qml</file>
+        <file>SliderExample.qml</file>
+        <file>SpinBoxExample.qml</file>
+        <file>TextFieldExample.qml</file>
+        <file>InputControlsExample.qml</file>
+        <file>ScrollViewExample.qml</file>
+    </qresource>
+</RCC>

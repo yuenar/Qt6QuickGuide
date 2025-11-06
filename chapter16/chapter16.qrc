@@ -1,0 +1,11 @@
+<RCC>
+    <qresource prefix="/">
+        <file>BindingOptimization.qml</file>
+        <file>ListViewOptimization.qml</file>
+        <file>ObjectPoolExample.qml</file>
+        <file>OptimizedComponent.qml</file>
+        <file>OptimizedDelegate.qml</file>
+        <file>PerformanceProfiler.qml</file>
+        <file>UnoptimizedComponent.qml</file>
+    </qresource>
+</RCC>

@@ -1,0 +1,12 @@
+<RCC>
+    <qresource prefix="/">
+        <file>ItemExample.qml</file>
+        <file>RectangleExample.qml</file>
+        <file>TextExample.qml</file>
+        <file>ImageExample.qml</file>
+        <file>MouseAreaExample.qml</file>
+        <file>LoaderExample.qml</file>
+        <file>Component1.qml</file>
+        <file>Component2.qml</file>
+    </qresource>
+</RCC>

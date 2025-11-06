@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/">
+        <file>CustomPropertiesExample.qml</file>
+        <file>PropertyBindingExample.qml</file>
+        <file>PropertyGroupExample.qml</file>
+        <file>PropertySourceExample.qml</file>
+        <file>AttachedPropertiesExample.qml</file>
+    </qresource>
+</RCC>

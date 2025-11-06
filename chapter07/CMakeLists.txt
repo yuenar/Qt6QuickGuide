@@ -11,14 +11,8 @@ qt_standard_project_setup(REQUIRES 6.5)
 
 qt_add_executable(Chapter07Animation
     main.cpp
+    chapter07.qrc
     MANUAL_FINALIZATION
-)
-
-qt_add_qml_module(Chapter07Animation
-    URI Chapter07.Animation
-    VERSION 1.0
-    QML_FILES
-        AllAnimationExample.qml
 )
 
 target_link_libraries(Chapter07Animation PRIVATE 

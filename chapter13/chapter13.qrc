@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>CanvasDrawingExample.qml</file>
+        <file>CanvasAdvancedExample.qml</file>
+        <file>CanvasAnimationExample.qml</file>
+    </qresource>
+</RCC>
