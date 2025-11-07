@@ -30,13 +30,14 @@ Item {
     
     function getIconText() {
         var source = iconButton.iconSource
-        if (source.includes("play_small") || source.includes("play_large") || source.includes("play.png")) return "▶"
+        if (source.includes("play")) return "▶"
         if (source.includes("pause")) return "⏸"
         if (source.includes("next")) return "⏭"
         if (source.includes("previous")) return "⏮"
         if (source.includes("shuffle")) return "🔀"
         if (source.includes("repeat")) return "🔁"
         if (source.includes("favorite")) return "♥"
+        if (source.includes("menu")) return "☰"
         if (source.includes("more")) return "⋯"
         if (source.includes("back")) return "←"
         if (source === "") return ""

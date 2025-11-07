@@ -128,7 +128,13 @@ ApplicationWindow {
     }
 
     function next() {
-        var currentIndex = playlist.indexOf(currentSong)
+        var currentIndex = -1
+        for (var i = 0; i < playlist.length; i++) {
+            if (playlist[i].songMid === currentSong.songMid) {
+                currentIndex = i
+                break
+            }
+        }
         var nextIndex = (currentIndex + 1) % playlist.length
         currentSong = playlist[nextIndex]
         apiManager.requestSongInfo(currentSong.songMid)
@@ -136,7 +142,13 @@ ApplicationWindow {
     }
 
     function previous() {
-        var currentIndex = playlist.indexOf(currentSong)
+        var currentIndex = -1
+        for (var i = 0; i < playlist.length; i++) {
+            if (playlist[i].songMid === currentSong.songMid) {
+                currentIndex = i
+                break
+            }
+        }
         var previousIndex = currentIndex > 0 ? currentIndex - 1 : playlist.length - 1
         currentSong = playlist[previousIndex]
         apiManager.requestSongInfo(currentSong.songMid)
@@ -178,7 +190,7 @@ ApplicationWindow {
 
                 Text {
                     anchors.centerIn: parent
-                    text: currentSong.album
+                    text: currentSong ? currentSong.album || "专辑" : "专辑"
                     color: textColor
                     font.pixelSize: 16
                     font.weight: Font.Medium
@@ -186,7 +198,7 @@ ApplicationWindow {
             }
 
             IconButton {
-                iconSource: "qrc:/menu.png"
+                iconSource: "menu"
                 color: textColor
                 width: 24
                 height: 24
@@ -234,7 +246,7 @@ ApplicationWindow {
 
                 // 播放/暂停图标
                 IconButton {
-                    iconSource: isPlaying ? "qrc:/pause_big.png" : "qrc:/play_big.png"
+                    iconSource: isPlaying ? "pause_big" : "play_big"
                     color: textColor
                     iconSize: 48
                     anchors.centerIn: parent
@@ -248,23 +260,33 @@ ApplicationWindow {
                 }
             }
 
-            // 唱针效果
-            Image {
-                source: "qrc:/needle.png" // <-- 再次检查此资源文件是否已加入 .qrc
-                width: 150
-                height: 150
+            // 唱针效果 - 使用简单的矩形替代图片
+            Rectangle {
+                width: 4
+                height: 120
+                color: "#888888"
                 anchors.horizontalCenter: parent.horizontalCenter
                 anchors.top: parent.top
                 anchors.topMargin: 20
                 z: 10
 
-                transformOrigin: Item.TopLeft
+                transformOrigin: Item.Top
 
                 RotationAnimator on rotation {
                     running: true
                     from: isPlaying ? -15 : 0
                     to: isPlaying ? 0 : -15
                     duration: 200
+                }
+                
+                // 唱针头部
+                Rectangle {
+                    width: 12
+                    height: 12
+                    radius: 6
+                    color: "#666666"
+                    anchors.bottom: parent.bottom
+                    anchors.horizontalCenter: parent.horizontalCenter
                 }
             }
 
@@ -276,7 +298,7 @@ ApplicationWindow {
                 spacing: 8
 
                 Text {
-                    text: currentSong.title
+                    text: currentSong ? currentSong.title || "歌曲标题" : "歌曲标题"
                     color: textColor
                     font.pixelSize: 24
                     font.weight: Font.Bold
@@ -284,7 +306,7 @@ ApplicationWindow {
                 }
 
                 Text {
-                    text: currentSong.artist
+                    text: currentSong ? currentSong.artist || "艺术家" : "艺术家"
                     color: secondaryTextColor
                     font.pixelSize: 16
                     anchors.horizontalCenter: parent.horizontalCenter
@@ -343,7 +365,7 @@ ApplicationWindow {
 
                 // 当前时间
                 Text {
-                    text: Qt.formatTime(mediaPlayer.position / 1000, "m:ss")
+                    text: mediaPlayer.position > 0 ? Qt.formatTime(new Date(mediaPlayer.position), "m:ss") : "0:00"
                     color: secondaryTextColor
                     font.pixelSize: 12
                     Layout.alignment: Qt.AlignLeft
@@ -351,9 +373,7 @@ ApplicationWindow {
 
                 // 总时长
                 Text {
-                    text: mediaPlayer.duration > 0 ? Qt.formatTime(
-                                                         mediaPlayer.duration / 1000,
-                                                         "m:ss") : currentSong.duration
+                    text: mediaPlayer.duration > 0 ? Qt.formatTime(new Date(mediaPlayer.duration), "m:ss") : (currentSong ? currentSong.duration || "0:00" : "0:00")
                     color: secondaryTextColor
                     font.pixelSize: 12
                     Layout.alignment: Qt.AlignRight
@@ -372,7 +392,7 @@ ApplicationWindow {
 
             // 随机播放按钮
             IconButton {
-                iconSource: isShuffled ? "qrc:/shuffle_active.png" : "qrc:/shuffle.png"
+                iconSource: "shuffle"
                 color: isShuffled ? primaryColor : secondaryTextColor
                 iconSize: 24
                 onClicked: toggleShuffle()
@@ -380,7 +400,7 @@ ApplicationWindow {
 
             // 上一首
             IconButton {
-                iconSource: "qrc:/previous.png"
+                iconSource: "previous"
                 color: textColor
                 iconSize: 32
                 onClicked: previous()
@@ -388,7 +408,7 @@ ApplicationWindow {
 
             // 播放/暂停大按钮
             IconButton {
-                iconSource: isPlaying ? "qrc:/pause_circle.png" : "qrc:/play_circle.png"
+                iconSource: isPlaying ? "pause_circle" : "play_circle"
                 color: primaryColor
                 iconSize: 64
                 onClicked: {
@@ -401,7 +421,7 @@ ApplicationWindow {
 
             // 下一首
             IconButton {
-                iconSource: "qrc:/next.png"
+                iconSource: "next"
                 color: textColor
                 iconSize: 32
                 onClicked: next()
@@ -409,7 +429,7 @@ ApplicationWindow {
 
             // 循环播放按钮
             IconButton {
-                iconSource: isRepeating ? "qrc:/repeat_active.png" : "qrc:/repeat.png"
+                iconSource: "repeat"
                 color: isRepeating ? primaryColor : secondaryTextColor
                 iconSize: 24
                 onClicked: toggleRepeat()
@@ -445,7 +465,7 @@ ApplicationWindow {
                     Layout.fillWidth: true
 
                     Text {
-                        text: currentSong.title
+                        text: currentSong ? currentSong.title || "歌曲标题" : "歌曲标题"
                         color: textColor
                         font.pixelSize: 14
                         font.weight: Font.Medium
@@ -453,7 +473,7 @@ ApplicationWindow {
                     }
 
                     Text {
-                        text: currentSong.artist
+                        text: currentSong ? currentSong.artist || "艺术家" : "艺术家"
                         color: secondaryTextColor
                         font.pixelSize: 12
                         elide: Text.ElideRight
@@ -465,7 +485,7 @@ ApplicationWindow {
                     spacing: 16
 
                     IconButton {
-                        iconSource: "qrc:/favorite.png"
+                        iconSource: "favorite"
                         color: secondaryTextColor
                         width: 20
                         height: 20
@@ -474,7 +494,7 @@ ApplicationWindow {
 
                     // 播放/暂停按钮
                     IconButton {
-                        iconSource: isPlaying ? "qrc:/pause_small.png" : "qrc:/play_small.png"
+                        iconSource: isPlaying ? "pause_small" : "play_small"
                         color: textColor
                         width: 24
                         height: 24
