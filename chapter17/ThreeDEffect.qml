@@ -137,14 +137,14 @@ ApplicationWindow {
             property real startX: 0
             property real startY: 0
             
-            onPressed: {
+            onPressed: (mouse) => {
                 lastX = mouse.x
                 lastY = mouse.y
                 startX = rotationY.angle
                 startY = rotationX.angle
             }
             
-            onPositionChanged: {
+            onPositionChanged: (mouse) => {
                 if (pressed) {
                     var dx = mouse.x - lastX
                     var dy = mouse.y - lastY
@@ -154,7 +154,7 @@ ApplicationWindow {
                 }
             }
             
-            onWheel: {
+            onWheel: (wheel) => {
                 var scale = Math.max(0.5, Math.min(2.0, card.scale + wheel.angleDelta.y / 1000))
                 card.scale = scale
             }
@@ -321,15 +321,26 @@ ApplicationWindow {
                 // 滚动控制
                 MouseArea {
                     anchors.fill: parent
-                    onPositionChanged: {
+                    property real pressedX: 0
+                    
+                    onPressed: (mouse) => {
+                        pressedX = mouse.x
+                    }
+                    
+                    onPositionChanged: (mouse) => {
                         if (pressed) {
-                            var dx = mouse.x - pressX
-                            var items = parentItem.children
-                            for (var i = 0; i < items.length; i++) {
-                                items[i].x += dx * 2
-                                // 循环效果
-                                if (items[i].x > 600) items[i].x = -600
-                                if (items[i].x < -600) items[i].x = 600
+                            var dx = mouse.x - pressedX
+                            pressedX = mouse.x
+                            
+                            var carousel = parent
+                            for (var i = 0; i < carousel.children.length; i++) {
+                                var item = carousel.children[i]
+                                if (item !== this) {  // 排除 MouseArea 自己
+                                    item.x += dx
+                                    // 循环效果
+                                    if (item.x > 600) item.x = -600
+                                    if (item.x < -600) item.x = 600
+                                }
                             }
                         }
                     }
