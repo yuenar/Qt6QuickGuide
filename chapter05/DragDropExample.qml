@@ -17,7 +17,7 @@ Window {
 
     // 窗口属性
     width: 900
-    height: 700
+    height: 1000
     visible: true
     title: qsTr("拖拽操作示例")
     color: "#f0f0f0"

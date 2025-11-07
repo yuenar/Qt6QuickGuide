@@ -17,7 +17,7 @@ ApplicationWindow {
             anchors.margins: 20
             spacing: 20
 
-            // 左侧：基本绘制
+            // 左侧:基本绘制
             Column {
                 width: 280
                 height: parent.height
@@ -35,9 +35,16 @@ ApplicationWindow {
                     width: parent.width
                     height: 200
 
+                    property bool needsRepaint: false
+
                     Component.onCompleted: {
-                        // 确保画布在组件完成后立即绘制
-                        requestPaint()
+                        needsRepaint = true
+                    }
+
+                    onNeedsRepaintChanged: {
+                        if (needsRepaint) {
+                            requestPaint()
+                        }
                     }
 
                     onPaint: {
@@ -49,6 +56,10 @@ ApplicationWindow {
 
                         // 清除画布
                         ctx.clearRect(0, 0, width, height)
+
+                        // 填充白色背景
+                        ctx.fillStyle = "white"
+                        ctx.fillRect(0, 0, width, height)
 
                         // 绘制矩形
                         ctx.fillStyle = "#FF6B6B"
@@ -86,6 +97,8 @@ ApplicationWindow {
                         gradient.addColorStop(1, "#74B9FF")
                         ctx.fillStyle = gradient
                         ctx.fillRect(10, 150, 140, 20)
+
+                        needsRepaint = false
                     }
                 }
 
@@ -97,7 +110,7 @@ ApplicationWindow {
                         text: "重绘"
                         onClicked: {
                             console.log("重绘基本画布")
-                            basicCanvas.requestPaint()
+                            basicCanvas.needsRepaint = true
                         }
                     }
 
@@ -107,8 +120,10 @@ ApplicationWindow {
                             console.log("清除基本画布")
                             var ctx = basicCanvas.getContext("2d")
                             if (ctx) {
-                                ctx.clearRect(0, 0, basicCanvas.width,
-                                              basicCanvas.height)
+                                ctx.fillStyle = "white"
+                                ctx.fillRect(0, 0, basicCanvas.width, basicCanvas.height)
+                                ctx.clearRect(0, 0, basicCanvas.width, basicCanvas.height)
+                                
                                 basicCanvas.requestPaint()
                             }
                         }
@@ -123,53 +138,52 @@ ApplicationWindow {
                     color: "#666"
                 }
 
-                Canvas {
-                    id: interactiveCanvas
-                    width: rootWindow.width * 0.3
-                    height: 500
-
-                    property var lastPoint: null
-                    property bool drawing: false
-                    property string currentColor: "#333"
-                    property int brushSize: 3
-
-                    MouseArea {
+                Rectangle {
+                    width: parent.width
+                    height: 400
+                    border.color: "#666"
+                    border.width: 2
+                    
+                    Canvas {
+                        id: interactiveCanvas
                         anchors.fill: parent
+                        anchors.margins: 2
 
-                        onPressed: {
-                            interactiveCanvas.drawing = true
-                            interactiveCanvas.lastPoint = Qt.point(mouseX,
-                                                                   mouseY)
+                        property real lastX
+                        property real lastY
+                        property string currentColor: "#333333"
+                        property int brushSize: 3
 
-                            var ctx = interactiveCanvas.getContext("2d")
-                            ctx.strokeStyle = interactiveCanvas.currentColor
-                            ctx.lineWidth = interactiveCanvas.brushSize
+                        function clear() {
+                            var ctx = getContext('2d')
+                            ctx.reset()
+                            requestPaint()
+                        }
+
+                        onPaint: {
+                            var ctx = getContext('2d')
+                            ctx.lineWidth = brushSize
+                            ctx.strokeStyle = currentColor
                             ctx.lineCap = "round"
                             ctx.lineJoin = "round"
-
                             ctx.beginPath()
-                            ctx.moveTo(interactiveCanvas.lastPoint.x,
-                                       interactiveCanvas.lastPoint.y)
+                            ctx.moveTo(lastX, lastY)
+                            lastX = drawArea.mouseX
+                            lastY = drawArea.mouseY
+                            ctx.lineTo(lastX, lastY)
+                            ctx.stroke()
                         }
 
-                        onReleased: {
-                            interactiveCanvas.drawing = false
-                            interactiveCanvas.lastPoint = null
-                        }
-
-                        onPositionChanged: {
-                            if (interactiveCanvas.drawing) {
-                                var ctx = interactiveCanvas.getContext("2d")
-                                ctx.strokeStyle = interactiveCanvas.currentColor
-                                ctx.lineWidth = interactiveCanvas.brushSize
-                                ctx.lineCap = "round"
-                                ctx.lineJoin = "round"
-
-                                ctx.lineTo(mouseX, mouseY)
-                                ctx.stroke()
-
-                                interactiveCanvas.lastPoint = Qt.point(mouseX,
-                                                                       mouseY)
+                        MouseArea {
+                            id: drawArea
+                            anchors.fill: parent
+                            
+                            onPressed: {
+                                interactiveCanvas.lastX = mouseX
+                                interactiveCanvas.lastY = mouseY
+                            }
+                            
+                            onPositionChanged: {
                                 interactiveCanvas.requestPaint()
                             }
                         }
@@ -179,43 +193,117 @@ ApplicationWindow {
                 Row {
                     spacing: 5
 
-                    Button {
-                        text: "红色"
+                    Rectangle {
                         width: 40
                         height: 30
-                        onClicked: interactiveCanvas.currentColor = "#FF6B6B"
+                        color: "#FF6B6B"
+                        radius: 4
+                        border.color: interactiveCanvas.currentColor === "#FF6B6B" ? "#333" : "transparent"
+                        border.width: 2
+                        
+                        Text {
+                            anchors.centerIn: parent
+                            text: "红色"
+                            color: "white"
+                            font.pixelSize: 10
+                        }
+                        
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: interactiveCanvas.currentColor = "#FF6B6B"
+                        }
                     }
 
-                    Button {
-                        text: "蓝色"
+                    Rectangle {
                         width: 40
                         height: 30
-                        onClicked: interactiveCanvas.currentColor = "#4ECDC4"
+                        color: "#4ECDC4"
+                        radius: 4
+                        border.color: interactiveCanvas.currentColor === "#4ECDC4" ? "#333" : "transparent"
+                        border.width: 2
+                        
+                        Text {
+                            anchors.centerIn: parent
+                            text: "蓝色"
+                            color: "white"
+                            font.pixelSize: 10
+                        }
+                        
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: interactiveCanvas.currentColor = "#4ECDC4"
+                        }
                     }
 
-                    Button {
-                        text: "绿色"
+                    Rectangle {
                         width: 40
                         height: 30
-                        onClicked: interactiveCanvas.currentColor = "#96CEB4"
+                        color: "#96CEB4"
+                        radius: 4
+                        border.color: interactiveCanvas.currentColor === "#96CEB4" ? "#333" : "transparent"
+                        border.width: 2
+                        
+                        Text {
+                            anchors.centerIn: parent
+                            text: "绿色"
+                            color: "white"
+                            font.pixelSize: 10
+                        }
+                        
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: interactiveCanvas.currentColor = "#96CEB4"
+                        }
                     }
 
-                    Button {
-                        text: "清除"
+                    Rectangle {
                         width: 40
                         height: 30
-                        onClicked: {
-                            console.log("清除画布")
-                            var ctx = interactiveCanvas.getContext("2d")
-                            ctx.clearRect(0, 0, interactiveCanvas.width,
-                                          interactiveCanvas.height)
-                            interactiveCanvas.requestPaint()
+                        color: "#333333"
+                        radius: 4
+                        border.color: interactiveCanvas.currentColor === "#333333" ? "#666" : "transparent"
+                        border.width: 2
+                        
+                        Text {
+                            anchors.centerIn: parent
+                            text: "黑色"
+                            color: "white"
+                            font.pixelSize: 10
+                        }
+                        
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: interactiveCanvas.currentColor = "#333333"
+                        }
+                    }
+
+                    Rectangle {
+                        width: 40
+                        height: 30
+                        color: "#f0f0f0"
+                        radius: 4
+                        border.color: "#ccc"
+                        border.width: 1
+                        
+                        Text {
+                            anchors.centerIn: parent
+                            text: "清除"
+                            color: "#333"
+                            font.pixelSize: 10
+                        }
+                        
+                        MouseArea {
+                            anchors.fill: parent
+                            onClicked: {
+                                console.log("清除画布")
+                                interactiveCanvas.clear()
+                            }
                         }
                     }
                 }
 
                 Text {
-                    text: "画笔大小: " + interactiveCanvas.brushSize
+                    text: "画笔大小: " + Math.round(interactiveCanvas.brushSize)
                     font.pixelSize: 12
                     color: "#666"
                 }
@@ -223,13 +311,14 @@ ApplicationWindow {
                 Slider {
                     width: parent.width
                     from: 1
-                    to: 10
+                    to: 20
                     value: 3
+                    stepSize: 1
                     onValueChanged: interactiveCanvas.brushSize = value
                 }
             }
 
-            // 中间：图形绘制
+            // 中间:图形绘制
             Column {
                 width: 340
                 spacing: 15
@@ -248,8 +337,15 @@ ApplicationWindow {
                     anchors.horizontalCenter: parent.horizontalCenter
 
                     property real animationProgress: 0
+
+                    onAnimationProgressChanged: {
+                        requestPaint()
+                    }
+
                     onPaint: {
                         var ctx = getContext("2d")
+                        ctx.fillStyle = "white"
+                        ctx.fillRect(0, 0, width, height)
                         ctx.clearRect(0, 0, width, height)
 
                         // 绘制多边形
@@ -333,13 +429,6 @@ ApplicationWindow {
                         running: true
                         loops: Animation.Infinite
                     }
-
-                    Connections {
-                        target: shapesCanvas
-                        function onAnimationProgressChanged() {
-                            shapesCanvas.requestPaint()
-                        }
-                    }
                 }
 
                 Row {
@@ -352,19 +441,18 @@ ApplicationWindow {
                             console.log("重置图形动画")
                             shapeAnimation.stop()
                             shapesCanvas.animationProgress = 0
-                            shapesCanvas.requestPaint()
                             shapeAnimation.start()
                         }
                     }
 
                     Button {
-                        text: "暂停/继续"
+                        text: shapeAnimation.paused ? "继续" : "暂停"
                         onClicked: {
                             console.log("切换动画状态")
-                            if (shapeAnimation.running) {
-                                shapeAnimation.pause()
-                            } else {
+                            if (shapeAnimation.paused) {
                                 shapeAnimation.resume()
+                            } else {
+                                shapeAnimation.pause()
                             }
                         }
                     }
@@ -380,7 +468,7 @@ ApplicationWindow {
                 }
             }
 
-            // 右侧：高级效果
+            // 右侧:高级效果
             Column {
                 width: 320
                 spacing: 15
@@ -400,9 +488,14 @@ ApplicationWindow {
 
                     property real time: 0
 
+                    onTimeChanged: {
+                        requestPaint()
+                    }
+
                     onPaint: {
                         var ctx = getContext("2d")
-                        ctx.clearRect(0, 0, width, height)
+                        ctx.fillStyle = "white"
+                        ctx.fillRect(0, 0, width, height)
 
                         // 绘制阴影效果
                         ctx.shadowColor = "rgba(0, 0, 0, 0.5)"
@@ -433,25 +526,6 @@ ApplicationWindow {
                         ctx.fillStyle = "#FF6B35"
                         ctx.fillRect(100, 50, 60, 40)
                         ctx.globalCompositeOperation = "source-over"
-
-                        // 绘制图案填充
-                        var patternCanvas = Qt.createQmlObject('
-import QtQuick 2.0
-Canvas {
-width: 20
-height: 20
-onPaint: {
-var ctx = getContext("2d")
-ctx.fillStyle = "#E17055"
-ctx.fillRect(0, 0, 10, 10)
-ctx.fillRect(10, 10, 10, 10)
-ctx.fillStyle = "#FDCB6E"
-ctx.fillRect(10, 0, 10, 10)
-ctx.fillRect(0, 10, 10, 10)
-}
-}', effectsCanvas)
-
-                        patternCanvas.requestPaint()
 
                         // 绘制波浪效果
                         ctx.strokeStyle = "#6C5CE7"
@@ -505,7 +579,6 @@ ctx.fillRect(0, 10, 10, 10)
                         repeat: true
                         onTriggered: {
                             effectsCanvas.time += 1
-                            effectsCanvas.requestPaint()
                         }
                     }
                 }
@@ -528,7 +601,6 @@ ctx.fillRect(0, 10, 10, 10)
                         onClicked: {
                             console.log("重置效果动画")
                             effectsCanvas.time = 0
-                            effectsCanvas.requestPaint()
                         }
                     }
                 }
