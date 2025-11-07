@@ -1,3 +1,20 @@
+
+/**************************************************************************
+ * Copyright(C),2025,BNE
+ * 模块名称:   PathView 路径视图示例
+ * 文件名:     PathViewExample.qml
+ * 模块功能:
+ * 			- 演示路径视图的基本用法
+ * 			- 展示3D 轮播效果的使用
+ * 创建者:     zhangyu
+ * 创建日期:   2025-11-07
+ * 版本号:     V1.0.0
+ * 说明:      PathView需要path
+ * 历史记录:
+ * 1、修改者:   zhangyu
+ *    修改日期: 2025-11-07
+ *    修改内容: 初版，创建文件
+ ***************************************************************************/
 import QtQuick
 import QtQuick.Window
 
@@ -117,140 +134,157 @@ Window {
                 }
             }
 
+            // 路径定义 - 创建3D轮播路径
             path: Path {
+                // 路径起点（左侧）
                 startX: -100
                 startY: 200
 
+                // 左侧卡片属性（最小、最透明、最倾斜）
                 PathAttribute {
                     name: "iconScale"
-                    value: 0.6
+                    value: 0.6  // 缩放60%
                 }
                 PathAttribute {
                     name: "iconOpacity"
-                    value: 0.4
+                    value: 0.4  // 透明度40%
                 }
                 PathAttribute {
                     name: "iconZ"
-                    value: 0
+                    value: 0    // 最底层
                 }
                 PathAttribute {
                     name: "iconAngle"
-                    value: 70
+                    value: 70   // 向右倾斜70度
                 }
 
+                // 移动到左中位置
                 PathLine {
                     x: 200
                     y: 150
                 }
 
+                // 左中卡片属性（中等大小和透明度）
                 PathAttribute {
                     name: "iconScale"
-                    value: 0.8
+                    value: 0.8  // 缩放80%
                 }
                 PathAttribute {
                     name: "iconOpacity"
-                    value: 0.7
+                    value: 0.7  // 透明度70%
                 }
                 PathAttribute {
                     name: "iconZ"
-                    value: 10
+                    value: 10   // 中间层
                 }
                 PathAttribute {
                     name: "iconAngle"
-                    value: 40
+                    value: 40   // 向右倾斜40度
                 }
 
+                // 移动到中心位置
                 PathLine {
                     x: 350
                     y: 200
                 }
 
+                // 中心卡片属性（最大、完全不透明、无倾斜）
                 PathAttribute {
                     name: "iconScale"
-                    value: 1.0
+                    value: 1.0  // 原始大小
                 }
                 PathAttribute {
                     name: "iconOpacity"
-                    value: 1.0
+                    value: 1.0  // 完全不透明
                 }
                 PathAttribute {
                     name: "iconZ"
-                    value: 100
+                    value: 100  // 最顶层
                 }
                 PathAttribute {
                     name: "iconAngle"
-                    value: 0
+                    value: 0    // 无旋转
                 }
 
+                // 移动到右中位置
                 PathLine {
                     x: 500
                     y: 150
                 }
 
+                // 右中卡片属性（中等大小和透明度）
                 PathAttribute {
                     name: "iconScale"
-                    value: 0.8
+                    value: 0.8  // 缩放80%
                 }
                 PathAttribute {
                     name: "iconOpacity"
-                    value: 0.7
+                    value: 0.7  // 透明度70%
                 }
                 PathAttribute {
                     name: "iconZ"
-                    value: 10
+                    value: 10   // 中间层
                 }
                 PathAttribute {
                     name: "iconAngle"
-                    value: -40
+                    value: -40  // 向左倾斜40度
                 }
 
+                // 移动到右侧终点
                 PathLine {
                     x: 800
                     y: 200
                 }
 
+                // 右侧卡片属性（最小、最透明、最倾斜）
                 PathAttribute {
                     name: "iconScale"
-                    value: 0.6
+                    value: 0.6  // 缩放60%
                 }
                 PathAttribute {
                     name: "iconOpacity"
-                    value: 0.4
+                    value: 0.4  // 透明度40%
                 }
                 PathAttribute {
                     name: "iconZ"
-                    value: 0
+                    value: 0    // 最底层
                 }
                 PathAttribute {
                     name: "iconAngle"
-                    value: -70
+                    value: -70  // 向左倾斜70度
                 }
             }
 
-            pathItemCount: 7
-            preferredHighlightBegin: 0.5
-            preferredHighlightEnd: 0.5
+            // PathView配置
+            pathItemCount: 7                    // 路径上同时显示的项目数
+            preferredHighlightBegin: 0.5        // 高亮区域开始位置（中心）
+            preferredHighlightEnd: 0.5          // 高亮区域结束位置（中心）
         }
 
+        // 页面指示器
         Row {
             anchors.horizontalCenter: parent.horizontalCenter
             spacing: 10
 
+            // 使用Repeater创建指示点
             Repeater {
                 model: pathView.count
 
+                // 指示点
                 Rectangle {
                     width: 12
                     height: 12
                     radius: 6
                     color: pathView.currentIndex === index ? "white" : "#666"
 
+                    // 颜色变化动画
                     Behavior on color {
                         ColorAnimation {
                             duration: 200
                         }
                     }
 
+                    // 点击切换到对应卡片
                     MouseArea {
                         anchors.fill: parent
                         onClicked: {

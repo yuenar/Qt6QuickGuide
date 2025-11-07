@@ -1,3 +1,21 @@
+/**************************************************************************
+ * Copyright(C),2025,BNE
+ * 模块名称:   图形与路径绘制页面
+ * 文件名:     ShapesDrawingPage.qml
+ * 模块功能:  
+ * 			- 演示Canvas的图形绘制功能
+ * 			- 展示多边形、贝塞尔曲线、圆弧绘制
+ * 			- 演示路径动画和文本路径效果
+ * 创建者:     zhangyu
+ * 创建日期:   2025-11-07
+ * 版本号:     V1.0.0
+ * 说明:      展示Canvas图形和路径绘制能力
+ * 历史记录:
+ * 1、修改者:   zhangyu
+ *    修改日期: 2025-11-07
+ *    修改内容: 初版，创建文件
+ ***************************************************************************/
+
 import QtQuick
 import QtQuick.Controls
 
@@ -6,11 +24,13 @@ Page {
     
     title: "图形与路径绘制"
     
+    // 主布局容器
     Column {
         anchors.fill: parent
         anchors.margins: 20
         spacing: 15
 
+        // 页面标题
         Text {
             text: "图形与路径绘制"
             font.pixelSize: 18
@@ -18,14 +38,16 @@ Page {
             color: "#2196F3"
         }
 
+        // 图形绘制Canvas - 展示各种图形和路径绘制
         Canvas {
             id: shapesCanvas
             width: parent.width
             height: 320
             anchors.horizontalCenter: parent.horizontalCenter
 
-            property real animationProgress: 0
+            property real animationProgress: 0  // 动画进度（0到2π）
 
+            // 动画进度变化时触发重绘
             onAnimationProgressChanged: {
                 requestPaint()
             }
@@ -102,49 +124,54 @@ Page {
                 ctx.restore()
             }
 
+            // 图形动画 - 驱动所有图形的动态效果
             NumberAnimation {
                 id: shapeAnimation
                 target: shapesCanvas
                 property: "animationProgress"
-                from: 0
-                to: 2 * Math.PI
-                duration: 3000
-                running: true
-                loops: Animation.Infinite
+                from: 0                        // 起始值
+                to: 2 * Math.PI               // 结束值（一个完整周期）
+                duration: 3000                // 动画时长3秒
+                running: true                 // 自动开始
+                loops: Animation.Infinite     // 无限循环
             }
         }
 
+        // 动画控制按钮行
         Row {
             spacing: 15
             anchors.horizontalCenter: parent.horizontalCenter
 
+            // 重置动画按钮
             Button {
                 text: "重置动画"
                 onClicked: {
                     console.log("重置图形动画")
-                    shapeAnimation.stop()
-                    shapesCanvas.animationProgress = 0
-                    shapeAnimation.start()
+                    shapeAnimation.stop()                    // 停止动画
+                    shapesCanvas.animationProgress = 0       // 重置进度
+                    shapeAnimation.start()                   // 重新开始
                 }
             }
 
+            // 暂停/继续按钮
             Button {
                 text: shapeAnimation.paused ? "继续" : "暂停"
                 onClicked: {
                     console.log("切换动画状态")
                     if (shapeAnimation.paused) {
-                        shapeAnimation.resume()
+                        shapeAnimation.resume()  // 恢复动画
                     } else {
-                        shapeAnimation.pause()
+                        shapeAnimation.pause()   // 暂停动画
                     }
                 }
             }
 
+            // 保存图像按钮
             Button {
                 text: "保存图像"
                 onClicked: {
                     console.log("保存图形画布")
-                    shapesCanvas.save("canvas_shapes.png")
+                    shapesCanvas.save("canvas_shapes.png")  // 保存Canvas内容
                     console.log("图像已保存")
                 }
             }

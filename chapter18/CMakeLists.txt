@@ -66,6 +66,7 @@ qt_add_qml_module(I18nExample
 
 target_link_libraries(I18nExample PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
+add_subdirectory(ToDoApp)
 add_subdirectory(tests)
 
 # 设置可执行文件属性

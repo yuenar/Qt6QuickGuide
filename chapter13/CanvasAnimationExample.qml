@@ -1,3 +1,20 @@
+/**************************************************************************
+ * Copyright(C),2025,BNE
+ * 模块名称:   Canvas 动画示例主窗口
+ * 文件名:     CanvasAnimationExample.qml
+ * 模块功能:  
+ * 			- 提供Canvas动画示例的主界面
+ * 			- 集成基本动画、粒子系统、波形动画页面
+ * 			- 支持滑动切换不同示例页面
+ * 创建者:     zhangyu
+ * 创建日期:   2025-11-07
+ * 版本号:     V1.0.0
+ * 说明:      Canvas绘制动画功能的综合展示窗口
+ * 历史记录:
+ * 1、修改者:   zhangyu
+ *    修改日期: 2025-11-07
+ *    修改内容: 初版，创建文件
+ ***************************************************************************/
 import QtQuick
 import QtQuick.Window
 import QtQuick.Controls
@@ -184,107 +201,117 @@ ApplicationWindow {
             }
         }
 
-        // 波形动画示例
+        // 波形动画示例 - 演示正弦波动画效果
         GroupBox {
             title: "波形动画"
             width: parent.width
             height: 200
 
+            // 波形动画Canvas - 展示多层波浪效果
             Canvas {
                 id: waveCanvas
-
                 anchors.fill: parent
-                property real time: 0
-                property real amplitude: 20
-                property real frequency: 0.02
-                property real speed: 0.1
                 
+                property real time: 0           // 动画时间
+                property real amplitude: 20     // 波形振幅
+                property real frequency: 0.02   // 波形频率
+                property real speed: 0.1        // 波形速度
+                
+                // 波形绘制事件处理 - 绘制多层波浪
                 onPaint: {
                     var ctx = getContext("2d")
                     ctx.clearRect(0, 0, width, height)
                     
-                    // 绘制多个波形
+                    // 定义多个波形层，不同颜色、相位、速度
                     var waves = [
-                                { color: "#2196F3", offset: 0, speed: 0.08 },
-                                { color: "#4CAF50", offset: Math.PI / 2, speed: 0.12 },
-                                { color: "#FF9800", offset: Math.PI, speed: 0.1 }
-                            ]
+                        { color: "#2196F3", offset: 0, speed: 0.08 },           // 蓝色波
+                        { color: "#4CAF50", offset: Math.PI / 2, speed: 0.12 }, // 绿色波，相位差90度
+                        { color: "#FF9800", offset: Math.PI, speed: 0.1 }       // 橙色波，相位差180度
+                    ]
                     
+                    // 绘制每个波形
                     waves.forEach(function(wave, index) {
                         ctx.strokeStyle = wave.color
                         ctx.lineWidth = 3
                         ctx.beginPath()
                         
+                        // 逐点计算波形路径
                         for (var x = 0; x < width; x += 2) {
                             var y = height / 2 + amplitude * Math.sin(
-                                        x * frequency + time * wave.speed + wave.offset
-                                        )
+                                x * frequency + time * wave.speed + wave.offset
+                            )
                             
                             if (x === 0) {
-                                ctx.moveTo(x, y)
+                                ctx.moveTo(x, y)  // 起始点
                             } else {
-                                ctx.lineTo(x, y)
+                                ctx.lineTo(x, y)  // 连接到下一点
                             }
                         }
                         
                         ctx.stroke()
                     })
                     
-                    // 绘制水面填充
+                    // 绘制水面填充效果
                     var gradient = ctx.createLinearGradient(0, height / 2, 0, height)
-                    gradient.addColorStop(0, "rgba(33, 150, 243, 0.3)")
-                    gradient.addColorStop(1, "rgba(33, 150, 243, 0.1)")
+                    gradient.addColorStop(0, "rgba(33, 150, 243, 0.3)")  // 顶部半透明
+                    gradient.addColorStop(1, "rgba(33, 150, 243, 0.1)")  // 底部更透明
                     
                     ctx.fillStyle = gradient
                     ctx.beginPath()
                     ctx.moveTo(0, height / 2)
                     
+                    // 绘制主波形的填充区域
                     for (var x = 0; x < width; x += 2) {
                         var y = height / 2 + amplitude * Math.sin(x * frequency + time * 0.08)
                         ctx.lineTo(x, y)
                     }
                     
+                    // 闭合路径形成填充区域
                     ctx.lineTo(width, height)
                     ctx.lineTo(0, height)
                     ctx.closePath()
                     ctx.fill()
                 }
                 
+                // 波形动画定时器 - 驱动波浪动画
                 Timer {
-                    interval: 16
+                    interval: 16  // 60fps更新频率
                     running: true
                     repeat: true
                     onTriggered: {
                         waveCanvas.time += 1
-                        waveCanvas.requestPaint()
+                        waveCanvas.requestPaint()  // 触发重绘
                     }
                 }
             }
             
+            // 波形参数控制面板
             Row {
                 spacing: 10
                 
+                // 振幅控制
                 Text {
                     text: "振幅:"
                     anchors.verticalCenter: parent.verticalCenter
                 }
                 
                 Slider {
-                    from: 5
-                    to: 40
-                    value: 20
+                    from: 5      // 最小振幅
+                    to: 40       // 最大振幅
+                    value: 20    // 默认振幅
                     onValueChanged: waveCanvas.amplitude = value
                 }
                 
+                // 频率控制
                 Text {
                     text: "频率:"
                     anchors.verticalCenter: parent.verticalCenter
                 }
                 
                 Slider {
-                    from: 0.01
-                    to: 0.05
-                    value: 0.02
+                    from: 0.01   // 最低频率
+                    to: 0.05     // 最高频率
+                    value: 0.02  // 默认频率
                     onValueChanged: waveCanvas.frequency = value
                 }
             }

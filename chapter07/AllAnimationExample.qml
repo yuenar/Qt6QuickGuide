@@ -23,54 +23,69 @@ ApplicationWindow {
     height: 800
     title: qsTr("第七章：动画系统完整示例")
 
-    // 标签页切换
+    // 顶部标签页导航栏
     TabBar {
         id: tabBar
         anchors.top: parent.top
         anchors.left: parent.left
         anchors.right: parent.right
 
+        // 7.1 属性动画标签
         TabButton {
             text: "7.1 属性动画"
         }
+        
+        // 7.2 Behavior动画标签
         TabButton {
             text: "7.2 Behavior"
         }
+        
+        // 7.3 顺序动画标签
         TabButton {
             text: "7.3 顺序动画"
         }
+        
+        // 7.4 并行动画标签
         TabButton {
             text: "7.4 并行动画"
         }
+        
+        // 7.5 动画对比标签
         TabButton {
             text: "7.5 动画对比"
         }
+        
+        // 7.6 路径动画标签
         TabButton {
             text: "7.6 路径动画"
         }
+        
+        // 7.7 综合案例标签
         TabButton {
             text: "7.7 综合案例"
         }
     }
 
+    // 主内容区域 - 使用StackLayout切换不同的动画示例页面
     StackLayout {
         anchors.top: tabBar.bottom
         anchors.left: parent.left
         anchors.right: parent.right
         anchors.bottom: parent.bottom
-        currentIndex: tabBar.currentIndex
+        currentIndex: tabBar.currentIndex  // 根据标签页索引切换内容
 
-        // 7.1 属性动画
+        // 7.1 属性动画示例页面
         Item {
             Rectangle {
                 anchors.fill: parent
                 color: "#f5f5f5"
 
+                // 垂直排列的动画示例
                 Column {
                     anchors.centerIn: parent
                     spacing: 50
 
-                    // 基本属性动画
+                    // 基本位置属性动画示例
                     Rectangle {
                         id: box1
                         width: 100
@@ -78,36 +93,39 @@ ApplicationWindow {
                         color: "#2196F3"
                         radius: 10
 
+                        // PropertyAnimation - 控制x属性的动画
                         PropertyAnimation {
                             id: moveAnimation
-                            target: box1
-                            property: "x"
-                            from: 0
-                            to: 500
-                            duration: 2000
-                            easing.type: Easing.InOutQuad
+                            target: box1           // 动画目标对象
+                            property: "x"          // 要动画的属性
+                            from: 0               // 起始值
+                            to: 500               // 结束值
+                            duration: 2000        // 动画时长(毫秒)
+                            easing.type: Easing.InOutQuad  // 缓动类型
                         }
 
+                        // 提示文本
                         Text {
                             text: "点击移动"
                             anchors.centerIn: parent
                             color: "white"
                         }
 
+                        // 鼠标交互 - 点击开始/停止动画
                         MouseArea {
                             anchors.fill: parent
                             onClicked: {
                                 if (moveAnimation.running) {
-                                    moveAnimation.stop()
-                                    box1.x = 0
+                                    moveAnimation.stop()  // 停止动画
+                                    box1.x = 0           // 重置位置
                                 } else {
-                                    moveAnimation.start()
+                                    moveAnimation.start() // 开始动画
                                 }
                             }
                         }
                     }
 
-                    // 颜色动画
+                    // 颜色属性动画示例
                     Rectangle {
                         id: box2
                         width: 100
@@ -115,13 +133,14 @@ ApplicationWindow {
                         color: "#4CAF50"
                         radius: 10
 
+                        // ColorAnimation - 专门用于颜色属性的动画
                         ColorAnimation {
                             id: colorAnimation
-                            target: box2
-                            property: "color"
-                            from: "#4CAF50"
-                            to: "#F44336"
-                            duration: 1000
+                            target: box2           // 动画目标
+                            property: "color"     // 颜色属性
+                            from: "#4CAF50"       // 起始颜色(绿色)
+                            to: "#F44336"         // 结束颜色(红色)
+                            duration: 1000        // 动画时长
                         }
 
                         Text {
@@ -136,7 +155,7 @@ ApplicationWindow {
                         }
                     }
 
-                    // 旋转动画
+                    // 旋转属性动画示例
                     Rectangle {
                         id: box3
                         width: 100
@@ -144,14 +163,15 @@ ApplicationWindow {
                         color: "#FF9800"
                         radius: 10
 
+                        // RotationAnimation - 专门用于旋转的动画
                         RotationAnimation {
                             id: rotationAnimation
-                            target: box3
-                            property: "rotation"
-                            from: 0
-                            to: 360
-                            duration: 1000
-                            direction: RotationAnimation.Clockwise
+                            target: box3                              // 动画目标
+                            property: "rotation"                     // 旋转属性
+                            from: 0                                  // 起始角度
+                            to: 360                                  // 结束角度
+                            duration: 1000                          // 动画时长
+                            direction: RotationAnimation.Clockwise  // 顺时针方向
                         }
 
                         Text {

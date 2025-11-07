@@ -1,0 +1,23 @@
+[
+    {
+        "id": 1,
+        "title": "学习 Qt/QML MVVM",
+        "description": "理解 ViewModel 如何连接 View 和 Model",
+        "completed": false,
+        "createdAt": "2025-11-06T10:00:00"
+    },
+    {
+        "id": 2,
+        "title": "修复项目启动错误",
+        "description": "路径和绑定循环问题已解决",
+        "completed": true,
+        "createdAt": "2025-11-06T11:30:00"
+    },
+    {
+        "id": 3,
+        "title": "添加默认数据回退逻辑",
+        "description": "将 todos.json 加入资源文件",
+        "completed": false,
+        "createdAt": "2025-11-07T08:00:00"
+    }
+]

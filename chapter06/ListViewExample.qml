@@ -1,24 +1,45 @@
+/**************************************************************************
+ * Copyright(C),2025,BNE
+ * 模块名称:   ListView列表视图示例
+ * 文件名:     ListViewExample.qml
+ * 模块功能:  
+ * 			- 演示ListView组件的基本用法和高级特性
+ * 			- 展示基本列表、高级列表、水平列表和分组列表
+ * 			- 提供交互式操作和动态数据管理
+ * 创建者:     zhangyu
+ * 创建日期:   2025-11-07
+ * 版本号:     V1.0.0
+ * 说明:      ListView适用于大数据集，支持虚拟化和高性能滚动
+ * 历史记录:
+ * 1、修改者:   zhangyu
+ *    修改日期: 2025-11-07
+ *    修改内容: 初版，创建文件
+ ***************************************************************************/
+
 import QtQuick
 import QtQuick.Window
 
 Window {
+    // 窗口基本属性
     width: 900
     height: 700
     visible: true
     title: qsTr("ListView 列表视图示例")
     color: "#f5f5f5"
 
+    // 主容器 - 水平布局，展示三种不同的ListView
     Row {
         anchors.fill: parent
         anchors.margins: 20
         spacing: 20
 
-        // 左侧：基本列表
+        // 左侧：基本列表示例
         Column {
             width: 280
             height: parent.height
             spacing: 20
 
+            // 标题
             Text {
                 text: "基本 ListView"
                 font.pixelSize: 18
@@ -26,6 +47,7 @@ Window {
                 color: "#333"
             }
 
+            // 基本ListView容器
             Rectangle {
                 width: parent.width
                 height: 300
@@ -34,11 +56,13 @@ Window {
                 border.width: 1
                 radius: 8
 
+                // 基本ListView - 展示商品列表
                 ListView {
                     id: basicListView
                     anchors.fill: parent
                     anchors.margins: 10
 
+                    // 数据模型 - 使用ListModel定义商品数据
                     model: ListModel {
                         ListElement {
                             name: "苹果"
@@ -82,24 +106,29 @@ Window {
                         }
                     }
 
+                    // 委托 - 定义每个列表项的外观
                     delegate: Rectangle {
                         width: basicListView.width
                         height: 60
-                        color: index % 2 === 0 ? "#f8f9fa" : "white"
+                        color: index % 2 === 0 ? "#f8f9fa" : "white"  // 交替背景色
 
+                        // 列表项内容布局
                         Row {
                             anchors.fill: parent
                             anchors.margins: 10
                             spacing: 10
 
+                            // 分类图标
                             Rectangle {
                                 width: 40
                                 height: 40
-                                color: category === "水果" ? "#4CAF50" : category
-                                                           === "蔬菜" ? "#FF9800" : "#2196F3"
+                                // 根据分类设置不同颜色
+                                color: category === "水果" ? "#4CAF50" : 
+                                       category === "蔬菜" ? "#FF9800" : "#2196F3"
                                 radius: 20
                                 anchors.verticalCenter: parent.verticalCenter
 
+                                // 显示商品名称首字母
                                 Text {
                                     text: name.charAt(0)
                                     anchors.centerIn: parent
@@ -109,10 +138,12 @@ Window {
                                 }
                             }
 
+                            // 商品信息
                             Column {
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: 2
 
+                                // 商品名称
                                 Text {
                                     text: name
                                     font.pixelSize: 16
@@ -120,6 +151,7 @@ Window {
                                     color: "#333"
                                 }
 
+                                // 分类和价格
                                 Text {
                                     text: category + " • ¥" + price
                                     font.pixelSize: 12
@@ -128,6 +160,7 @@ Window {
                             }
                         }
 
+                        // 点击交互
                         MouseArea {
                             anchors.fill: parent
                             onClicked: {
@@ -138,6 +171,7 @@ Window {
                 }
             }
 
+            // 显示列表项数量
             Text {
                 text: "项目数量: " + basicListView.count
                 font.pixelSize: 12
@@ -145,12 +179,13 @@ Window {
             }
         }
 
-        // 中间：高级列表
+        // 中间：高级列表示例
         Column {
             width: 300
             height: parent.height
             spacing: 20
 
+            // 标题
             Text {
                 text: "高级 ListView"
                 font.pixelSize: 18
@@ -158,6 +193,7 @@ Window {
                 color: "#333"
             }
 
+            // 高级ListView容器
             Rectangle {
                 width: parent.width
                 height: 400
@@ -166,11 +202,12 @@ Window {
                 border.width: 1
                 radius: 8
 
+                // 高级ListView - 展示联系人列表，包含头部和底部
                 ListView {
                     id: advancedListView
                     anchors.fill: parent
                     anchors.margins: 10
-                    spacing: 5
+                    spacing: 5  // 列表项间距
 
                     model: ListModel {
                         id: contactModel
@@ -211,17 +248,20 @@ Window {
                         }
                     }
 
+                    // 联系人委托 - 复杂的列表项设计
                     delegate: Rectangle {
                         width: advancedListView.width
                         height: 80
                         color: mouseArea.containsMouse ? "#e3f2fd" : "transparent"
                         radius: 8
 
+                        // 联系人信息布局
                         Row {
                             anchors.fill: parent
                             anchors.margins: 10
                             spacing: 15
 
+                            // 头像区域
                             Rectangle {
                                 width: 60
                                 height: 60
@@ -229,12 +269,14 @@ Window {
                                 radius: 30
                                 anchors.verticalCenter: parent.verticalCenter
 
+                                // 头像表情
                                 Text {
                                     text: avatar
                                     anchors.centerIn: parent
                                     font.pixelSize: 32
                                 }
 
+                                // 在线状态指示器
                                 Rectangle {
                                     width: 16
                                     height: 16
@@ -247,11 +289,13 @@ Window {
                                 }
                             }
 
+                            // 联系人详细信息
                             Column {
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: 4
                                 width: parent.width - 90
 
+                                // 姓名
                                 Text {
                                     text: name
                                     font.pixelSize: 16
@@ -259,33 +303,36 @@ Window {
                                     color: "#333"
                                 }
 
+                                // 电话
                                 Text {
                                     text: phone
                                     font.pixelSize: 14
                                     color: "#666"
                                 }
 
+                                // 邮箱（支持文本省略）
                                 Text {
                                     text: email
                                     font.pixelSize: 12
                                     color: "#999"
                                     width: parent.width
-                                    elide: Text.ElideRight
+                                    elide: Text.ElideRight  // 文本过长时省略
                                 }
                             }
                         }
 
+                        // 鼠标交互
                         MouseArea {
                             id: mouseArea
                             anchors.fill: parent
-                            hoverEnabled: true
+                            hoverEnabled: true  // 启用悬停效果
                             onClicked: {
                                 console.log("联系人: " + name)
                             }
                         }
                     }
 
-                    // 头部
+                    // ListView头部组件
                     header: Rectangle {
                         width: advancedListView.width
                         height: 50
@@ -301,7 +348,7 @@ Window {
                         }
                     }
 
-                    // 底部
+                    // ListView底部组件
                     footer: Rectangle {
                         width: advancedListView.width
                         height: 40
@@ -318,9 +365,11 @@ Window {
                 }
             }
 
+            // 操作按钮
             Row {
                 spacing: 10
 
+                // 添加联系人按钮
                 Rectangle {
                     width: 80
                     height: 30
@@ -337,19 +386,19 @@ Window {
                     MouseArea {
                         anchors.fill: parent
                         onClicked: {
+                            // 动态添加新联系人到模型
                             contactModel.append({
-                                                    "name": "新联系人",
-                                                    "phone": "138-0000-000"
-                                                             + (contactModel.count + 1),
-                                                    "email": "new@example.com",
-                                                    "avatar": "👤",
-                                                    "online": Math.random(
-                                                                  ) > 0.5
-                                                })
+                                "name": "新联系人",
+                                "phone": "138-0000-000" + (contactModel.count + 1),
+                                "email": "new@example.com",
+                                "avatar": "👤",
+                                "online": Math.random() > 0.5  // 随机在线状态
+                            })
                         }
                     }
                 }
 
+                // 删除联系人按钮
                 Rectangle {
                     width: 80
                     height: 30
@@ -366,6 +415,7 @@ Window {
                     MouseArea {
                         anchors.fill: parent
                         onClicked: {
+                            // 删除最后一个联系人
                             if (contactModel.count > 0) {
                                 contactModel.remove(contactModel.count - 1)
                             }
@@ -375,12 +425,13 @@ Window {
             }
         }
 
-        // 右侧：水平列表
+        // 右侧：水平列表和分组列表示例
         Column {
             width: 280
             height: parent.height
             spacing: 20
 
+            // 标题
             Text {
                 text: "水平 ListView"
                 font.pixelSize: 18
@@ -388,6 +439,7 @@ Window {
                 color: "#333"
             }
 
+            // 水平ListView容器
             Rectangle {
                 width: parent.width
                 height: 120
@@ -396,11 +448,12 @@ Window {
                 border.width: 1
                 radius: 8
 
+                // 水平ListView - 展示照片画廊
                 ListView {
                     id: horizontalListView
                     anchors.fill: parent
                     anchors.margins: 10
-                    orientation: ListView.Horizontal
+                    orientation: ListView.Horizontal  // 设置为水平方向
                     spacing: 10
 
                     model: ListModel {
@@ -549,34 +602,47 @@ Window {
                         }
                     }
 
+                    // 日程项委托
                     delegate: Rectangle {
                         width: groupedListView.width
                         height: 50
                         color: "transparent"
 
+                        // 日程项内容布局
                         Row {
                             anchors.fill: parent
                             anchors.margins: 10
                             spacing: 10
 
+                            // 日程类型图标
                             Rectangle {
                                 width: 30
                                 height: 30
-                                color: type === "meeting" ? "#2196F3" : type === "meal" ? "#4CAF50" : type === "training" ? "#FF9800" : type === "visit" ? "#9C27B0" : "#F44336"
+                                // 根据日程类型设置不同颜色
+                                color: type === "meeting" ? "#2196F3" : 
+                                       type === "meal" ? "#4CAF50" : 
+                                       type === "training" ? "#FF9800" : 
+                                       type === "visit" ? "#9C27B0" : "#F44336"
                                 radius: 15
                                 anchors.verticalCenter: parent.verticalCenter
 
+                                // 根据类型显示不同图标
                                 Text {
-                                    text: type === "meeting" ? "📅" : type === "meal" ? "🍽️" : type === "training" ? "📚" : type === "visit" ? "🤝" : "🎉"
+                                    text: type === "meeting" ? "📅" : 
+                                          type === "meal" ? "🍽️" : 
+                                          type === "training" ? "📚" : 
+                                          type === "visit" ? "🤝" : "🎉"
                                     anchors.centerIn: parent
                                     font.pixelSize: 16
                                 }
                             }
 
+                            // 日程详细信息
                             Column {
                                 anchors.verticalCenter: parent.verticalCenter
                                 spacing: 2
 
+                                // 日程标题
                                 Text {
                                     text: title
                                     font.pixelSize: 14
@@ -584,6 +650,7 @@ Window {
                                     color: "#333"
                                 }
 
+                                // 日程时间
                                 Text {
                                     text: time
                                     font.pixelSize: 12
@@ -592,6 +659,7 @@ Window {
                             }
                         }
 
+                        // 点击交互
                         MouseArea {
                             anchors.fill: parent
                             onClicked: {

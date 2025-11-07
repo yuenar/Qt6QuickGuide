@@ -17,23 +17,26 @@ import QtQuick.Window
 import QtQuick.Controls
 
 Window {
+    // 窗口基本属性
     width: 1200
     height: 800
     visible: true
     title: qsTr("第八章：状态和转换示例")
     color: "#f5f5f5"
 
+    // 主内容区域 - 使用SwipeView实现页面滑动切换
     SwipeView {
         id: swipeView
         anchors.fill: parent
         currentIndex: 0
 
-        // 8.1 红绿灯示例
+        // 8.1 红绿灯状态管理示例
         Item {
             Rectangle {
                 anchors.fill: parent
                 color: "#f5f5f5"
 
+                // 页面标题
                 Text {
                     text: "8.1 红绿灯状态管理"
                     font.pixelSize: 28
@@ -44,6 +47,7 @@ Window {
                     color: "#333"
                 }
 
+                // 红绿灯主体
                 Rectangle {
                     id: trafficLight
                     width: 120
@@ -52,24 +56,27 @@ Window {
                     radius: 15
                     anchors.centerIn: parent
 
-                    state: "red"
+                    state: "red"  // 初始状态为红灯
 
+                    // 状态定义 - 定义红绿灯的三种状态
                     states: [
+                        // 红灯状态
                         State {
                             name: "red"
+                            // 红灯亮起，其他灯暗淡
                             PropertyChanges {
                                 target: redLight
-                                color: "#F44336"
-                                scale: 1.2
+                                color: "#F44336"  // 红色
+                                scale: 1.2        // 放大突出
                             }
                             PropertyChanges {
                                 target: yellowLight
-                                color: "#666"
+                                color: "#666"     // 暗淡
                                 scale: 1.0
                             }
                             PropertyChanges {
                                 target: greenLight
-                                color: "#666"
+                                color: "#666"     // 暗淡
                                 scale: 1.0
                             }
                             PropertyChanges {
@@ -78,21 +85,23 @@ Window {
                                 color: "#F44336"
                             }
                         },
+                        // 黄灯状态
                         State {
                             name: "yellow"
                             PropertyChanges {
                                 target: redLight
-                                color: "#666"
+                                color: "#666"     // 暗淡
                                 scale: 1.0
                             }
+                            // 黄灯亮起
                             PropertyChanges {
                                 target: yellowLight
-                                color: "#FFEB3B"
-                                scale: 1.2
+                                color: "#FFEB3B"  // 黄色
+                                scale: 1.2        // 放大突出
                             }
                             PropertyChanges {
                                 target: greenLight
-                                color: "#666"
+                                color: "#666"     // 暗淡
                                 scale: 1.0
                             }
                             PropertyChanges {
@@ -101,22 +110,24 @@ Window {
                                 color: "#FFEB3B"
                             }
                         },
+                        // 绿灯状态
                         State {
                             name: "green"
                             PropertyChanges {
                                 target: redLight
-                                color: "#666"
+                                color: "#666"     // 暗淡
                                 scale: 1.0
                             }
                             PropertyChanges {
                                 target: yellowLight
-                                color: "#666"
+                                color: "#666"     // 暗淡
                                 scale: 1.0
                             }
+                            // 绿灯亮起
                             PropertyChanges {
                                 target: greenLight
-                                color: "#4CAF50"
-                                scale: 1.2
+                                color: "#4CAF50"  // 绿色
+                                scale: 1.2        // 放大突出
                             }
                             PropertyChanges {
                                 target: statusText
@@ -126,24 +137,28 @@ Window {
                         }
                     ]
 
+                    // 三个灯的垂直布局
                     Column {
                         anchors.centerIn: parent
                         spacing: 20
 
+                        // 红灯
                         Rectangle {
                             id: redLight
                             width: 80
                             height: 80
                             radius: 40
-                            color: "#666"
+                            color: "#666"  // 默认暗淡颜色
                             anchors.horizontalCenter: parent.horizontalCenter
 
+                            // 颜色变化动画
                             Behavior on color {
                                 ColorAnimation {
                                     duration: 300
                                 }
                             }
 
+                            // 缩放变化动画
                             Behavior on scale {
                                 NumberAnimation {
                                     duration: 300
@@ -151,20 +166,23 @@ Window {
                             }
                         }
 
+                        // 黄灯
                         Rectangle {
                             id: yellowLight
                             width: 80
                             height: 80
                             radius: 40
-                            color: "#666"
+                            color: "#666"  // 默认暗淡颜色
                             anchors.horizontalCenter: parent.horizontalCenter
 
+                            // 颜色变化动画
                             Behavior on color {
                                 ColorAnimation {
                                     duration: 300
                                 }
                             }
 
+                            // 缩放变化动画
                             Behavior on scale {
                                 NumberAnimation {
                                     duration: 300
@@ -172,20 +190,23 @@ Window {
                             }
                         }
 
+                        // 绿灯
                         Rectangle {
                             id: greenLight
                             width: 80
                             height: 80
                             radius: 40
-                            color: "#666"
+                            color: "#666"  // 默认暗淡颜色
                             anchors.horizontalCenter: parent.horizontalCenter
 
+                            // 颜色变化动画
                             Behavior on color {
                                 ColorAnimation {
                                     duration: 300
                                 }
                             }
 
+                            // 缩放变化动画
                             Behavior on scale {
                                 NumberAnimation {
                                     duration: 300
@@ -194,11 +215,13 @@ Window {
                         }
                     }
 
+                    // 自动切换定时器
                     Timer {
-                        interval: 2000
-                        running: true
-                        repeat: true
+                        interval: 2000    // 2秒间隔
+                        running: true     // 自动运行
+                        repeat: true      // 重复执行
                         onTriggered: {
+                            // 按照红->绿->黄->红的顺序循环切换
                             if (trafficLight.state === "red") {
                                 trafficLight.state = "green"
                             } else if (trafficLight.state === "green") {
@@ -210,6 +233,7 @@ Window {
                     }
                 }
 
+                // 状态显示文本
                 Text {
                     id: statusText
                     text: "停止"
@@ -219,6 +243,7 @@ Window {
                     anchors.top: trafficLight.bottom
                     anchors.topMargin: 30
 
+                    // 文本颜色变化动画
                     Behavior on color {
                         ColorAnimation {
                             duration: 300
@@ -226,12 +251,14 @@ Window {
                     }
                 }
 
+                // 手动控制按钮
                 Row {
                     anchors.bottom: parent.bottom
                     anchors.horizontalCenter: parent.horizontalCenter
                     anchors.bottomMargin: 50
                     spacing: 15
 
+                    // 红灯按钮
                     Rectangle {
                         width: 80
                         height: 40
@@ -250,6 +277,7 @@ Window {
                         }
                     }
 
+                    // 黄灯按钮
                     Rectangle {
                         width: 80
                         height: 40
@@ -268,6 +296,7 @@ Window {
                         }
                     }
 
+                    // 绿灯按钮
                     Rectangle {
                         width: 80
                         height: 40
