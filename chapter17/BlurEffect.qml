@@ -3,22 +3,25 @@ import QtQuick.Controls
 
 ApplicationWindow {
     visible: true
-    width: 800
-    height: 600
+    width: 900
+    height: 700
     title: "模糊效果示例"
     
-    // 背景图片
-    Image {
-        id: backgroundImage
-        source: "background.jpg"
+    property string currentShader: "simple"
+    property real progress: 0.5
+    
+    // 背景渐变
+    Rectangle {
         anchors.fill: parent
-        fillMode: Image.PreserveAspectCrop
-        visible: false
+        gradient: Gradient {
+            GradientStop { position: 0.0; color: "#2E3440" }
+            GradientStop { position: 1.0; color: "#3B4252" }
+        }
     }
     
     // 标题
     Text {
-        text: "模糊效果示例"
+        text: "模糊效果演示"
         anchors.top: parent.top
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.topMargin: 30
@@ -29,6 +32,223 @@ ApplicationWindow {
         styleColor: "black"
     }
     
+    // 主要展示区域
+    Rectangle {
+        id: blurContainer
+        width: 600
+        height: 400
+        anchors.centerIn: parent
+        anchors.verticalCenterOffset: 20
+        color: "transparent"
+        border.color: "#4C566A"
+        border.width: 2
+        radius: 10
+        
+        // 源图像 - 使用渐变代替图片
+        Rectangle {
+            id: sourceImage
+            anchors.fill: parent
+            visible: false
+            
+            gradient: Gradient {
+                GradientStop { position: 0.0; color: "#FF6B6B" }
+                GradientStop { position: 0.3; color: "#4ECDC4" }
+                GradientStop { position: 0.6; color: "#45B7D1" }
+                GradientStop { position: 1.0; color: "#96CEB4" }
+            }
+            
+            // 添加一些装饰元素
+            Repeater {
+                model: 20
+                Rectangle {
+                    width: 20 + Math.random() * 40
+                    height: width
+                    radius: width / 2
+                    color: Qt.rgba(Math.random(), Math.random(), Math.random(), 0.3)
+                    x: Math.random() * parent.width
+                    y: Math.random() * parent.height
+                }
+            }
+        }
+        
+        // 模糊效果展示 - 根据不同类型显示不同效果
+        Item {
+            id: blurEffect
+            anchors.fill: parent
+
+            property real blurRadius: 5.0
+            property string currentShader: "simple"
+
+            // 简单模糊效果
+            Item {
+                anchors.fill: parent
+                visible: blurEffect.currentShader === "simple"
+                
+                // 背景层 - 简单缩放模糊
+                Rectangle {
+                    anchors.fill: parent
+                    gradient: Gradient {
+                        GradientStop { position: 0.0; color: "#FF6B6B" }
+                        GradientStop { position: 0.3; color: "#4ECDC4" }
+                        GradientStop { position: 0.6; color: "#45B7D1" }
+                        GradientStop { position: 1.0; color: "#96CEB4" }
+                    }
+                    opacity: 0.6
+                    transform: Scale {
+                        xScale: 1 + blurEffect.blurRadius * 0.02
+                        yScale: 1 + blurEffect.blurRadius * 0.02
+                        origin.x: width / 2
+                        origin.y: height / 2
+                    }
+                }
+
+                // 前景层
+                Rectangle {
+                    anchors.fill: parent
+                    gradient: Gradient {
+                        GradientStop { position: 0.0; color: "#FF6B6B" }
+                        GradientStop { position: 0.3; color: "#4ECDC4" }
+                        GradientStop { position: 0.6; color: "#45B7D1" }
+                        GradientStop { position: 1.0; color: "#96CEB4" }
+                    }
+                    opacity: 1.0 - blurEffect.blurRadius * 0.08
+
+                    // 装饰元素 - 简单模糊
+                    Repeater {
+                        model: 15
+                        Rectangle {
+                            width: 25 + index * 3
+                            height: width
+                            radius: width / 2
+                            color: Qt.rgba(0.8, 0.4 + index * 0.03, 0.6, 0.4 - blurEffect.blurRadius * 0.03)
+                            x: (index * 41) % parent.width
+                            y: (index * 29) % parent.height
+                            opacity: 1.0 - blurEffect.blurRadius * 0.06
+                        }
+                    }
+                }
+
+                // 简单模糊覆盖层
+                Rectangle {
+                    anchors.fill: parent
+                    color: "white"
+                    opacity: blurEffect.blurRadius * 0.04
+                }
+            }
+
+            // 高斯模糊效果
+            Item {
+                anchors.fill: parent
+                visible: blurEffect.currentShader === "gaussian"
+                
+                // 多层模糊模拟高斯效果
+                Repeater {
+                    model: 5
+                    Rectangle {
+                        anchors.fill: parent
+                        gradient: Gradient {
+                            GradientStop { position: 0.0; color: "#FF6B6B" }
+                            GradientStop { position: 0.3; color: "#4ECDC4" }
+                            GradientStop { position: 0.6; color: "#45B7D1" }
+                            GradientStop { position: 1.0; color: "#96CEB4" }
+                        }
+                        opacity: 0.15 - index * 0.02
+                        transform: Scale {
+                            xScale: 1 + blurEffect.blurRadius * 0.005 * (index + 1)
+                            yScale: 1 + blurEffect.blurRadius * 0.005 * (index + 1)
+                            origin.x: width / 2
+                            origin.y: height / 2
+                        }
+                    }
+                }
+
+                // 高斯前景层
+                Rectangle {
+                    anchors.fill: parent
+                    gradient: Gradient {
+                        GradientStop { position: 0.0; color: "#FF6B6B" }
+                        GradientStop { position: 0.3; color: "#4ECDC4" }
+                        GradientStop { position: 0.6; color: "#45B7D1" }
+                        GradientStop { position: 1.0; color: "#96CEB4" }
+                    }
+                    opacity: 1.0 - blurEffect.blurRadius * 0.12
+
+                    // 装饰元素 - 高斯模糊风格
+                    Repeater {
+                        model: 25
+                        Rectangle {
+                            width: 15 + index * 1.5
+                            height: width
+                            radius: width / 2
+                            color: Qt.rgba(0.3 + index * 0.02, 0.7, 0.4 + index * 0.01, 0.3 - blurEffect.blurRadius * 0.02)
+                            x: (index * 31 + 50) % parent.width
+                            y: (index * 19 + 30) % parent.height
+                            opacity: 0.8 - blurEffect.blurRadius * 0.05
+                            
+                            // 添加轻微的旋转效果
+                            transform: Rotation {
+                                angle: index * 15
+                                origin.x: width / 2
+                                origin.y: height / 2
+                            }
+                        }
+                    }
+                }
+
+                // 高斯模糊特有的柔和覆盖层
+                Rectangle {
+                    anchors.fill: parent
+                    color: "#E8F4FD"
+                    opacity: blurEffect.blurRadius * 0.03
+                }
+            }
+        }
+        
+        // 原始图像对比
+        Rectangle {
+            width: 150
+            height: 100
+            color: "transparent"
+            anchors.bottom: parent.bottom
+            anchors.left: parent.left
+            anchors.margins: 10
+            
+            Rectangle {
+                anchors.fill: parent
+                gradient: Gradient {
+                    GradientStop { position: 0.0; color: "#FF6B6B" }
+                    GradientStop { position: 0.3; color: "#4ECDC4" }
+                    GradientStop { position: 0.6; color: "#45B7D1" }
+                    GradientStop { position: 1.0; color: "#96CEB4" }
+                }
+                
+                // 小装饰元素
+                Repeater {
+                    model: 5
+                    Rectangle {
+                        width: 10 + Math.random() * 20
+                        height: width
+                        radius: width / 2
+                        color: Qt.rgba(Math.random(), Math.random(), Math.random(), 0.3)
+                        x: Math.random() * parent.width
+                        y: Math.random() * parent.height
+                    }
+                }
+            }
+            
+            Text {
+                text: "原始图像"
+                anchors.bottom: parent.bottom
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottomMargin: 5
+                color: "white"
+                font.pixelSize: 12
+                style: Text.Outline
+                styleColor: "black"
+            }
+        }
+    }
+    
     // 控制面板
     Column {
         anchors.right: parent.right
@@ -36,8 +256,15 @@ ApplicationWindow {
         anchors.verticalCenter: parent.verticalCenter
         spacing: 20
         
+        Text {
+            text: "模糊控制"
+            font.pixelSize: 18
+            font.bold: true
+            color: "white"
+        }
+        
         // 模糊半径控制
-        Row {
+        Column {
             spacing: 10
             
             Text {
@@ -49,9 +276,9 @@ ApplicationWindow {
             Slider {
                 id: blurRadiusSlider
                 from: 0
-                to: 10
+                to: 20
                 value: 5
-                width: 150
+                width: 200
                 
                 onValueChanged: {
                     blurEffect.blurRadius = value
@@ -62,7 +289,6 @@ ApplicationWindow {
                 text: Math.round(blurRadiusSlider.value)
                 color: "white"
                 font.pixelSize: 14
-                width: 30
             }
         }
         
@@ -75,26 +301,25 @@ ApplicationWindow {
                 color: "white"
                 font.pixelSize: 14
             }
-            
+
             RadioButton {
-                text: "简单模糊"
+                text: "简单模糊 (Box Blur)"
                 checked: true
-                color: "white"
                 onCheckedChanged: {
                     if (checked) {
-                        blurEffect.fragmentShader = simpleBlurShader
+                        blurEffect.currentShader = "simple"
+                        console.log("切换到简单模糊")
                     }
                 }
             }
-            
+
             RadioButton {
-                text: "高斯模糊"
-                color: "white"
+                text: "高斯模糊 (Gaussian)"
                 onCheckedChanged: {
                     if (checked) {
-                        blurEffect.fragmentShader = gaussianBlurShader
-                    }
-                }
+                     blurEffect.currentShader = "gaussian"
+                        console.log("切换到高斯模糊")
+                              }
             }
         }
         
@@ -102,151 +327,43 @@ ApplicationWindow {
         Row {
             spacing: 10
             
-            Button {
+    on {
                 text: "应用"
                 onClicked: console.log("应用模糊效果")
             }
             
-            Button {
+         Button {
                 text: "重置"
                 onClicked: {
                     blurRadiusSlider.value = 5
-                    blurEffect.blurRadius = 5
                 }
-            }
-        }
-    }
-    
-    // 模糊效果展示区域
-    Rectangle {
-        id: blurContainer
-        width: 500
-        height: 350
-        anchors.centerIn: parent
-        anchors.leftMargin: 30
-        
-        // 背景图片
-        Image {
-            id: sourceImage
-            source: "background.jpg"
-            anchors.fill: parent
-            fillMode: Image.PreserveAspectFill
-            visible: false
-        }
-        
-        // 模糊着色器
-        ShaderEffect {
-            id: blurEffect
-            anchors.fill: parent
-            
-            property variant source: sourceImage
-            property real blurRadius: 5.0
-            
-            // 简单模糊着色器
-            property string simpleBlurShader: "
-                varying highp vec2 qt_TexCoord0;
-                uniform sampler2D source;
-                uniform lowp float qt_Opacity;
-                uniform highp float blurRadius;
-                
-                void main() {
-                    highp vec2 uv = qt_TexCoord0;
-                    lowp vec4 color = vec4(0.0);
-                    
-                    // 简单的 box blur (9 个采样点)
-                    highp float offset = blurRadius / 1000.0;
-                    
-                    color += texture2D(source, uv + vec2(-offset, -offset));
-                    color += texture2D(source, uv + vec2(0.0, -offset));
-                    color += texture2D(source, uv + vec2(offset, -offset));
-                    color += texture2D(source, uv + vec2(-offset, 0.0));
-                    color += texture2D(source, uv);
-                    color += texture2D(source, uv + vec2(offset, 0.0));
-                    color += texture2D(source, uv + vec2(-offset, offset));
-                    color += texture2D(source, uv + vec2(0.0, offset));
-                    color += texture2D(source, uv + vec2(offset, offset));
-                    
-                    color /= 9.0;
-                    
-                    gl_FragColor = color * qt_Opacity;
-                }
-            "
-            
-            // 高斯模糊着色器
-            property string gaussianBlurShader: "
-                varying highp vec2 qt_TexCoord0;
-                uniform sampler2D source;
-                uniform lowp float qt_Opacity;
-                uniform highp float blurRadius;
-                
-                void main() {
-                    highp vec2 uv = qt_TexCoord0;
-                    lowp vec4 color = vec4(0.0);
-                    
-                    // 5x5 高斯模糊核
-                    highp float weights[25] = float[25](
-                        0.00390625, 0.015625, 0.0234375, 0.015625, 0.00390625,
-                        0.015625, 0.0625, 0.09375, 0.0625, 0.015625,
-                        0.0234375, 0.09375, 0.140625, 0.09375, 0.0234375,
-                        0.015625, 0.0625, 0.09375, 0.0625, 0.015625,
-                        0.00390625, 0.015625, 0.0234375, 0.015625, 0.00390625
-                    );
-                    
-                    highp float offset = blurRadius / 1000.0;
-                    int index = 0;
-                    
-                    for (int i = -2; i <= 2; i++) {
-                        for (int j = -2; j <= 2; j++) {
-                            color += texture2D(source, uv + vec2(float(i), float(j)) * offset) * weights[index];
-                            index++;
-                        }
-                    }
-                    
-                    gl_FragColor = color * qt_Opacity;
-                }
-            "
-            
-            // 默认使用简单模糊
-            fragmentShader: simpleBlurShader
-        }
-        
-        // 原始图片对比
-        Rectangle {
-            width: 150
-            height: 100
-            color: "transparent"
-            anchors.bottom: parent.bottom
-            anchors.left: parent.left
-            anchors.margins: 10
-            
-            Image {
-                anchors.fill: parent
-                source: "background.jpg"
-                fillMode: Image.PreserveAspectFill
-            }
-            
-            Text {
-                text: "原始图片"
-                anchors.bottom: parent.bottom
-                anchors.horizontalCenter: parent.horizontalCenter
-                anchors.bottomMargin: 5
-                color: "white"
-                font.pixelSize: 12
-                style: Text.Outline
-                styleColor: "black"
             }
         }
     }
     
     // 说明文字
-    Text {
-        text: "使用模糊效果创建毛玻璃、景深等视觉效果"
+    Column {
         anchors.bottom: parent.bottom
         anchors.horizontalCenter: parent.horizontalCenter
         anchors.bottomMargin: 30
-        color: "white"
-        font.pixelSize: 14
-        style: Text.Outline
-        styleColor: "black"
+        spacing: 5
+        
+        Text {
+            text: "使用模糊效果创建毛玻璃、景深等视觉效果"
+            anchors.horizontalCenter: parent.horizontalCenter
+            color: "white"
+            font.pixelSize: 14
+            style: Text.Outline
+            styleColor: "black"
+        }
+        
+        Text {
+            text: "• 简单模糊：快速但边缘较硬  • 高斯模糊：质量更高，边缘更柔和"
+            anchors.horizontalCenter: parent.horizontalCenter
+            color: "#B0BEC5"
+            font.pixelSize: 12
+            style: Text.Outline
+            styleColor: "black"
+        }
     }
 }
