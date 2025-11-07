@@ -1,8 +1,10 @@
+
+
 /**************************************************************************
  * Copyright(C),2025,BNE
  * 模块名称:   对话框组件示例
  * 文件名:     CustomDialogExample.qml
- * 模块功能:  
+ * 模块功能:
  * 			- 演示自定义对话框组件的使用
  * 			- 展示不同类型的对话框
  * 			- 演示对话框的交互功能
@@ -11,7 +13,6 @@
  * 版本号:     V1.0.0
  * 说明:      展示对话框组件的实际应用
  ***************************************************************************/
-
 import QtQuick
 import QtQuick.Window
 
@@ -22,7 +23,7 @@ Window {
     title: qsTr("对话框组件示例")
     color: "#f5f5f5"
 
-  {
+    Column {
         anchors.centerIn: parent
         spacing: 20
 
@@ -122,7 +123,7 @@ Window {
         title: "提示"
         message: "这是一个基本的对话框示例"
         confirmText: "好的"
-        showCancel: false  // 不显示取消按钮
+        showCancel: false // 不显示取消按钮
 
         onConfirmed: {
             console.log("基本对话框已确认")

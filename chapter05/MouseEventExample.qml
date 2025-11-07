@@ -1,3 +1,22 @@
+/**************************************************************************
+ * Copyright(C),2025,BNE
+ * 模块名称:   鼠标事件处理示例
+ * 文件名:     MouseEventExample.qml
+ * 模块功能:  
+ * 			- 演示基本鼠标事件（单击、双击、长按）
+ * 			- 演示鼠标按钮检测（左键、右键、中键）
+ * 			- 演示鼠标悬停和位置追踪
+ * 			- 演示鼠标滚轮事件
+ * 			- 演示组合事件处理
+ * 创建者:     zhangyu
+ * 创建日期:   2025-11-06
+ * 版本号:     V1.0.0
+ * 说明:      演示MouseArea组件的各种鼠标事件处理方式
+ * 历史记录:
+ * 1、修改者:   zhangyu
+ *    修改日期: 2025-11-06
+ *    修改内容: 初版，创建文件
+ ***************************************************************************/
 import QtQuick
 import QtQuick.Window
 
@@ -8,10 +27,12 @@ Window {
     title: qsTr("鼠标事件处理示例")
     color: "#f5f5f5"
     
+    // 可滚动容器 - 当内容超出窗口高度时可以滚动
     Flickable {
         anchors.fill: parent
-        contentHeight: column.height + 60
+        contentHeight: column.height + 60  // 内容高度
         
+        // 主布局容器 - 垂直排列所有示例
         Column {
             id: column
             anchors.left: parent.left
@@ -19,6 +40,7 @@ Window {
             anchors.margins: 30
             spacing: 30
             
+            // 页面标题
             Text {
                 text: "鼠标事件处理示例"
                 font.pixelSize: 28
@@ -26,11 +48,12 @@ Window {
                 color: "#333"
             }
             
-            // 基本鼠标事件
+            // 基本鼠标事件示例 - 演示单击、双击、长按事件
             Column {
                 spacing: 15
                 width: parent.width
                 
+                // 章节标题
                 Text {
                     text: "1. 基本鼠标事件"
                     font.pixelSize: 18
@@ -38,17 +61,20 @@ Window {
                     color: "#2196F3"
                 }
                 
+                // 水平排列三个事件示例
                 Row {
                     spacing: 20
                     
+                    // 单击事件示例
                     Rectangle {
                         width: 150
                         height: 100
-                        color: mouseArea1.pressed ? "#1976D2" : "#2196F3"
+                        color: mouseArea1.pressed ? "#1976D2" : "#2196F3"  // 按下时变色
                         radius: 8
                         
-                        property int clickCount: 0
+                        property int clickCount: 0  // 单击计数器
                         
+                        // 显示计数文字
                         Text {
                             text: "单击计数\n" + parent.clickCount
                             anchors.centerIn: parent
@@ -57,19 +83,23 @@ Window {
                             horizontalAlignment: Text.AlignHCenter
                         }
                         
+                        // 鼠标交互区域
                         MouseArea {
                             id: mouseArea1
                             anchors.fill: parent
                             
+                            // 单击事件处理
                             onClicked: {
                                 parent.clickCount++
                                 console.log("单击事件，总计: " + parent.clickCount)
                             }
                             
+                            // 按下事件处理
                             onPressed: {
                                 console.log("鼠标按下")
                             }
                             
+                            // 释放事件处理
                             onReleased: {
                                 console.log("鼠标释放")
                             }
