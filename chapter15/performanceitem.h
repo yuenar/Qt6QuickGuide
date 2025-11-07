@@ -4,7 +4,7 @@
 #include <QQuickItem>
 #include <QSGNode>
 #include <QSGGeometryNode>
-#include <QSGFlatColorMaterial>
+#include <QSGVertexColorMaterial>
 #include <QTimer>
 
 class PerformanceItem : public QQuickItem
