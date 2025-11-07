@@ -11,43 +11,43 @@ Item {
     property real iconSize: 24
     property bool enabled: true
     property bool pressed: false
+    property bool hovered: false
     
     width: iconSize + 16
     height: iconSize + 16
     
     // 图标显示
-    Image {
+    Text {
         id: iconImage
-        source: iconButton.iconSource
-        width: iconButton.iconSize
-        height: iconButton.iconSize
         anchors.centerIn: parent
-        fillMode: Image.PreserveAspectFit
-        smooth: true
-        sourceSize.width: iconButton.iconSize
-        sourceSize.height: iconButton.iconSize
-        
-        // 颜色叠加
-        Rectangle {
-            anchors.fill: iconImage
-            color: iconButton.color
-            visible: iconImage.status === Image.Loading || iconImage.status === Image.Error
-            radius: iconButton.iconSize / 2
-            
-            Text {
-                anchors.centerIn: parent
-                text: iconButton.iconSource ? "?" : ""
-                color: "white"
-                font.pixelSize: iconButton.iconSize / 2
-                visible: iconImage.status === Image.Error
-            }
-        }
+        text: getIconText()
+        color: iconButton.color
+        font.pixelSize: iconButton.iconSize * 0.6
+        font.family: "Segoe UI Symbol"
+        horizontalAlignment: Text.AlignHCenter
+        verticalAlignment: Text.AlignVCenter
+    }
+    
+    function getIconText() {
+        var source = iconButton.iconSource
+        if (source.includes("play_small") || source.includes("play_large") || source.includes("play.png")) return "▶"
+        if (source.includes("pause")) return "⏸"
+        if (source.includes("next")) return "⏭"
+        if (source.includes("previous")) return "⏮"
+        if (source.includes("shuffle")) return "🔀"
+        if (source.includes("repeat")) return "🔁"
+        if (source.includes("favorite")) return "♥"
+        if (source.includes("more")) return "⋯"
+        if (source.includes("back")) return "←"
+        if (source === "") return ""
+        return "●"
     }
     
     // 点击区域
     MouseArea {
         anchors.fill: parent
         enabled: iconButton.enabled
+        hoverEnabled: true
         
         onPressed: {
             iconButton.pressed = true
@@ -69,14 +69,22 @@ Item {
             iconButton.pressed = false
             iconImage.scale = 1.0
         }
+        
+        onEntered: {
+            iconButton.hovered = true
+        }
+        
+        onExited: {
+            iconButton.hovered = false
+        }
     }
     
     // 悬停效果
     Rectangle {
         anchors.fill: parent
-        color: pressed ? Qt.rgba(color.r, color.g, color.b, 0.15) : 
-                Qt.rgba(color.r, color.g, color.b, 0.05)
-        visible: enabled && (pressed || hoverEnabled)
+        color: pressed ? Qt.rgba(0.5, 0.5, 0.5, 0.15) : 
+                Qt.rgba(0.5, 0.5, 0.5, 0.05)
+        visible: enabled && (pressed || hovered) && iconImage.text !== ""
         radius: width / 2
         
         Behavior on color {
@@ -89,7 +97,7 @@ Item {
         anchors.fill: parent
         color: "black"
         opacity: enabled ? 0 : 0.3
-        visible: !enabled
+        visible: !enabled && iconImage.text !== ""
         radius: width / 2
     }
     
@@ -121,7 +129,7 @@ Item {
     property string toolTip: ""
     
     ToolTip {
-        visible: iconButton.hovered && iconButton.toolTip.length > 0
+        visible: iconButton.hovered && iconButton.toolTip !== ""
         text: iconButton.toolTip
         delay: 500
     }
