@@ -1,3 +1,17 @@
+/**************************************************************************
+ * Copyright(C),2025,BNE
+ * 模块名称:   ScrollView滚动视图示例
+ * 文件名:     ScrollViewExample.qml
+ * 模块功能:  
+ * 			- 演示ScrollView的基本用法
+ * 			- 展示滚动视图与ListView的结合
+ * 			- 演示自定义滚动内容
+ * 创建者:     zhangyu
+ * 创建日期:   2025-11-07
+ * 版本号:     V1.0.0
+ * 说明:      展示滚动视图的使用方法
+ ***************************************************************************/
+
 import QtQuick
 import QtQuick.Controls
 
@@ -15,6 +29,7 @@ ApplicationWindow {
             anchors.centerIn: parent
             spacing: 30
             
+            // 标题文本
             Text {
                 text: "ScrollView 滚动视图示例"
                 font.pixelSize: 24
@@ -22,7 +37,7 @@ ApplicationWindow {
                 anchors.horizontalCenter: parent.horizontalCenter
             }
             
-            // 基本ScrollView示例
+            // 基本ScrollView示例 - 演示基础滚动功能
             Rectangle {
                 width: 700
                 height: 200
@@ -42,14 +57,17 @@ ApplicationWindow {
                         font.bold: true
                     }
                     
+                    // 滚动视图 - 内容超出视图大小时显示滚动条
                     ScrollView {
                         width: parent.width - 40
                         height: 150
-                        clip: true
+                        clip: true  // 裁剪超出部分
                         
+                        // 设置内容区域大小
                         contentWidth: 1000
                         contentHeight: 300
                         
+                        // 滚动内容 - 大于ScrollView的矩形
                         Rectangle {
                             width: 1000
                             height: 300
@@ -70,7 +88,7 @@ ApplicationWindow {
                 }
             }
             
-            // ListView与ScrollView结合示例
+            // ListView与ScrollView结合示例 - 演示列表滚动
             Rectangle {
                 width: 700
                 height: 250
@@ -90,14 +108,17 @@ ApplicationWindow {
                         font.bold: true
                     }
                     
+                    // 滚动视图包含ListView
                     ScrollView {
                         width: parent.width - 40
                         height: 200
                         clip: true
                         
+                        // 列表视图 - 显示大量数据项
                         ListView {
                             model: ListModel {
                                 id: listModel
+                                // 动态生成50个列表项
                                 Component.onCompleted: {
                                     for (var i = 1; i <= 50; i++) {
                                         append({
@@ -116,13 +137,14 @@ ApplicationWindow {
         }
     }
     
-    // 自定义委托
+    // 自定义委托 - 定义列表项的外观
     Component {
         id: customDelegate
         
         Rectangle {
             width: ListView.view.width
             height: 60
+            // 交替背景色
             color: index % 2 === 0 ? "#f8f9fa" : "white"
             border.color: "#e9ecef"
             border.width: 1
@@ -133,6 +155,7 @@ ApplicationWindow {
                 anchors.margins: 15
                 spacing: 15
                 
+                // 圆形编号图标
                 Rectangle {
                     width: 40
                     height: 40
@@ -147,10 +170,12 @@ ApplicationWindow {
                     }
                 }
                 
+                // 文本信息列
                 Column {
                     anchors.verticalCenter: parent.verticalCenter
                     spacing: 5
                     
+                    // 标题文本
                     Text {
                         text: model.title
                         font.pixelSize: 16
@@ -158,6 +183,7 @@ ApplicationWindow {
                         color: "#2c3e50"
                     }
                     
+                    // 描述文本
                     Text {
                         text: model.description
                         font.pixelSize: 12
@@ -166,10 +192,12 @@ ApplicationWindow {
                 }
             }
             
+            // 鼠标交互区域
             MouseArea {
                 anchors.fill: parent
                 hoverEnabled: true
                 
+                // 鼠标悬停效果
                 onEntered: parent.color = "#e3f2fd"
                 onExited: parent.color = index % 2 === 0 ? "#f8f9fa" : "white"
                 onClicked: {

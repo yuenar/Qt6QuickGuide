@@ -1,3 +1,17 @@
+/**************************************************************************
+ * Copyright(C),2025,BNE
+ * 模块名称:   对话框组件示例
+ * 文件名:     CustomDialogExample.qml
+ * 模块功能:  
+ * 			- 演示自定义对话框组件的使用
+ * 			- 展示不同类型的对话框
+ * 			- 演示对话框的交互功能
+ * 创建者:     zhangyu
+ * 创建日期:   2025-11-07
+ * 版本号:     V1.0.0
+ * 说明:      展示对话框组件的实际应用
+ ***************************************************************************/
+
 import QtQuick
 import QtQuick.Window
 
@@ -8,10 +22,11 @@ Window {
     title: qsTr("对话框组件示例")
     color: "#f5f5f5"
 
-    Column {
+  {
         anchors.centerIn: parent
         spacing: 20
 
+        // 页面标题
         Text {
             text: "对话框组件示例"
             font.pixelSize: 24
@@ -20,7 +35,7 @@ Window {
             anchors.horizontalCenter: parent.horizontalCenter
         }
 
-        // 基本对话框
+        // 基本对话框触发按钮 - 蓝色主题
         Rectangle {
             width: 200
             height: 50
@@ -40,7 +55,7 @@ Window {
             }
         }
 
-        // 确认对话框
+        // 确认对话框触发按钮 - 绿色主题
         Rectangle {
             width: 200
             height: 50
@@ -60,7 +75,7 @@ Window {
             }
         }
 
-        // 警告对话框
+        // 警告对话框触发按钮 - 橙色主题
         Rectangle {
             width: 200
             height: 50
@@ -80,7 +95,7 @@ Window {
             }
         }
 
-        // 删除确认对话框
+        // 删除确认对话框触发按钮 - 红色主题
         Rectangle {
             width: 200
             height: 50
@@ -101,20 +116,20 @@ Window {
         }
     }
 
-    // 基本对话框
+    // 基本对话框 - 只有确认按钮的简单提示
     CustomDialog {
         id: basicDialog
         title: "提示"
         message: "这是一个基本的对话框示例"
         confirmText: "好的"
-        showCancel: false
+        showCancel: false  // 不显示取消按钮
 
         onConfirmed: {
             console.log("基本对话框已确认")
         }
     }
 
-    // 确认对话框
+    // 确认对话框 - 标准的确认/取消对话框
     CustomDialog {
         id: confirmDialog
         title: "确认操作"
@@ -131,7 +146,7 @@ Window {
         }
     }
 
-    // 警告对话框
+    // 警告对话框 - 带有警告信息的对话框
     CustomDialog {
         id: warningDialog
         title: "警告"
@@ -148,7 +163,7 @@ Window {
         }
     }
 
-    // 删除确认对话框
+    // 删除确认对话框 - 危险操作的确认对话框
     CustomDialog {
         id: deleteDialog
         title: "确认删除"

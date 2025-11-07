@@ -10,24 +10,58 @@ ApplicationWindow {
     visible: true
     title: qsTr("Qt Quick 6 完整编程指南")
 
-    property var chapterList: [
-        { name: "第三章：基本可视元素", path: "chapter03" },
-        { name: "第四章：定位器和布局", path: "chapter04" },
-        { name: "第五章：用户输入处理", path: "chapter05" },
-        { name: "第六章：模型、视图与委托", path: "chapter06" },
-        { name: "第七章：动画系统", path: "chapter07" },
-        { name: "第八章：状态和转换", path: "chapter08" },
-        { name: "第九章：自定义组件开发", path: "chapter09" },
-        { name: "第十章：Qt Quick Controls", path: "chapter10" },
-        { name: "第十一章：数据绑定与属性", path: "chapter11" },
-        { name: "第十二章：JavaScript 集成", path: "chapter12" },
-        { name: "第十三章：Canvas 画布", path: "chapter13" },
-        { name: "第十四章：实战项目案例", path: "chapter14" },
-        { name: "第十五章：场景图机制", path: "chapter15" },
-        { name: "第十六章：性能优化", path: "chapter16" },
-        { name: "第十七章：高级渲染技术", path: "chapter17" },
-        { name: "第十八章：架构设计与工程实践", path: "chapter18" }
-    ]
+    property var chapterList: [{
+            "name": "第三章：基本可视元素",
+            "path": "chapter03"
+        }, {
+            "name": "第四章：定位器和布局",
+            "path": "chapter04"
+        }, {
+            "name": "第五章：用户输入处理",
+            "path": "chapter05"
+        }, {
+            "name": "第六章：模型、视图与委托",
+            "path": "chapter06"
+        }, {
+            "name": "第七章：动画系统",
+            "path": "chapter07"
+        }, {
+            "name": "第八章：状态和转换",
+            "path": "chapter08"
+        }, {
+            "name": "第九章：自定义组件开发",
+            "path": "chapter09"
+        }, {
+            "name": "第十章：Qt Quick Controls",
+            "path": "chapter10"
+        }, {
+            "name": "第十一章：数据绑定与属性",
+            "path": "chapter11"
+        }, {
+            "name": "第十二章：JavaScript 集成",
+            "path": "chapter12"
+        }, {
+            "name": "第十三章：Canvas 画布",
+            "path": "chapter13"
+        }, {
+            "name": "第十四章：实战项目案例",
+            "path": "chapter14"
+        }, {
+            "name": "第十五章：场景图机制",
+            "path": "chapter15"
+        }, {
+            "name": "第十六章：性能优化",
+            "path": "chapter16"
+        }, {
+            "name": "第十七章：高级渲染技术",
+            "path": "chapter17"
+        }, {
+            "name": "第十八章：架构设计与工程实践",
+            "path": "chapter18"
+        }, {
+            "name": "第十九章：Qt5到Qt6迁移指南",
+            "path": "chapter19"
+        }]
 
     RowLayout {
         anchors.fill: parent
@@ -57,13 +91,13 @@ ApplicationWindow {
 
                 Repeater {
                     model: chapterList
-                    
+
                     Rectangle {
                         width: parent.width - 20
                         height: 50
                         color: mouseArea.containsMouse ? "#e3f2fd" : "transparent"
                         radius: 5
-                        
+
                         Text {
                             text: modelData.name
                             anchors.left: parent.left
@@ -72,7 +106,7 @@ ApplicationWindow {
                             font.pixelSize: 14
                             color: "#333"
                         }
-                        
+
                         MouseArea {
                             id: mouseArea
                             anchors.fill: parent

@@ -1,3 +1,17 @@
+/**************************************************************************
+ * Copyright(C),2025,BNE
+ * 模块名称:   Qt Quick Controls按钮控件综合示例
+ * 文件名:     ButtonControlsExample.qml
+ * 模块功能:  
+ * 			- 演示各种按钮控件的用法
+ * 			- 展示选择控件(CheckBox、RadioButton、Switch)
+ * 			- 演示特殊按钮(DelayButton、MenuButton)
+ * 创建者:     zhangyu
+ * 创建日期:   2025-11-07
+ * 版本号:     V1.0.0
+ * 说明:      全面展示Qt Quick Controls按钮控件
+ ***************************************************************************/
+
 import QtQuick
 import QtQuick.Window
 import QtQuick.Controls
@@ -8,6 +22,7 @@ ApplicationWindow {
     visible: true
     title: qsTr("Qt Quick Controls 按钮控件示例")
     
+    // 滚动视图 - 支持内容超出窗口时滚动
     ScrollView {
         anchors.fill: parent
         
@@ -16,6 +31,7 @@ ApplicationWindow {
             padding: 20
             spacing: 20
             
+            // 标题文本
             Text {
                 text: "Qt Quick Controls 按钮控件示例"
                 font.pixelSize: 24
@@ -23,11 +39,12 @@ ApplicationWindow {
                 color: "#333"
             }
             
+            // 主要内容区域 - 三列布局
             Row {
                 width: parent.width - 40
                 spacing: 20
                 
-                // 左侧：基本按钮
+                // 左侧：基本按钮控件
                 Column {
                     width: 280
                     spacing: 15
@@ -39,6 +56,7 @@ ApplicationWindow {
                         color: "#2196F3"
                     }
                     
+                    // Button控件组 - 标准按钮的各种状态
                     GroupBox {
                         title: "Button 按钮"
                         width: parent.width
@@ -47,6 +65,7 @@ ApplicationWindow {
                             spacing: 10
                             width: parent.width
                             
+                            // 默认按钮 - 最基本的按钮样式
                             Button {
                                 text: "默认按钮"
                                 onClicked: {
@@ -54,11 +73,13 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 禁用按钮 - 不可交互状态
                             Button {
                                 text: "禁用按钮"
                                 enabled: false
                             }
                             
+                            // 高亮按钮 - 强调重要操作
                             Button {
                                 text: "高亮按钮"
                                 highlighted: true
@@ -67,6 +88,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 扁平按钮 - 无背景样式
                             Button {
                                 text: "扁平按钮"
                                 flat: true
@@ -77,6 +99,7 @@ ApplicationWindow {
                         }
                     }
                     
+                    // RoundButton控件组 - 圆形按钮，适合图标操作
                     GroupBox {
                         title: "RoundButton 圆形按钮"
                         width: parent.width
@@ -84,6 +107,7 @@ ApplicationWindow {
                         Row {
                             spacing: 10
                             
+                            // 添加按钮
                             RoundButton {
                                 text: "+"
                                 onClicked: {
@@ -91,6 +115,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 删除按钮
                             RoundButton {
                                 text: "-"
                                 onClicked: {
@@ -98,6 +123,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 关闭按钮
                             RoundButton {
                                 text: "×"
                                 onClicked: {
@@ -105,6 +131,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 帮助按钮 - 高亮显示
                             RoundButton {
                                 text: "?"
                                 highlighted: true
@@ -115,6 +142,7 @@ ApplicationWindow {
                         }
                     }
                     
+                    // ToolButton控件组 - 工具栏按钮，通常用于工具栏
                     GroupBox {
                         title: "ToolButton 工具按钮"
                         width: parent.width
@@ -122,6 +150,7 @@ ApplicationWindow {
                         Row {
                             spacing: 5
                             
+                            // 文件工具按钮
                             ToolButton {
                                 text: "文件"
                                 onClicked: {
@@ -129,6 +158,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 编辑工具按钮
                             ToolButton {
                                 text: "编辑"
                                 onClicked: {
@@ -136,6 +166,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 视图工具按钮
                             ToolButton {
                                 text: "视图"
                                 onClicked: {
@@ -143,6 +174,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 帮助工具按钮
                             ToolButton {
                                 text: "帮助"
                                 onClicked: {
@@ -153,7 +185,7 @@ ApplicationWindow {
                     }
                 }
                 
-                // 中间：选择按钮
+                // 中间：选择控件
                 Column {
                     width: 300
                     spacing: 15
@@ -165,6 +197,7 @@ ApplicationWindow {
                         color: "#2196F3"
                     }
                     
+                    // CheckBox控件组 - 复选框，支持多选
                     GroupBox {
                         title: "CheckBox 复选框"
                         width: parent.width
@@ -173,6 +206,7 @@ ApplicationWindow {
                             spacing: 10
                             width: parent.width
                             
+                            // 默认选中的复选框
                             CheckBox {
                                 text: "选项 1"
                                 checked: true
@@ -181,6 +215,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 未选中的复选框
                             CheckBox {
                                 text: "选项 2"
                                 onToggled: {
@@ -188,11 +223,13 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 禁用状态的复选框
                             CheckBox {
                                 text: "选项 3 (禁用)"
                                 enabled: false
                             }
                             
+                            // 三态复选框 - 支持选中、未选中、部分选中三种状态
                             CheckBox {
                                 text: "三态复选框"
                                 tristate: true
@@ -204,10 +241,12 @@ ApplicationWindow {
                         }
                     }
                     
+                    // RadioButton控件组 - 单选按钮，只能选择一个
                     GroupBox {
                         title: "RadioButton 单选按钮"
                         width: parent.width
                         
+                        // 按钮组 - 管理单选按钮的互斥选择
                         ButtonGroup {
                             id: radioGroup
                         }
@@ -216,6 +255,7 @@ ApplicationWindow {
                             spacing: 10
                             width: parent.width
                             
+                            // 默认选中的单选按钮
                             RadioButton {
                                 text: "选项 A"
                                 checked: true
@@ -225,6 +265,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 未选中的单选按钮
                             RadioButton {
                                 text: "选项 B"
                                 ButtonGroup.group: radioGroup
@@ -233,6 +274,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 另一个选项
                             RadioButton {
                                 text: "选项 C"
                                 ButtonGroup.group: radioGroup
@@ -241,6 +283,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 禁用状态的单选按钮
                             RadioButton {
                                 text: "选项 D (禁用)"
                                 enabled: false
@@ -249,6 +292,7 @@ ApplicationWindow {
                         }
                     }
                     
+                    // Switch控件组 - 开关控件，类似移动设备的开关
                     GroupBox {
                         title: "Switch 开关"
                         width: parent.width
@@ -257,6 +301,7 @@ ApplicationWindow {
                             spacing: 10
                             width: parent.width
                             
+                            // WiFi开关 - 默认关闭
                             Row {
                                 spacing: 10
                                 
@@ -273,6 +318,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 蓝牙开关 - 默认开启
                             Row {
                                 spacing: 10
                                 
@@ -290,6 +336,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // GPS开关 - 禁用状态
                             Row {
                                 spacing: 10
                                 
@@ -308,7 +355,7 @@ ApplicationWindow {
                     }
                 }
                 
-                // 右侧：特殊按钮
+                // 右侧：特殊按钮控件
                 Column {
                     width: 280
                     spacing: 15
@@ -320,6 +367,7 @@ ApplicationWindow {
                         color: "#2196F3"
                     }
                     
+                    // DelayButton控件组 - 延迟按钮，防止误操作
                     GroupBox {
                         title: "DelayButton 延迟按钮"
                         width: parent.width
@@ -328,14 +376,16 @@ ApplicationWindow {
                             spacing: 10
                             width: parent.width
                             
+                            // 延迟按钮 - 需要长按指定时间才能激活
                             DelayButton {
                                 text: "长按删除"
-                                delay: 2000
+                                delay: 2000  // 延迟2秒
                                 onActivated: {
                                     console.log("延迟按钮被激活")
                                 }
                             }
                             
+                            // 说明文本
                             Text {
                                 text: "需要长按 2 秒才能激活"
                                 font.pixelSize: 12
@@ -344,6 +394,7 @@ ApplicationWindow {
                         }
                     }
                     
+                    // MenuButton控件组 - 带菜单的按钮
                     GroupBox {
                         title: "MenuButton 菜单按钮"
                         width: parent.width
@@ -352,11 +403,13 @@ ApplicationWindow {
                             spacing: 10
                             width: parent.width
                             
+                            // 菜单按钮 - 点击显示上下文菜单
                             Button {
                                 id: menuButton
                                 text: "显示菜单"
                                 onClicked: contextMenu.open()
                                 
+                                // 上下文菜单定义
                                 Menu {
                                     id: contextMenu
                                     
@@ -372,7 +425,7 @@ ApplicationWindow {
                                         text: "保存"
                                         onTriggered: console.log("保存被点击")
                                     }
-                                    MenuSeparator {}
+                                    MenuSeparator {}  // 菜单分隔符
                                     MenuItem {
                                         text: "退出"
                                         onTriggered: console.log("退出被点击")
@@ -382,6 +435,7 @@ ApplicationWindow {
                         }
                     }
                     
+                    // 按钮状态示例 - 演示按钮的动态状态变化
                     GroupBox {
                         title: "按钮状态示例"
                         width: parent.width
@@ -390,8 +444,10 @@ ApplicationWindow {
                             spacing: 10
                             width: parent.width
                             
+                            // 点击计数器
                             property int clickCount: 0
                             
+                            // 计数按钮 - 显示点击次数
                             Button {
                                 id: counterButton
                                 text: "点击计数: " + parent.clickCount
@@ -401,6 +457,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 重置按钮 - 清零计数器
                             Button {
                                 text: "重置计数"
                                 onClicked: {
@@ -408,6 +465,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 切换按钮状态 - 启用/禁用计数按钮
                             Button {
                                 text: counterButton.enabled ? "禁用计数按钮" : "启用计数按钮"
                                 onClicked: {
@@ -417,6 +475,7 @@ ApplicationWindow {
                         }
                     }
                     
+                    // 按钮组合示例 - 常见的对话框按钮布局
                     GroupBox {
                         title: "按钮组合示例"
                         width: parent.width
@@ -424,6 +483,7 @@ ApplicationWindow {
                         Row {
                             spacing: 5
                             
+                            // 确定按钮 - 主要操作，高亮显示
                             Button {
                                 text: "确定"
                                 highlighted: true
@@ -432,6 +492,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 取消按钮 - 次要操作
                             Button {
                                 text: "取消"
                                 onClicked: {
@@ -439,6 +500,7 @@ ApplicationWindow {
                                 }
                             }
                             
+                            // 应用按钮 - 扁平样式
                             Button {
                                 text: "应用"
                                 flat: true

@@ -1,3 +1,17 @@
+/**************************************************************************
+ * Copyright(C),2025,BNE
+ * 模块名称:   自定义组件开发示例
+ * 文件名:     CustomButtonExample.qml
+ * 模块功能:  
+ * 			- 演示自定义按钮组件的使用
+ * 			- 展示自定义卡片组件的实现
+ * 			- 演示自定义输入组件的开发
+ * 创建者:     zhangyu
+ * 创建日期:   2025-11-07
+ * 版本号:     V1.0.0
+ * 说明:      展示自定义组件开发的最佳实践
+ ***************************************************************************/
+
 import QtQuick
 import QtQuick.Window
 
@@ -13,6 +27,7 @@ Window {
         anchors.margins: 20
         spacing: 20
         
+        // 页面标题
         Text {
             text: "自定义组件开发示例"
             font.pixelSize: 24
@@ -20,12 +35,13 @@ Window {
             color: "#333"
         }
         
+        // 主要内容区域 - 三列布局展示不同的自定义组件
         Row {
             width: parent.width
             height: parent.height - 60
             spacing: 20
             
-            // 左侧：自定义按钮
+            // 左侧：自定义按钮组件示例
             Column {
                 width: 280
                 height: parent.height
@@ -38,6 +54,7 @@ Window {
                     color: "#2196F3"
                 }
                 
+                // 按钮展示容器
                 Rectangle {
                     width: parent.width
                     height: 400
@@ -51,6 +68,7 @@ Window {
                         anchors.margins: 20
                         spacing: 20
                         
+                        // 基本按钮示例
                         Text {
                             text: "基本按钮"
                             font.pixelSize: 14
@@ -58,6 +76,7 @@ Window {
                             color: "#666"
                         }
                         
+                        // 默认样式的自定义按钮
                         CustomButton {
                             text: "默认按钮"
                             onClicked: {
@@ -65,6 +84,7 @@ Window {
                             }
                         }
                         
+                        // 不同颜色主题的按钮
                         Text {
                             text: "不同颜色的按钮"
                             font.pixelSize: 14
@@ -75,6 +95,7 @@ Window {
                         Row {
                             spacing: 10
                             
+                            // 成功主题按钮 - 绿色系
                             CustomButton {
                                 text: "成功"
                                 backgroundColor: "#4CAF50"
@@ -85,6 +106,7 @@ Window {
                                 }
                             }
                             
+                            // 警告主题按钮 - 橙色系
                             CustomButton {
                                 text: "警告"
                                 backgroundColor: "#FF9800"
@@ -99,6 +121,7 @@ Window {
                         Row {
                             spacing: 10
                             
+                            // 危险主题按钮 - 红色系
                             CustomButton {
                                 text: "危险"
                                 backgroundColor: "#F44336"
@@ -109,6 +132,7 @@ Window {
                                 }
                             }
                             
+                            // 信息主题按钮 - 紫色系
                             CustomButton {
                                 text: "信息"
                                 backgroundColor: "#9C27B0"
@@ -120,6 +144,7 @@ Window {
                             }
                         }
                         
+                        // 带图标的按钮示例
                         Text {
                             text: "带图标的按钮"
                             font.pixelSize: 14
@@ -130,6 +155,7 @@ Window {
                         Row {
                             spacing: 10
                             
+                            // 下载按钮 - 带下载图标
                             CustomButton {
                                 text: "下载"
                                 icon: "⬇️"
@@ -141,6 +167,7 @@ Window {
                                 }
                             }
                             
+                            // 设置按钮 - 带设置图标
                             CustomButton {
                                 text: "设置"
                                 icon: "⚙️"
@@ -153,6 +180,7 @@ Window {
                             }
                         }
                         
+                        // 禁用状态示例
                         Text {
                             text: "禁用状态"
                             font.pixelSize: 14
@@ -160,6 +188,7 @@ Window {
                             color: "#666"
                         }
                         
+                        // 禁用状态的按钮
                         CustomButton {
                             text: "禁用按钮"
                             enabled: false
@@ -168,7 +197,7 @@ Window {
                 }
             }
             
-            // 中间：自定义卡片
+            // 中间：自定义卡片组件示例
             Column {
                 width: 300
                 height: parent.height
@@ -181,6 +210,7 @@ Window {
                     color: "#2196F3"
                 }
                 
+                // 卡片展示容器
                 Rectangle {
                     width: parent.width
                     height: 400
@@ -194,7 +224,7 @@ Window {
                         anchors.margins: 15
                         spacing: 15
                         
-                        // 简单卡片
+                        // 简单卡片 - 基础卡片布局
                         Rectangle {
                             id: simpleCard
                             width: parent.width
@@ -206,7 +236,7 @@ Window {
                             
                             property bool hovered: false
                             
-                            // 阴影效果
+                            // 阴影效果 - 模拟卡片阴影
                             Rectangle {
                                 anchors.fill: parent
                                 anchors.margins: -2
@@ -222,6 +252,7 @@ Window {
                                 }
                             }
                             
+                            // 卡片内容
                             Column {
                                 anchors.fill: parent
                                 anchors.margins: 15
@@ -243,6 +274,7 @@ Window {
                                 }
                             }
                             
+                            // 鼠标交互
                             MouseArea {
                                 anchors.fill: parent
                                 hoverEnabled: true
@@ -253,6 +285,7 @@ Window {
                                 }
                             }
                             
+                            // 悬停缩放效果
                             scale: hovered ? 1.02 : 1.0
                             Behavior on scale {
                                 PropertyAnimation { duration: 200 }
