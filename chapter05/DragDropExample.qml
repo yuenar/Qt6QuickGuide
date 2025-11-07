@@ -447,14 +447,12 @@ Window {
     // 回弹拖拽组件
     component BounceDragSection: Column {
         spacing: 15
+        width: parent.width
 
         Text {
             text: "4. 回弹拖拽效果"
-
-            font {
-                pixelSize: 18
-                bold: true
-            }
+            font.pixelSize: 18
+            font.bold: true
             color: "#2196F3"
         }
 
@@ -462,56 +460,47 @@ Window {
             width: parent.width
             height: 150
             color: "white"
+            border.color: "#e0e0e0"
+            border.width: 1
             radius: 8
-
-            border {
-                color: "#e0e0e0"
-                width: 1
-            }
 
             Repeater {
                 model: 3
 
                 Rectangle {
-                    required property int index
-
-                    // 尺寸和位置
                     width: 80
                     height: 80
+                    color: Qt.hsla(index * 0.3, 0.7, 0.6, 1.0)
+                    radius: 40
                     x: 100 + index * 120
                     y: 35
 
-                    // 外观
-                    color: Qt.hsla(index * 0.3, 0.7, 0.6, 1.0)
-                    radius: 40
-
-                    // 原始位置记录
-                    readonly property real originalX: x
-                    readonly property real originalY: y
+                    property real originalX: x
+                    property real originalY: y
 
                     Text {
+                        text: "弹性\n" + (index + 1)
                         anchors.centerIn: parent
-                        text: "弹性\n" + (parent.index + 1)
                         color: "white"
+                        font.bold: true
                         horizontalAlignment: Text.AlignHCenter
-
-                        font {
-                            bold: true
-                        }
                     }
 
-                    // 回弹动画
+                    // 🌟 核心修改 1: 增强 x 属性的回弹效果
                     Behavior on x {
                         NumberAnimation {
-                            duration: 500
+                            duration: 800 // 延长动画时间，使回弹更明显
                             easing.type: Easing.OutBack
+                            easing.overshoot: 2.5 // 增加回弹幅度
                         }
                     }
 
+                    // 🌟 核心修改 2: 增强 y 属性的回弹效果
                     Behavior on y {
                         NumberAnimation {
-                            duration: 500
+                            duration: 800 // 延长动画时间，使回弹更明显
                             easing.type: Easing.OutBack
+                            easing.overshoot: 2.5 // 增加回弹幅度
                         }
                     }
 
@@ -533,17 +522,12 @@ Window {
             }
 
             Text {
-                anchors {
-                    bottom: parent.bottom
-                    horizontalCenter: parent.horizontalCenter
-                    bottomMargin: 10
-                }
+                anchors.bottom: parent.bottom
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.bottomMargin: 10
                 text: "拖拽后会自动回到原位置"
+                font.pixelSize: 12
                 color: "#666"
-
-                font {
-                    pixelSize: 12
-                }
             }
         }
     }

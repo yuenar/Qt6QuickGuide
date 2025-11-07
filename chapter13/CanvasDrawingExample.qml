@@ -4,13 +4,12 @@ import QtQuick.Controls
 
 ApplicationWindow {
     id: rootWindow
-
     height: 700
     width: 900
     visible: true
     title: qsTr("Canvas 画布绘制示例")
 
-    ScrollView {
+    SwipeView {
         anchors.fill: parent
 
         Row {
