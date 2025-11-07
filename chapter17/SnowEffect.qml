@@ -56,7 +56,6 @@ Item {
         // 湍流
         Turbulence {
             strength: 15
-            frequency: 0.1
         }
     }
     

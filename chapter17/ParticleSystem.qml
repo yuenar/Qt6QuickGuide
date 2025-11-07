@@ -97,7 +97,6 @@ ApplicationWindow {
 
                     Turbulence {
                         strength: turbulenceSlider.value
-                        frequency: 0.1
                     }
                 }
 

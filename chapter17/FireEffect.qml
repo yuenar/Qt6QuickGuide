@@ -92,7 +92,6 @@ Item {
         Turbulence {
             groups: ["fire", "smoke"]
             strength: 30
-            frequency: 0.2
         }
         
         // 年龄影响器 - 让粒子随时间变化

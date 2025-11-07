@@ -5,7 +5,7 @@ project(Chapter17AdvancedRendering VERSION 1.0.0 LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 17)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Quick Qml)
+find_package(Qt6 REQUIRED COMPONENTS Core Quick Qml ShaderTools)
 
 qt_standard_project_setup()
 
@@ -30,8 +30,20 @@ qt_add_executable(ShaderEffects
 qt_add_qml_module(ShaderEffects
     URI ShaderEffects
     VERSION 1.0
-    QML_FILES ShaderEffects.qml WaveEffect.qml GlowEffect.qml
-    RESOURCES shaders/wave.frag shaders/glow.frag shaders/noise.frag
+    QML_FILES ShaderEffects.qml WaveEffect.qml GlowEffect.qml NoiseEffect.qml
+)
+
+# 添加着色器并编译为 .qsb 文件
+qt_add_shaders(ShaderEffects "shaders"
+    BATCHABLE
+    PRECOMPILE
+    OPTIMIZED
+    PREFIX "/qt/qml/ShaderEffects"
+    BASE shaders
+    FILES
+        shaders/wave.frag
+        shaders/glow.frag
+        shaders/noise.frag
 )
 
 target_link_libraries(ShaderEffects PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
