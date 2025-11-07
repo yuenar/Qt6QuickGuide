@@ -18,6 +18,9 @@ qt_add_qml_module(CanvasDrawingExample
     URI CanvasDrawingExample
     VERSION 1.0
     QML_FILES CanvasDrawingExample.qml
+    ShapesDrawingPage.qml
+    EffectsDrawingPage.qml
+    BasicDrawingPage.qml
 )
 
 target_link_libraries(CanvasDrawingExample PRIVATE Qt6::Core Qt6::Quick)

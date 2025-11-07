@@ -1,436 +1,244 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtMultimedia
+import Chapter14.MusicApi 1.0
 
 ApplicationWindow {
     id: window
     visible: true
-    width: 450
-    height: 900
-    title: "音乐播放器"
+    width: 540
+    height: 960
+    title: "网络音乐播放器"
+
+    // 实例化 C++ API 管理器
+    MusicApiManager {
+        id: apiManager
+
+        // C++ API 发生错误时，可以显示给用户
+        onErrorOccurred: function (errorMessage) {
+            // <-- 修复 1: 使用 function(param)
+            console.error("API Error:", errorMessage)
+        }
+    }
+
+    // ----------------------------------------------------
+    // QML 媒体播放器组件
+    // ----------------------------------------------------
+    MediaPlayer {
+        id: mediaPlayer
+        source: apiManager.currentPlayUrl
+
+        audioOutput: AudioOutput {
+            volume: window.volume
+        }
+
+        // 播放逻辑：当 C++ 成功更新 URL 后，自动播放
+        onSourceChanged: {
+            // <-- 修复 2: 检查 source.url 是否有效
+            if (source && source.url && source.url.toString().length > 0) {
+                mediaPlayer.play()
+            }
+        }
+
+        onPlaybackStateChanged: {
+            window.isPlaying = (playbackState === MediaPlayer.PlayingState)
+            if (playbackState === MediaPlayer.StoppedState) {
+                if (mediaPlayer.duration > 0
+                        && mediaPlayer.position >= mediaPlayer.duration - 100) {
+                    if (window.isRepeating) {
+                        mediaPlayer.seek(0)
+                        mediaPlayer.play()
+                    } else if (!window.isShuffled) {
+                        window.next()
+                    }
+                }
+            }
+        }
+
+        onErrorOccurred: {
+            console.error("MediaPlayer 错误:", errorString)
+            apiManager.errorOccurred("MediaPlayer Error: " + errorString)
+        }
+    }
 
     // 当前播放的歌曲信息
     property var currentSong: {
         title: "夜曲"
         artist: "周杰伦"
         album: "十一月的萧邦"
+        songMid: "002F44S90K5x7V"
         duration: "4:15"
-        cover: "qrc:/album1.jpg"
     }
 
     // 播放状态
     property bool isPlaying: false
-    property real progress: 0.25 // 播放进度
+    property real progress: (mediaPlayer.duration > 0 && mediaPlayer.position
+                             >= 0) ? mediaPlayer.position / mediaPlayer.duration : 0.0
     property bool isShuffled: false
     property bool isRepeating: false
+    property real volume: 1.0
 
     // 播放列表
     property var playlist: [{
             "title": "夜曲",
             "artist": "周杰伦",
-            "duration": "4:15",
-            "cover": "qrc:/album1.jpg"
+            "songMid": "002F44S90K5x7V",
+            "duration": "4:15"
         }, {
             "title": "青花瓷",
             "artist": "周杰伦",
-            "duration": "3:58",
-            "cover": "qrc:/album2.jpg"
+            "songMid": "001K8sR11Y8l8C",
+            "duration": "3:58"
         }, {
             "title": "稻香",
             "artist": "周杰伦",
-            "duration": "3:40",
-            "cover": "qrc:/album3.jpg"
+            "songMid": "0015LzU52H5T6M",
+            "duration": "3:40"
         }, {
             "title": "七里香",
             "artist": "周杰伦",
-            "duration": "4:02",
-            "cover": "qrc:/album4.jpg"
+            "songMid": "000J4N1r2y5F9L",
+            "duration": "4:02"
         }, {
             "title": "告白气球",
             "artist": "周杰伦",
-            "duration": "3:35",
-            "cover": "qrc:/album5.jpg"
+            "songMid": "003wFq973n67rF",
+            "duration": "3:35"
         }]
 
     // 自定义主题颜色
-    property color primaryColor: "#1DB954"
-    property color backgroundColor: "#121212"
-    property color surfaceColor: "#181818"
-    property color textColor: "#FFFFFF"
-    property color secondaryTextColor: "#B3B3B3"
+    readonly property color backgroundColor: "#121212"
+    readonly property color primaryColor: "#1DB954"
+    readonly property color secondaryColor: "#282828"
+    readonly property color textColor: "#FFFFFF"
+    readonly property color secondaryTextColor: "#B3B3B3"
 
     // 播放控制函数
     function play() {
-        isPlaying = true
-        console.log("开始播放:", currentSong.title || "未知歌曲")
+        if (mediaPlayer.source.url.toString().length === 0) {
+            apiManager.requestSongInfo(currentSong.songMid)
+        } else {
+            mediaPlayer.play()
+        }
     }
 
     function pause() {
-        isPlaying = false
-        console.log("暂停播放")
+        mediaPlayer.pause()
     }
 
     function next() {
         var currentIndex = playlist.indexOf(currentSong)
-        if (currentIndex < playlist.length - 1) {
-            currentSong = playlist[currentIndex + 1]
-            progress = 0
-            play()
-        }
-        console.log("下一首")
+        var nextIndex = (currentIndex + 1) % playlist.length
+        currentSong = playlist[nextIndex]
+        apiManager.requestSongInfo(currentSong.songMid)
+        console.log("下一首:", currentSong.title)
     }
 
     function previous() {
         var currentIndex = playlist.indexOf(currentSong)
-        if (currentIndex > 0) {
-            currentSong = playlist[currentIndex - 1]
-            progress = 0
-            play()
-        }
-        console.log("上一首")
+        var previousIndex = currentIndex > 0 ? currentIndex - 1 : playlist.length - 1
+        currentSong = playlist[previousIndex]
+        apiManager.requestSongInfo(currentSong.songMid)
+        console.log("上一首:", currentSong.title)
     }
 
     function toggleShuffle() {
         isShuffled = !isShuffled
-        console.log("随机播放:", isShuffled)
     }
 
     function toggleRepeat() {
         isRepeating = !isRepeating
-        console.log("循环播放:", isRepeating)
+        if (isRepeating) {
+            mediaPlayer.loops = MediaPlayer.Infinite
+        } else {
+            mediaPlayer.loops = 1
+        }
     }
 
     // 窗口背景
     Rectangle {
         anchors.fill: parent
         color: backgroundColor
-    }
 
-    // 顶部导航栏
-    Rectangle {
-        id: topBar
-        width: parent.width
-        height: 60
-        color: "transparent"
-
+        // 顶部导航栏
         RowLayout {
-            anchors.fill: parent
-            anchors.margins: 16
-
-            // 返回按钮
-            IconButton {
-                iconSource: "qrc:/back.png"
-                color: textColor
-                iconSize: 30
-                onClicked: console.log("返回")
-            }
-
-            Item {
-                Layout.fillWidth: true
-            }
-
-            // 标题
-            Text {
-                text: "播放中"
-                color: textColor
-                font.pixelSize: 18
-                font.weight: Font.Medium
-                verticalAlignment: Text.AlignVCenter
-            }
-
-            Item {
-                Layout.fillWidth: true
-            }
-
-            // 更多按钮
-            IconButton {
-                iconSource: "qrc:/more.png"
-                color: textColor
-                iconSize: 24
-                onClicked: console.log("更多选项")
-            }
-        }
-    }
-
-    // 专辑封面
-    Rectangle {
-        id: albumCoverContainer
-        width: 300
-        height: 300
-        radius: 12
-        color: "transparent"
-        anchors.centerIn: parent
-        anchors.top: topBar.bottom
-        anchors.topMargin: 40
-
-        Rectangle {
-            id: albumCover
-            anchors.fill: parent
-            color: "#333"
-            radius: 12
-
-            Rectangle {
-                anchors.fill: parent
-                color: "black"
-                opacity: 0.3
-                visible: !isPlaying
-                radius: parent.radius
-            }
-
-            // 播放图标
-            IconButton {
-                iconSource: isPlaying ? "qrc:/pause.png" : "qrc:/play.png"
-                color: "white"
-                iconSize: 60
-                anchors.centerIn: parent
-                visible: !mouseArea.pressed
-
-                onClicked: {
-                    if (isPlaying)
-                        pause()
-                    else
-                        play()
-                }
-            }
-
-            MouseArea {
-                id: mouseArea
-                anchors.fill: parent
-                onPressed: {
-                    albumCover.scale = 0.95
-                    playIcon.opacity = 0.7
-                }
-                onReleased: {
-                    albumCover.scale = 1.0
-                    playIcon.opacity = 1.0
-                    if (isPlaying)
-                        pause()
-                    else
-                        play()
-                }
-            }
-
-            IconButton {
-                id: playIcon
-                iconSource: isPlaying ? "qrc:/pause.png" : "qrc:/play.png"
-                color: "white"
-                iconSize: 60
-                anchors.centerIn: parent
-                opacity: 0
-            }
-        }
-
-        // 唱针效果
-        Rectangle {
-            width: 40
-            height: 200
-            color: "#666"
-            rotation: -30
+            id: topBar
+            width: parent.width
+            height: 56
             anchors.top: parent.top
-            anchors.topMargin: -20
             anchors.left: parent.left
-            anchors.leftMargin: -20
-            radius: 4
+            anchors.right: parent.right
+            spacing: 0
 
             Rectangle {
-                width: 8
-                height: 8
-                radius: 4
-                color: "#999"
-                anchors.top: parent.bottom
-                anchors.topMargin: -4
-                anchors.horizontalCenter: parent.horizontalCenter
-            }
-        }
-    }
-
-    // 歌曲信息
-    Column {
-        id: songInfo
-        spacing: 8
-        anchors.top: albumCoverContainer.bottom
-        anchors.topMargin: 30
-        anchors.horizontalCenter: parent.horizontalCenter
-
-        Text {
-            text: currentSong.title || ""
-            color: textColor
-            font.pixelSize: 24
-            font.weight: Font.Bold
-            horizontalAlignment: Text.AlignHCenter
-        }
-
-        Text {
-            text: (currentSong.artist || "") + " • " + (currentSong.album || "")
-            color: secondaryTextColor
-            font.pixelSize: 14
-            horizontalAlignment: Text.AlignHCenter
-        }
-    }
-
-    // 进度条
-    RowLayout {
-        id: progressRow
-        spacing: 16
-        anchors.top: songInfo.bottom
-        anchors.topMargin: 30
-        anchors.horizontalCenter: parent.horizontalCenter
-
-        Text {
-            text: "1:12"
-            color: secondaryTextColor
-            font.pixelSize: 12
-            verticalAlignment: Text.AlignVCenter
-        }
-
-        Rectangle {
-            id: progressSlider
-            width: 200
-            height: 4
-            color: "#333"
-            radius: 2
-
-            Rectangle {
-                width: parent.width * progress
-                height: parent.height
-                color: primaryColor
-                radius: parent.radius
-            }
-
-            Rectangle {
-                width: 16
-                height: 16
-                radius: 8
-                color: primaryColor
-                border.color: "white"
-                border.width: 2
-                x: (parent.width - width) * progress
-                y: (parent.height - height) / 2
-            }
-
-            MouseArea {
-                anchors.fill: parent
-                onClicked: function (mouse) {
-                    progress = mouse.x / width
-                    console.log("进度:", progress)
-                }
-            }
-        }
-
-        Text {
-            text: currentSong.duration || ""
-            color: secondaryTextColor
-            font.pixelSize: 12
-            verticalAlignment: Text.AlignVCenter
-        }
-    }
-
-    // 播放控制按钮
-    RowLayout {
-        spacing: 40
-        anchors.top: progressRow.bottom
-        anchors.topMargin: 40
-        anchors.horizontalCenter: parent.horizontalCenter
-
-        // 随机播放
-        IconButton {
-            iconSource: "qrc:/shuffle.png"
-            color: isShuffled ? primaryColor : secondaryTextColor
-            iconSize: 24
-            onClicked: toggleShuffle()
-        }
-
-        // 上一首
-        IconButton {
-            iconSource: "qrc:/previous.png"
-            color: textColor
-            iconSize: 28
-            onClicked: previous()
-        }
-
-        // 播放/暂停
-        IconButton {
-            iconSource: isPlaying ? "qrc:/pause_large.png" : "qrc:/play_large.png"
-            color: textColor
-            iconSize: 48
-            onClicked: {
-                if (isPlaying)
-                    pause()
-                else
-                    play()
-            }
-        }
-
-        // 下一首
-        IconButton {
-            iconSource: "qrc:/next.png"
-            color: textColor
-            iconSize: 28
-            onClicked: next()
-        }
-
-        // 循环播放
-        IconButton {
-            iconSource: "qrc:/repeat.png"
-            color: isRepeating ? primaryColor : secondaryTextColor
-            iconSize: 24
-            onClicked: toggleRepeat()
-        }
-    }
-
-    // 底部播放栏
-    Rectangle {
-        id: bottomBar
-        width: parent.width
-        height: 80
-        color: surfaceColor
-        anchors.bottom: parent.bottom
-
-        RowLayout {
-            anchors.fill: parent
-            anchors.margins: 16
-
-            // 当前歌曲封面
-            Rectangle {
-                width: 48
-                height: 48
-                color: "#333"
-                radius: 4
-            }
-
-            Column {
-                spacing: 4
                 Layout.fillWidth: true
+                Layout.fillHeight: true
+                color: "transparent"
 
                 Text {
-                    text: currentSong.title || ""
+                    anchors.centerIn: parent
+                    text: currentSong.album
                     color: textColor
-                    font.pixelSize: 14
+                    font.pixelSize: 16
                     font.weight: Font.Medium
                 }
-
-                Text {
-                    text: currentSong.artist || ""
-                    color: secondaryTextColor
-                    font.pixelSize: 12
-                }
             }
 
-            // 播放控制
-            RowLayout {
-                spacing: 16
+            IconButton {
+                iconSource: "qrc:/menu.png"
+                color: textColor
+                width: 24
+                height: 24
+                onClicked: console.log("打开菜单")
+            }
+        }
 
-                IconButton {
-                    iconSource: "qrc:/favorite.png"
-                    color: secondaryTextColor
-                    iconSize: 20
-                    onClicked: console.log("收藏")
+        // 专辑封面区域
+        Item {
+            id: coverArea
+            width: parent.width
+            height: parent.height - topBar.height - progressColumn.height - controlBar.height
+            anchors.top: topBar.bottom
+
+            // 专辑封面大图 (绑定 C++ 提供的封面 URL)
+            Image {
+                id: albumCover
+                source: apiManager.currentCoverUrl
+                width: parent.width * 0.8
+                height: width
+                anchors.centerIn: parent
+                //radius: 12
+                fillMode: Image.PreserveAspectCrop
+                smooth: true
+
+                // 封面旋转动画
+                RotationAnimator on rotation {
+                    running: isPlaying
+                    from: 0
+                    to: 360
+                    duration: 30000
+                    loops: Animation.Infinite
                 }
 
+                // 播放/暂停按钮的点击区域
+                MouseArea {
+                    anchors.fill: parent
+                    onClicked: {
+                        if (isPlaying)
+                            pause()
+                        else
+                            play()
+                    }
+                }
+
+                // 播放/暂停图标
                 IconButton {
-                    iconSource: isPlaying ? "qrc:/pause_small.png" : "qrc:/play_small.png"
+                    iconSource: isPlaying ? "qrc:/pause_big.png" : "qrc:/play_big.png"
                     color: textColor
-                    iconSize: 24
+                    iconSize: 48
+                    anchors.centerIn: parent
+                    visible: albumCover.status === Image.Ready
                     onClicked: {
                         if (isPlaying)
                             pause()
@@ -439,6 +247,251 @@ ApplicationWindow {
                     }
                 }
             }
+
+            // 唱针效果
+            Image {
+                source: "qrc:/needle.png" // <-- 再次检查此资源文件是否已加入 .qrc
+                width: 150
+                height: 150
+                anchors.horizontalCenter: parent.horizontalCenter
+                anchors.top: parent.top
+                anchors.topMargin: 20
+                z: 10
+
+                transformOrigin: Item.TopLeft
+
+                RotationAnimator on rotation {
+                    running: true
+                    from: isPlaying ? -15 : 0
+                    to: isPlaying ? 0 : -15
+                    duration: 200
+                }
+            }
+
+            // 歌曲标题和艺术家
+            Column {
+                anchors.top: albumCover.bottom
+                anchors.topMargin: 30
+                anchors.horizontalCenter: parent.horizontalCenter
+                spacing: 8
+
+                Text {
+                    text: currentSong.title
+                    color: textColor
+                    font.pixelSize: 24
+                    font.weight: Font.Bold
+                    anchors.horizontalCenter: parent.horizontalCenter
+                }
+
+                Text {
+                    text: currentSong.artist
+                    color: secondaryTextColor
+                    font.pixelSize: 16
+                    anchors.horizontalCenter: parent.horizontalCenter
+                }
+            }
         }
+
+        // 播放进度条和时间
+        ColumnLayout {
+            id: progressColumn
+            width: parent.width * 0.9
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: controlBar.top
+            anchors.bottomMargin: 16
+            spacing: 8
+
+            // 进度条
+            Slider {
+                id: progressSlider
+                Layout.fillWidth: true
+                from: 0
+                to: mediaPlayer.duration
+                value: mediaPlayer.position
+                stepSize: 1000
+
+                // 轨道颜色
+                background: Rectangle {
+                    implicitHeight: 4
+                    //radius: 2
+                    color: secondaryColor
+
+                    Rectangle {
+                        width: progressSlider.visualPosition * parent.width
+                        height: parent.height
+                        //radius: 2
+                        color: primaryColor
+                    }
+                }
+
+                // 滑块
+                handle: Rectangle {
+                    width: 14
+                    height: 14
+                    //radius: 7
+                    color: primaryColor
+                }
+
+                onMoved: {
+                    mediaPlayer.seek(value)
+                }
+            }
+
+            // 时间显示
+            RowLayout {
+                Layout.fillWidth: true
+
+                // 当前时间
+                Text {
+                    text: Qt.formatTime(mediaPlayer.position / 1000, "m:ss")
+                    color: secondaryTextColor
+                    font.pixelSize: 12
+                    Layout.alignment: Qt.AlignLeft
+                }
+
+                // 总时长
+                Text {
+                    text: mediaPlayer.duration > 0 ? Qt.formatTime(
+                                                         mediaPlayer.duration / 1000,
+                                                         "m:ss") : currentSong.duration
+                    color: secondaryTextColor
+                    font.pixelSize: 12
+                    Layout.alignment: Qt.AlignRight
+                }
+            }
+        }
+
+        // 主播放控制栏
+        RowLayout {
+            id: mainControls
+            width: parent.width * 0.9
+            anchors.horizontalCenter: parent.horizontalCenter
+            anchors.bottom: controlBar.top
+            anchors.bottomMargin: 80
+            spacing: 24
+
+            // 随机播放按钮
+            IconButton {
+                iconSource: isShuffled ? "qrc:/shuffle_active.png" : "qrc:/shuffle.png"
+                color: isShuffled ? primaryColor : secondaryTextColor
+                iconSize: 24
+                onClicked: toggleShuffle()
+            }
+
+            // 上一首
+            IconButton {
+                iconSource: "qrc:/previous.png"
+                color: textColor
+                iconSize: 32
+                onClicked: previous()
+            }
+
+            // 播放/暂停大按钮
+            IconButton {
+                iconSource: isPlaying ? "qrc:/pause_circle.png" : "qrc:/play_circle.png"
+                color: primaryColor
+                iconSize: 64
+                onClicked: {
+                    if (isPlaying)
+                        pause()
+                    else
+                        play()
+                }
+            }
+
+            // 下一首
+            IconButton {
+                iconSource: "qrc:/next.png"
+                color: textColor
+                iconSize: 32
+                onClicked: next()
+            }
+
+            // 循环播放按钮
+            IconButton {
+                iconSource: isRepeating ? "qrc:/repeat_active.png" : "qrc:/repeat.png"
+                color: isRepeating ? primaryColor : secondaryTextColor
+                iconSize: 24
+                onClicked: toggleRepeat()
+            }
+        }
+
+        // 底部播放信息条
+        Rectangle {
+            id: controlBar
+            width: parent.width
+            height: 60
+            anchors.bottom: parent.bottom
+            color: secondaryColor
+
+            RowLayout {
+                anchors.fill: parent
+                anchors.leftMargin: 12
+                anchors.rightMargin: 12
+                spacing: 12
+
+                // 专辑封面小图 (绑定 C++ 提供的封面 URL)
+                Image {
+                    source: apiManager.currentCoverUrl
+                    width: 48
+                    height: 48
+                    //radius: 4
+                    fillMode: Image.PreserveAspectCrop
+                }
+
+                // 歌曲信息
+                Column {
+                    spacing: 4
+                    Layout.fillWidth: true
+
+                    Text {
+                        text: currentSong.title
+                        color: textColor
+                        font.pixelSize: 14
+                        font.weight: Font.Medium
+                        elide: Text.ElideRight
+                    }
+
+                    Text {
+                        text: currentSong.artist
+                        color: secondaryTextColor
+                        font.pixelSize: 12
+                        elide: Text.ElideRight
+                    }
+                }
+
+                // 右侧控制
+                RowLayout {
+                    spacing: 16
+
+                    IconButton {
+                        iconSource: "qrc:/favorite.png"
+                        color: secondaryTextColor
+                        width: 20
+                        height: 20
+                        onClicked: console.log("收藏")
+                    }
+
+                    // 播放/暂停按钮
+                    IconButton {
+                        iconSource: isPlaying ? "qrc:/pause_small.png" : "qrc:/play_small.png"
+                        color: textColor
+                        width: 24
+                        height: 24
+                        onClicked: {
+                            if (isPlaying)
+                                pause()
+                            else
+                                play()
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    // 在组件加载完成后，调用 C++ API 获取第一首歌的链接
+    Component.onCompleted: {
+        apiManager.requestSongInfo(currentSong.songMid)
     }
 }
