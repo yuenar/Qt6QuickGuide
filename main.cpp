@@ -6,7 +6,7 @@ int main(int argc, char *argv[])
     QGuiApplication app(argc, argv);
 
     QQmlApplicationEngine engine;
-    const QUrl url(u"qrc:/QtQuickGuide/main.qml"_qs);
+    const QUrl url(u"qrc:/qt/qml/QtQuickGuide/main.qml"_qs);
     
     QObject::connect(
         &engine, &QQmlApplicationEngine::objectCreationFailed,

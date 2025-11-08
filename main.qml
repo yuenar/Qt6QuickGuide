@@ -59,7 +59,7 @@ ApplicationWindow {
             "name": "第十八章：架构设计与工程实践",
             "path": "chapter18"
         }, {
-            "name": "第十九章：Qt5到Qt6迁移指南",
+            "name": "第十九章：RHI渲染技术",
             "path": "chapter19"
         }]
 
@@ -113,7 +113,29 @@ ApplicationWindow {
                             hoverEnabled: true
                             onClicked: {
                                 console.log("选择了: " + modelData.name)
-                                // 这里可以加载对应章节的示例
+                                if (modelData.path === "chapter19") {
+                                    // 启动第19章RHI渲染示例程序
+                                    Qt.createQmlObject('
+                                        import QtQuick
+                                        import QtQuick.Window
+                                        Window {
+                                            id: rhiWindow
+                                            width: 1000
+                                            height: 700
+                                            visible: true
+                                            title: "第十九章：RHI渲染技术"
+                                            
+                                            Loader {
+                                                anchors.fill: parent
+                                                source: "qrc:/qt/qml/SceneGraphRendering/main.qml"
+                                                onLoaded: console.log("RHI示例已加载")
+                                            }
+                                        }
+                                    ', parent, "rhiWindow")
+                                } else {
+                                    // 其他章节暂时显示提示信息
+                                    console.log("章节示例开发中...")
+                                }
                             }
                         }
                     }
@@ -127,9 +149,12 @@ ApplicationWindow {
             Layout.fillHeight: true
             color: "white"
 
+            // 默认欢迎页面
             Column {
+                id: welcomePage
                 anchors.centerIn: parent
                 spacing: 30
+                visible: true
 
                 Text {
                     text: "Qt Quick 6 完整编程指南"
@@ -175,6 +200,15 @@ ApplicationWindow {
                         }
                     }
                 }
+            }
+
+            // 章节内容显示区域
+            Text {
+                anchors.centerIn: parent
+                text: "请点击左侧章节查看示例"
+                font.pixelSize: 18
+                color: "#666"
+                visible: welcomePage.visible
             }
         }
     }
