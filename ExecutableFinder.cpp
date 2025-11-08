@@ -52,10 +52,26 @@ QStringList ExecutableFinder::scanForExecutables()
     QStringList filters;
 #ifdef Q_OS_WIN
     filters << "*.exe";
+#elif defined(Q_OS_MAC)
+    // 在 macOS 上，查找 .app 包
+    filters << "*.app";
 #else
     filters << "*";
 #endif
     
+#ifdef Q_OS_MAC
+    // 在 macOS 上查找 .app 包
+    QFileInfoList appDirs = binDir.entryInfoList(filters, QDir::Dirs | QDir::NoDotAndDotDot);
+    
+    for (const QFileInfo &appDir : appDirs) {
+        QString appName = appDir.baseName(); // 去掉 .app 后缀
+        // 排除主程序本身
+        if (appName != "QtQuickGuideMain") {
+            executables.append(appDir.absoluteFilePath());
+            qDebug() << "Found executable:" << appDir.absoluteFilePath();
+        }
+    }
+#else
     QFileInfoList files = binDir.entryInfoList(filters, QDir::Files | QDir::Executable);
     
     for (const QFileInfo &fileInfo : files) {
@@ -65,6 +81,7 @@ QStringList ExecutableFinder::scanForExecutables()
             qDebug() << "Found executable:" << fileInfo.absoluteFilePath();
         }
     }
+#endif
     
     return executables;
 }
@@ -101,7 +118,16 @@ QString ExecutableFinder::mapChapterToExecutable(const QString &chapterPath)
     for (const QString &name : possibleNames) {
         for (const QString &execPath : m_executableList) {
             QFileInfo fileInfo(execPath);
-            if (fileInfo.baseName() == name) {
+            QString baseName = fileInfo.baseName();
+            
+#ifdef Q_OS_MAC
+            // 在 macOS 上，去掉 .app 后缀
+            if (baseName.endsWith(".app")) {
+                baseName = baseName.left(baseName.length() - 4);
+            }
+#endif
+            
+            if (baseName == name) {
                 return execPath;
             }
         }
@@ -160,7 +186,16 @@ QStringList ExecutableFinder::getExecutablesForChapter(const QString &chapterPat
     for (const QString &name : possibleNames) {
         for (const QString &execPath : m_executableList) {
             QFileInfo fileInfo(execPath);
-            if (fileInfo.baseName() == name) {
+            QString baseName = fileInfo.baseName();
+            
+#ifdef Q_OS_MAC
+            // 在 macOS 上，去掉 .app 后缀
+            if (baseName.endsWith(".app")) {
+                baseName = baseName.left(baseName.length() - 4);
+            }
+#endif
+            
+            if (baseName == name) {
                 chapterExecutables.append(execPath);
                 break;
             }
@@ -179,6 +214,13 @@ QString ExecutableFinder::getExecutableDisplayName(const QString &executablePath
     
     QFileInfo fileInfo(executablePath);
     QString baseName = fileInfo.baseName();
+    
+#ifdef Q_OS_MAC
+    // 在 macOS 上，去掉 .app 后缀
+    if (baseName.endsWith(".app")) {
+        baseName = baseName.left(baseName.length() - 4);
+    }
+#endif
     
     // 将驼峰命名转换为更友好的显示名称
     QString displayName = baseName;
@@ -267,12 +309,35 @@ bool ExecutableFinder::launchExecutable(const QString &executablePath)
     }
     
     QFileInfo fileInfo(executablePath);
-    if (!fileInfo.exists() || !fileInfo.isExecutable()) {
-        qWarning() << "Executable does not exist or is not executable:" << executablePath;
+    if (!fileInfo.exists()) {
+        qWarning() << "Executable does not exist:" << executablePath;
         return false;
     }
     
     qDebug() << "Launching executable:" << executablePath;
+    
+#ifdef Q_OS_MAC
+    // 在 macOS 上，使用 open 命令启动 .app 包
+    if (executablePath.endsWith(".app")) {
+        QStringList arguments;
+        arguments << executablePath;
+        bool success = QProcess::startDetached("open", arguments);
+        
+        if (success) {
+            qDebug() << "Successfully launched:" << executablePath;
+        } else {
+            qWarning() << "Failed to launch:" << executablePath;
+        }
+        
+        return success;
+    }
+#endif
+    
+    // 对于其他平台或非 .app 文件，使用原来的方法
+    if (!fileInfo.isExecutable()) {
+        qWarning() << "File is not executable:" << executablePath;
+        return false;
+    }
     
     // 使用QProcess::startDetached启动独立进程
     bool success = QProcess::startDetached(executablePath, QStringList(), fileInfo.absolutePath());

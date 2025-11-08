@@ -103,7 +103,7 @@ ApplicationWindow {
                         spacing: 2
                         
                         property bool expanded: false
-                        property var chapterExecutables: []
+                        property var chapterExecutables: executableFinder.getExecutablesForChapter(modelData.path)
 
                         // 章节标题
                         Rectangle {
@@ -141,11 +141,11 @@ ApplicationWindow {
                                     color: "#2196F3"
                                     radius: 10
                                     anchors.verticalCenter: parent.verticalCenter
-                                    visible: parent.parent.parent.chapterExecutables.length > 0
+                                    visible: parent.parent.parent.chapterExecutables && parent.parent.parent.chapterExecutables.length > 0
 
                                     Text {
                                         id: countText
-                                        text: parent.parent.parent.chapterExecutables.length
+                                        text: parent.parent.parent.chapterExecutables ? parent.parent.parent.chapterExecutables.length : 0
                                         color: "white"
                                         font.pixelSize: 11
                                         anchors.centerIn: parent
@@ -189,7 +189,7 @@ ApplicationWindow {
                         // 子菜单项
                         Column {
                             width: parent.width
-                            visible: parent.expanded && parent.chapterExecutables.length > 1
+                            visible: parent.expanded && parent.chapterExecutables && parent.chapterExecutables.length > 1
                             spacing: 1
 
                             Repeater {
@@ -237,10 +237,7 @@ ApplicationWindow {
                             }
                         }
 
-                        Component.onCompleted: {
-                            // 初始化时获取章节的可执行文件列表
-                            chapterExecutables = executableFinder.getExecutablesForChapter(modelData.path)
-                        }
+                        
                     }
                 }
             }
