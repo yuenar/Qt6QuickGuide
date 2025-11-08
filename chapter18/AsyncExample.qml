@@ -73,6 +73,7 @@ ApplicationWindow {
                         
                         Button {
                             text: "添加任务"
+                            enabled: taskNameField.text.trim() !== ""
                             onClicked: {
                                 addTask(taskNameField.text)
                             }
@@ -80,12 +81,13 @@ ApplicationWindow {
                         
                         Button {
                             text: "开始所有任务"
+                            enabled: taskListModel.count > 0
                             onClicked: {
                                 // 遍历所有等待中的任务并启动
                                 for (var i = 0; i < taskListModel.count; i++) {
                                     var item = taskListModel.get(i)
                                     if (item.status === "等待中") {
-                                        item.status = "执行中"
+                                        taskListModel.setProperty(i, "status", "执行中")
                                         startTask(i)
                                     }
                                 }
@@ -102,47 +104,26 @@ ApplicationWindow {
                             id: taskListModel
                         }
                         
-                        // 任务项委托：使用Loader动态加载TaskView
-                        delegate: Item {
+                        // 任务项委托：直接使用TaskView组件
+                        delegate: TaskView {
                             width: parent.width
                             height: 80
                             
-                            // 组件完成时加载任务视图
-                            Component.onCompleted: {
-                                loadTaskView(model.name, model.status, model.progress)
-                            }
-                          
-                            // 数据变化监听：实时更新任务状态
-                            Connections {
-                                target: model
-                                function onStatusChanged() {
-                                    if (taskViewLoader.item) {
-                                        taskViewLoader.item.taskStatus = model.status
-                                    }
-                                }
-                                function onProgressChanged() {
-                                    if (taskViewLoader.item) {
-                                        taskViewLoader.item.taskProgress = model.progress
-                                    }
-                                }
+                            // 数据绑定：直接绑定模型数据
+                            taskName: model.name
+                            taskStatus: model.status
+                            taskProgress: model.progress
+                            
+                            // 任务开始信号处理
+                            onTaskStarted: {
+                                taskListModel.setProperty(index, "status", "执行中")
+                                startTask(index)
                             }
                             
-                            // 动态加载器：异步加载TaskView组件
-                            Loader {
-                                id: taskViewLoader
-                                anchors.fill: parent
-                            }
-                            
-                            // 加载任务视图的函数
-                            function loadTaskView(name, status, progress) {
-                                taskViewLoader.source = "TaskView.qml"
-                                taskViewLoader.onLoaded.connect(function() {
-                                    if (taskViewLoader.item) {
-                                        taskViewLoader.item.taskName = name
-                                        taskViewLoader.item.taskStatus = status
-                                        taskViewLoader.item.taskProgress = progress
-                                    }
-                                })
+                            // 任务停止信号处理
+                            onTaskStopped: {
+                                taskListModel.setProperty(index, "status", "等待中")
+                                taskListModel.setProperty(index, "progress", 0)
                             }
                         }
                     }
@@ -182,20 +163,29 @@ ApplicationWindow {
     // 启动任务的函数：模拟异步任务执行
     function startTask(index) {
         // 创建定时器模拟异步任务
-        var timer = Qt.createQmlObject("import QtQuick 2.0; Timer {}", parent)
+        var timer = Qt.createQmlObject("import QtQuick; Timer {}", taskListView)
         timer.interval = 100      // 100ms间隔
         timer.repeat = true       // 重复执行
         timer.triggered.connect(function() {
-            var item = taskListModel.get(index)
-            if (item.progress < 100) {
-                // 随机增加进度，模拟任务执行
-                item.progress += Math.random() * 10
-                if (item.progress >= 100) {
-                    item.progress = 100
-                    item.status = "完成"
-                    timer.stop()      // 停止定时器
-                    timer.destroy()   // 销毁定时器对象
+            if (index < taskListModel.count) {
+                var item = taskListModel.get(index)
+                if (item && item.status === "执行中" && item.progress < 100) {
+                    // 随机增加进度，模拟任务执行
+                    var newProgress = Math.min(100, item.progress + Math.random() * 10)
+                    taskListModel.setProperty(index, "progress", newProgress)
+                    
+                    if (newProgress >= 100) {
+                        taskListModel.setProperty(index, "status", "完成")
+                        timer.stop()      // 停止定时器
+                        timer.destroy()   // 销毁定时器对象
+                    }
+                } else {
+                    timer.stop()
+                    timer.destroy()
                 }
+            } else {
+                timer.stop()
+                timer.destroy()
             }
         })
         timer.start()

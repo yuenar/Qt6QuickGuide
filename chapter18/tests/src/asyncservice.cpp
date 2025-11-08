@@ -1,8 +1,9 @@
 #include "asyncservice.h"
 #include <QThread>
 #include <QDebug>
+#include <QMetaObject>
 
-AsyncService::AsyncService(QObject *parent) : QObject(parent) {}
+AsyncService::AsyncService(QObject *parent) : QObject(parent), m_isProcessing(false) {}
 
 void AsyncService::setIsProcessing(bool processing)
 {
@@ -24,13 +25,17 @@ void AsyncService::simulateAsyncOperation()
             QThread::sleep(2);
             
             // 完成操作
-            emit operationCompleted("Async operation completed successfully");
+            QMetaObject::invokeMethod(this, [this]() {
+                emit operationCompleted("Async operation completed successfully");
+                setIsProcessing(false);
+            }, Qt::QueuedConnection);
             
         } catch (const std::exception &e) {
-            emit errorOccurred(QString("Async operation failed: %1").arg(e.what()));
+            QMetaObject::invokeMethod(this, [this, e]() {
+                emit errorOccurred(QString("Async operation failed: %1").arg(e.what()));
+                setIsProcessing(false);
+            }, Qt::QueuedConnection);
         }
-        
-        setIsProcessing(false);
     });
 }
 
