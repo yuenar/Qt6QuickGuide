@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Window
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuickGuide 1.0
 
 ApplicationWindow {
     id: window
@@ -9,6 +10,11 @@ ApplicationWindow {
     height: 800
     visible: true
     title: qsTr("Qt Quick 6 完整编程指南")
+
+    // 可执行文件查找器
+    ExecutableFinder {
+        id: executableFinder
+    }
 
     property var chapterList: [{
             "name": "第三章：基本可视元素",
@@ -92,51 +98,148 @@ ApplicationWindow {
                 Repeater {
                     model: chapterList
 
-                    Rectangle {
+                    Column {
                         width: parent.width - 20
-                        height: 50
-                        color: mouseArea.containsMouse ? "#e3f2fd" : "transparent"
-                        radius: 5
+                        spacing: 2
+                        
+                        property bool expanded: false
+                        property var chapterExecutables: []
 
-                        Text {
-                            text: modelData.name
-                            anchors.left: parent.left
-                            anchors.leftMargin: 15
-                            anchors.verticalCenter: parent.verticalCenter
-                            font.pixelSize: 14
-                            color: "#333"
-                        }
+                        // 章节标题
+                        Rectangle {
+                            width: parent.width
+                            height: 50
+                            color: chapterMouseArea.containsMouse ? "#e3f2fd" : "transparent"
+                            radius: 5
 
-                        MouseArea {
-                            id: mouseArea
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            onClicked: {
-                                console.log("选择了: " + modelData.name)
-                                if (modelData.path === "chapter19") {
-                                    // 启动第19章RHI渲染示例程序
-                                    Qt.createQmlObject('
-                                        import QtQuick
-                                        import QtQuick.Window
-                                        Window {
-                                            id: rhiWindow
-                                            width: 1000
-                                            height: 700
-                                            visible: true
-                                            title: "第十九章：RHI渲染技术"
-                                            
-                                            Loader {
-                                                anchors.fill: parent
-                                                source: "qrc:/qt/qml/SceneGraphRendering/main.qml"
-                                                onLoaded: console.log("RHI示例已加载")
-                                            }
-                                        }
-                                    ', parent, "rhiWindow")
-                                } else {
-                                    // 其他章节暂时显示提示信息
-                                    console.log("章节示例开发中...")
+                            Row {
+                                anchors.left: parent.left
+                                anchors.leftMargin: 15
+                                anchors.verticalCenter: parent.verticalCenter
+                                spacing: 10
+
+                                // 展开/收起图标
+                                Text {
+                                    text: parent.parent.parent.expanded ? "▼" : "▶"
+                                    font.pixelSize: 12
+                                    color: "#666"
+                                    anchors.verticalCenter: parent.verticalCenter
+                                }
+
+                                // 章节名称
+                                Text {
+                                    text: modelData.name
+                                    font.pixelSize: 14
+                                    color: "#333"
+                                    anchors.verticalCenter: parent.verticalCenter
+                                }
+
+                                // 示例数量标识
+                                Rectangle {
+                                    width: countText.width + 12
+                                    height: 20
+                                    color: "#2196F3"
+                                    radius: 10
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    visible: parent.parent.parent.chapterExecutables.length > 0
+
+                                    Text {
+                                        id: countText
+                                        text: parent.parent.parent.chapterExecutables.length
+                                        color: "white"
+                                        font.pixelSize: 11
+                                        anchors.centerIn: parent
+                                    }
                                 }
                             }
+
+                            MouseArea {
+                                id: chapterMouseArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                onClicked: {
+                                    console.log("选择了: " + modelData.name)
+                                    
+                                    // 获取该章节的所有可执行文件
+                                    var executables = executableFinder.getExecutablesForChapter(modelData.path)
+                                    parent.parent.chapterExecutables = executables
+                                    
+                                    if (executables.length === 0) {
+                                        console.log("未找到对应的可执行文件: " + modelData.name)
+                                        console.log("章节示例可能尚未编译或开发中...")
+                                        return
+                                    }
+                                    
+                                    if (executables.length === 1) {
+                                        // 只有一个可执行文件，直接启动
+                                        var success = executableFinder.launchExecutable(executables[0])
+                                        if (success) {
+                                            console.log("成功启动: " + modelData.name)
+                                        } else {
+                                            console.log("启动失败: " + modelData.name)
+                                        }
+                                    } else {
+                                        // 多个可执行文件，展开/收起子菜单
+                                        parent.parent.expanded = !parent.parent.expanded
+                                    }
+                                }
+                            }
+                        }
+
+                        // 子菜单项
+                        Column {
+                            width: parent.width
+                            visible: parent.expanded && parent.chapterExecutables.length > 1
+                            spacing: 1
+
+                            Repeater {
+                                model: parent.parent.chapterExecutables
+
+                                Rectangle {
+                                    width: parent.width
+                                    height: 40
+                                    color: subMouseArea.containsMouse ? "#f0f8ff" : "#fafafa"
+                                    radius: 3
+
+                                    Rectangle {
+                                        width: 2
+                                        height: parent.height - 10
+                                        color: "#2196F3"
+                                        anchors.left: parent.left
+                                        anchors.leftMargin: 25
+                                        anchors.verticalCenter: parent.verticalCenter
+                                    }
+
+                                    Text {
+                                        text: executableFinder.getExecutableDisplayName(modelData)
+                                        anchors.left: parent.left
+                                        anchors.leftMargin: 35
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        font.pixelSize: 13
+                                        color: "#555"
+                                    }
+
+                                    MouseArea {
+                                        id: subMouseArea
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        onClicked: {
+                                            console.log("启动可执行文件: " + modelData)
+                                            var success = executableFinder.launchExecutable(modelData)
+                                            if (success) {
+                                                console.log("成功启动: " + executableFinder.getExecutableDisplayName(modelData))
+                                            } else {
+                                                console.log("启动失败: " + executableFinder.getExecutableDisplayName(modelData))
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        Component.onCompleted: {
+                            // 初始化时获取章节的可执行文件列表
+                            chapterExecutables = executableFinder.getExecutablesForChapter(modelData.path)
                         }
                     }
                 }
