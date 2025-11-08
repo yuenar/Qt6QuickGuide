@@ -67,7 +67,7 @@ ApplicationWindow {
                     color: "#333"
                     anchors.verticalCenter: parent.verticalCenter
                     wrapMode: Text.WordWrap
-                    width: Math.min(implicitWidth, chapterItem.width - 80)
+                    width: Math.min(implicitWidth, chapterItem.width + 80)
                 }
 
                 // 示例数量标识
@@ -173,63 +173,82 @@ ApplicationWindow {
     }
 
     property var chapterList: [{
-            "name": "第三章：基本可视元素",
+            "name": "三：基本可视元素",
             "path": "chapter03"
         }, {
-            "name": "第四章：定位器和布局",
+            "name": "四：定位器和布局",
             "path": "chapter04"
         }, {
-            "name": "第五章：用户输入处理",
+            "name": "五：用户输入处理",
             "path": "chapter05"
         }, {
-            "name": "第六章：模型、视图与委托",
+            "name": "六：模型、视图与委托",
             "path": "chapter06"
         }, {
-            "name": "第七章：动画系统",
+            "name": "七：动画系统",
             "path": "chapter07"
         }, {
-            "name": "第八章：状态和转换",
+            "name": "八：状态和转换",
             "path": "chapter08"
         }, {
-            "name": "第九章：自定义组件开发",
+            "name": "九：自定义组件开发",
             "path": "chapter09"
         }, {
-            "name": "第十章：Qt Quick Controls",
+            "name": "十：Qt Quick Controls",
             "path": "chapter10"
         }, {
-            "name": "第十一章：数据绑定与属性",
+            "name": "十一：数据绑定与属性",
             "path": "chapter11"
         }, {
-            "name": "第十二章：JavaScript 集成",
+            "name": "十二：JavaScript 集成",
             "path": "chapter12"
         }, {
-            "name": "第十三章：Canvas 画布",
+            "name": "十三：Canvas 画布",
             "path": "chapter13"
         }, {
-            "name": "第十四章：实战项目案例",
+            "name": "十四：实战项目案例",
             "path": "chapter14"
         }, {
-            "name": "第十五章：场景图机制",
+            "name": "十五：场景图机制",
             "path": "chapter15"
         }, {
-            "name": "第十六章：性能优化",
+            "name": "十六：性能优化",
             "path": "chapter16"
         }, {
-            "name": "第十七章：高级渲染技术",
+            "name": "十七：高级渲染技术",
             "path": "chapter17"
-        }, {
-            "name": "第十八章：架构设计与工程实践",
+         }, {
+            "name": "十八：架构设计与工程实践",
             "path": "chapter18"
         }, {
-            "name": "第十九章：RHI渲染技术",
+            "name": "十九：RHI渲染技术",
             "path": "chapter19"
         }]
+
+    // 计算最大文本宽度的函数
+    function calculateMaxTextWidth() {
+        var maxWidth = 0
+        var testText = Qt.createQmlObject('import QtQuick; Text { font.pixelSize: 14; font.bold: true; visible: false }', window)
+        
+        for (var i = 0; i < chapterList.length; i++) {
+            testText.text = chapterList[i].name
+            if (testText.implicitWidth > maxWidth) {
+                maxWidth = testText.implicitWidth
+            }
+        }
+        
+        testText.destroy()
+        // 基础宽度：左边距(15) + 图标宽度(12) + 间距(15) + 文本宽度 + 数字标识宽度(40) + 右边距(15) + 缓冲(20)
+        return Math.max(300, maxWidth + 117)
+    }
+
+    property real dynamicNavWidth: 350
 
     RowLayout {
         anchors.fill: parent
         spacing: 0        // 左侧导航栏
         Rectangle {
-            Layout.preferredWidth: 300
+            Layout.preferredWidth: dynamicNavWidth
             Layout.fillHeight: true
             color: "#f5f5f5"
             border.color: "#e0e0e0"
@@ -295,10 +314,10 @@ ApplicationWindow {
                         }
                         
                         Row {
-                            anchors.left: parent.left
-                            anchors.leftMargin: padding + (depth * indentation) + (model.isChapter ? 15 : 35)
-                            anchors.verticalCenter: parent.verticalCenter
-                            spacing: 10
+                                anchors.left: parent.left
+                                anchors.leftMargin: padding + (depth * indentation) + (model.isChapter ? 15 : 35)
+                                anchors.verticalCenter: parent.verticalCenter
+                                spacing: 15
                             
                             // 展开/收起指示器（仅章节且有子项时显示）
                             Text {
@@ -318,7 +337,7 @@ ApplicationWindow {
                                 color: model.isChapter ? "#333" : "#555"
                                 font.bold: model.isChapter
                                 anchors.verticalCenter: parent.verticalCenter
-                                width: Math.min(implicitWidth, treeView.width - parent.x - countBadge.width - 20)
+                                width: Math.min(implicitWidth, treeView.width - parent.x - (model.isChapter ? 60 : 20))
                                 wrapMode: Text.WordWrap
                             }
                         }
@@ -331,7 +350,7 @@ ApplicationWindow {
                             color: "#2196F3"
                             radius: 10
                             anchors.right: parent.right
-                            anchors.rightMargin: padding
+                            anchors.rightMargin: -padding-40
                             anchors.verticalCenter: parent.verticalCenter
                             visible: model.isChapter && model.executables && model.executables.length > 0
                             

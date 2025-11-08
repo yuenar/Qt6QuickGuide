@@ -101,12 +101,12 @@ QString ExecutableFinder::mapChapterToExecutable(const QString &chapterPath)
         {"chapter11", {"PropertyBindingExample", "PropertyGroupExample", "PropertySople", "CustomPropertiesExample", "AttachedPropertiesExample"}},
         {"chapter12", {"JavaScriptExample", "CppIntegrationExample", "WorkerScriptExample"}},
         {"chapter13", {"CanvasDrawingExample", "CanvasAnimationExample", "CanvasAdvancedExample"}},
-        {"chapter14", {"MusicPlayerExample"}},
+        {"chapter14", {"MusicPlayer"}},
         {"chapter15", {"SceneGraphExample", "PerformanceItemExample", "RenderLoopDemo"}},
         {"chapter16", {"BindingOptimization", "ListViewOptimization", "ObjectPoolExample", "PerformanceProfiler"}},
-        {"chapter17", {"AdvancedRenderingExample"}},
-        {"chapter18", {"ArchitectureExample"}},
-        {"chapter19", {"rhitextureitem"}}
+        {"chapter17", {"BlurEffects", "ShaderEffects", "ParticleSystem", "ThreeDEffects", "Transform3D", "LayerEffects", "LayerBlending"}},
+        {"chapter18", {"MVVMExample", "SingletonExample", "AsyncExample", "I18nExample"}},
+        {"chapter19", {"rhitextureitem","Qt6MediaPlayer"}}
     };
     
     if (!chapterMapping.contains(chapterPath)) {
@@ -169,12 +169,12 @@ QStringList ExecutableFinder::getExecutablesForChapter(const QString &chapterPat
         {"chapter11", {"PropertyBindingExample", "PropertyGroupExample", "PropertySourceExample", "CustomPropertiesExample", "AttachedPropertiesExample"}},
         {"chapter12", {"JavaScriptExample", "CppIntegrationExample", "WorkerScriptExample"}},
         {"chapter13", {"CanvasDrawingExample", "CanvasAnimationExample", "CanvasAdvancedExample"}},
-        {"chapter14", {"MusicPlayerExample"}},
+        {"chapter14", {"MusicPlayer"}},
         {"chapter15", {"SceneGraphExample", "PerformanceItemExample", "RenderLoopDemo"}},
         {"chapter16", {"BindingOptimization", "ListViewOptimization", "ObjectPoolExample", "PerformanceProfiler"}},
-        {"chapter17", {"AdvancedRenderingExample"}},
-        {"chapter18", {"ArchitectureExample"}},
-        {"chapter19", {"rhitextureitem"}}
+        {"chapter17", {"BlurEffects", "ShaderEffects", "ParticleSystem", "ThreeDEffects", "Transform3D", "LayerEffects", "LayerBlending"}},
+        {"chapter18", {"MVVMExample", "SingletonExample", "AsyncExample", "I18nExample"}},
+        {"chapter19", {"rhitextureitem","Qt6MediaPlayer"}}
     };
     
     if (!chapterMapping.contains(chapterPath)) {
@@ -281,7 +281,7 @@ QString ExecutableFinder::getExecutableDisplayName(const QString &executablePath
         {"CanvasDrawingExample", "Canvas绘图示例"},
         {"CanvasAnimationExample", "Canvas动画示例"},
         {"CanvasAdvancedExample", "Canvas高级示例"},
-        {"MusicPlayerExample", "音乐播放器示例"},
+        {"MusicPlayer", "音乐播放器示例"},
         {"SceneGraphExample", "场景图示例"},
         {"PerformanceItemExample", "性能项示例"},
         {"RenderLoopDemo", "渲染循环演示"},
@@ -290,6 +290,10 @@ QString ExecutableFinder::getExecutableDisplayName(const QString &executablePath
         {"ObjectPoolExample", "对象池示例"},
         {"PerformanceProfiler", "性能分析器"},
         {"AdvancedRenderingExample", "高级渲染示例"},
+        {"MVVMExample", "MVVM架构示例"},
+        {"SingletonExample", "单例模式示例"},
+        {"AsyncExample", "异步编程示例"},
+        {"I18nExample", "国际化示例"},
         {"ArchitectureExample", "架构设计示例"},
         {"rhitextureitem", "RHI纹理渲染示例"}
     };
