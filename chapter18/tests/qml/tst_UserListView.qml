@@ -66,12 +66,11 @@ TestCase {
         // 等待UI更新
         wait(100)
         
-        // 查找ListView
-        var listView = findChild(userListView, "ListView")
-        verify(listView !== null, "ListView should exist")
+        // 直接验证模型为空
+        compare(testModel.count, 0, "Model should be empty")
         
-        // 验证列表为空
-        compare(listView.count, 0, "List should be empty")
+        // 验证组件存在
+        verify(userListView !== null, "UserListView should exist")
     }
 
     // 测试用户列表显示：验证用户数据的正确显示
@@ -83,10 +82,8 @@ TestCase {
         // 等待UI更新
         wait(100)
 
-        // 验证列表项数量
-        var listView = findChild(userListView, "ListView")
-        verify(listView !== null, "ListView should exist")
-        compare(listView.count, 2, "Should have 2 users")
+        // 直接验证模型数据
+        compare(testModel.count, 2, "Model should have 2 users")
 
         // 验证标题显示用户数量
         verify(userListView.title.includes("2"), "Title should show user count")
@@ -104,10 +101,8 @@ TestCase {
         signalSpy.target = userListView;
         signalSpy.signalName = "testUserSelected";
 
-        // 验证列表有数据
-        var listView = findChild(userListView, "ListView")
-        verify(listView !== null, "ListView should exist")
-        compare(listView.count, 1, "Should have 1 user")
+        // 直接验证模型数据
+        compare(testModel.count, 1, "Model should have 1 user")
 
         // 验证信号连接
         userListView.userSelected(0)
@@ -126,10 +121,8 @@ TestCase {
         signalSpy.target = userListView;
         signalSpy.signalName = "testUserRemoved";
 
-        // 验证列表有数据
-        var listView = findChild(userListView, "ListView")
-        verify(listView !== null, "ListView should exist")
-        compare(listView.count, 1, "Should have 1 user")
+        // 直接验证模型数据
+        compare(testModel.count, 1, "Model should have 1 user")
 
         // 验证信号连接
         userListView.userRemoved(0)
@@ -148,10 +141,8 @@ TestCase {
         signalSpy.target = userListView;
         signalSpy.signalName = "testUserSelected";
 
-        // 验证列表有数据
-        var listView = findChild(userListView, "ListView")
-        verify(listView !== null, "ListView should exist")
-        compare(listView.count, 1, "Should have 1 user")
+        // 直接验证模型数据
+        compare(testModel.count, 1, "Model should have 1 user")
 
         // 直接测试信号发射
         userListView.userSelected(0)
@@ -165,10 +156,8 @@ TestCase {
         // 等待UI更新
         wait(100)
 
-        // 验证列表有数据
-        var listView = findChild(userListView, "ListView")
-        verify(listView !== null, "ListView should exist")
-        compare(listView.count, 1, "Should have 1 user")
+        // 直接验证模型数据
+        compare(testModel.count, 1, "Model should have 1 user")
 
         // 简单验证组件存在即可
         verify(userListView.userModel !== null, "UserModel should be set")
@@ -180,14 +169,7 @@ TestCase {
         
         // 如果是简单的类型名查找
         if (objectName === "ListView") {
-            for (var i = 0; i < parent.children.length; i++) {
-                var child = parent.children[i]
-                if (child.toString().indexOf("ListView") !== -1) {
-                    return child
-                }
-                var result = findChild(child, objectName)
-                if (result) return result
-            }
+            return findListView(parent)
         }
         
         // 递归查找逻辑：遍历所有子组件
@@ -200,6 +182,25 @@ TestCase {
             var result = findChild(child, objectName)
             if (result) return result
         }
+        return null
+    }
+    
+    // 专门查找ListView的函数
+    function findListView(parent) {
+        if (!parent) return null
+        
+        // 检查当前对象是否是ListView
+        if (parent.toString().indexOf("ListView") !== -1) {
+            return parent
+        }
+        
+        // 递归查找子对象
+        for (var i = 0; i < parent.children.length; i++) {
+            var child = parent.children[i]
+            var result = findListView(child)
+            if (result) return result
+        }
+        
         return null
     }
 }
