@@ -1,5 +1,24 @@
+/**************************************************************************
+ * Copyright(C),2025,BNE
+ * 模块名称:   文本输入控件示例
+ * 文件名:     TextFieldExample.qml
+ * 模块功能:  
+ * 			- 演示TextField单行文本输入框
+ * 			- 展示TextArea多行文本输入区域
+ * 			- 演示表单验证和自定义样式
+ * 创建者:     zhangyu
+ * 创建日期:   2025-11-07
+ * 版本号:     V1.0.0
+ * 说明:      展示文本输入控件的使用
+ * 历史记录:
+ * 1、修改者:   zhangyu
+ *    修改日期: 2025-11-07
+ *    修改内容: 初版，创建文件
+ ***************************************************************************/
+
 import QtQuick
 import QtQuick.Controls
+import QtQuick.Controls.Basic
 import QtQuick.Layouts
 
 ApplicationWindow {
@@ -8,6 +27,7 @@ ApplicationWindow {
     height: 700
     title: "文本输入控件"
     
+    // 滚动视图 - 支持内容超出窗口时滚动
     ScrollView {
         anchors.fill: parent
         contentWidth: availableWidth
@@ -17,7 +37,7 @@ ApplicationWindow {
             spacing: 30
             anchors.margins: 30
             
-            // TextField 示例
+            // TextField 示例 - 单行文本输入框
             GroupBox {
                 title: "TextField 文本输入框"
                 Layout.fillWidth: true
@@ -26,25 +46,28 @@ ApplicationWindow {
                     anchors.fill: parent
                     spacing: 20
                     
-                    // 基本文本输入框
+                    // 基本文本输入框 - 用于姓名输入
                     RowLayout {
                         Layout.fillWidth: true
                         
                         Text {
-                            text: "姓名:"
+                  text: "姓名:"
                             Layout.preferredWidth: 80
                         }
                         
+                        // 基本TextField - 带占位符文本
                         TextField {
                             id: nameField
                             placeholderText: "请输入您的姓名"
                             Layout.preferredWidth: 300
                             
+                            // 文本变化时的处理
                             onTextChanged: {
                                 console.log("姓名:", text)
                             }
                         }
                         
+                        // 填充剩余空间
                         Item { Layout.fillWidth: true }
                     }
                     

@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/">
+        <file>CustomButton.qml</file>
+        <file>CustomButtonExample.qml</file>
+        <file>CustomCard.qml</file>
+        <file>CustomCardExample.qml</file>
+        <file>CustomDialog.qml</file>
+        <file>CustomDialogExample.qml</file>
+    </qresource>
+</RCC>

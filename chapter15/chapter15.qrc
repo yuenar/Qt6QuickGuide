@@ -1,0 +1,7 @@
+<RCC>
+    <qresource prefix="/">
+        <file>PerformanceItemExample.qml</file>
+        <file>RenderLoopDemo.qml</file>
+        <file>SceneGraphExample.qml</file>
+    </qresource>
+</RCC>

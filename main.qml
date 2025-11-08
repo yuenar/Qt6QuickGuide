@@ -2,6 +2,7 @@ import QtQuick
 import QtQuick.Window
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuickGuide 1.0
 
 ApplicationWindow {
     id: window
@@ -10,24 +11,63 @@ ApplicationWindow {
     visible: true
     title: qsTr("Qt Quick 6 完整编程指南")
 
-    property var chapterList: [
-        { name: "第三章：基本可视元素", path: "chapter03" },
-        { name: "第四章：定位器和布局", path: "chapter04" },
-        { name: "第五章：用户输入处理", path: "chapter05" },
-        { name: "第六章：模型、视图与委托", path: "chapter06" },
-        { name: "第七章：动画系统", path: "chapter07" },
-        { name: "第八章：状态和转换", path: "chapter08" },
-        { name: "第九章：自定义组件开发", path: "chapter09" },
-        { name: "第十章：Qt Quick Controls", path: "chapter10" },
-        { name: "第十一章：数据绑定与属性", path: "chapter11" },
-        { name: "第十二章：JavaScript 集成", path: "chapter12" },
-        { name: "第十三章：Canvas 画布", path: "chapter13" },
-        { name: "第十四章：实战项目案例", path: "chapter14" },
-        { name: "第十五章：场景图机制", path: "chapter15" },
-        { name: "第十六章：性能优化", path: "chapter16" },
-        { name: "第十七章：高级渲染技术", path: "chapter17" },
-        { name: "第十八章：架构设计与工程实践", path: "chapter18" }
-    ]
+    // 可执行文件查找器
+    ExecutableFinder {
+        id: executableFinder
+    }
+
+    property var chapterList: [{
+            "name": "第三章：基本可视元素",
+            "path": "chapter03"
+        }, {
+            "name": "第四章：定位器和布局",
+            "path": "chapter04"
+        }, {
+            "name": "第五章：用户输入处理",
+            "path": "chapter05"
+        }, {
+            "name": "第六章：模型、视图与委托",
+            "path": "chapter06"
+        }, {
+            "name": "第七章：动画系统",
+            "path": "chapter07"
+        }, {
+            "name": "第八章：状态和转换",
+            "path": "chapter08"
+        }, {
+            "name": "第九章：自定义组件开发",
+            "path": "chapter09"
+        }, {
+            "name": "第十章：Qt Quick Controls",
+            "path": "chapter10"
+        }, {
+            "name": "第十一章：数据绑定与属性",
+            "path": "chapter11"
+        }, {
+            "name": "第十二章：JavaScript 集成",
+            "path": "chapter12"
+        }, {
+            "name": "第十三章：Canvas 画布",
+            "path": "chapter13"
+        }, {
+            "name": "第十四章：实战项目案例",
+            "path": "chapter14"
+        }, {
+            "name": "第十五章：场景图机制",
+            "path": "chapter15"
+        }, {
+            "name": "第十六章：性能优化",
+            "path": "chapter16"
+        }, {
+            "name": "第十七章：高级渲染技术",
+            "path": "chapter17"
+        }, {
+            "name": "第十八章：架构设计与工程实践",
+            "path": "chapter18"
+        }, {
+            "name": "第十九章：RHI渲染技术",
+            "path": "chapter19"
+        }]
 
     RowLayout {
         anchors.fill: parent
@@ -57,31 +97,147 @@ ApplicationWindow {
 
                 Repeater {
                     model: chapterList
-                    
-                    Rectangle {
+
+                    Column {
                         width: parent.width - 20
-                        height: 50
-                        color: mouseArea.containsMouse ? "#e3f2fd" : "transparent"
-                        radius: 5
+                        spacing: 2
                         
-                        Text {
-                            text: modelData.name
-                            anchors.left: parent.left
-                            anchors.leftMargin: 15
-                            anchors.verticalCenter: parent.verticalCenter
-                            font.pixelSize: 14
-                            color: "#333"
-                        }
-                        
-                        MouseArea {
-                            id: mouseArea
-                            anchors.fill: parent
-                            hoverEnabled: true
-                            onClicked: {
-                                console.log("选择了: " + modelData.name)
-                                // 这里可以加载对应章节的示例
+                        property bool expanded: false
+                        property var chapterExecutables: executableFinder.getExecutablesForChapter(modelData.path)
+
+                        // 章节标题
+                        Rectangle {
+                            width: parent.width
+                            height: 50
+                            color: chapterMouseArea.containsMouse ? "#e3f2fd" : "transparent"
+                            radius: 5
+
+                            Row {
+                                anchors.left: parent.left
+                                anchors.leftMargin: 15
+                                anchors.verticalCenter: parent.verticalCenter
+                                spacing: 10
+
+                                // 展开/收起图标
+                                Text {
+                                    text: parent.parent.parent.expanded ? "▼" : "▶"
+                                    font.pixelSize: 12
+                                    color: "#666"
+                                    anchors.verticalCenter: parent.verticalCenter
+                                }
+
+                                // 章节名称
+                                Text {
+                                    text: modelData.name
+                                    font.pixelSize: 14
+                                    color: "#333"
+                                    anchors.verticalCenter: parent.verticalCenter
+                                }
+
+                                // 示例数量标识
+                                Rectangle {
+                                    width: countText.width + 12
+                                    height: 20
+                                    color: "#2196F3"
+                                    radius: 10
+                                    anchors.verticalCenter: parent.verticalCenter
+                                    visible: parent.parent.parent.chapterExecutables && parent.parent.parent.chapterExecutables.length > 0
+
+                                    Text {
+                                        id: countText
+                                        text: parent.parent.parent.chapterExecutables ? parent.parent.parent.chapterExecutables.length : 0
+                                        color: "white"
+                                        font.pixelSize: 11
+                                        anchors.centerIn: parent
+                                    }
+                                }
+                            }
+
+                            MouseArea {
+                                id: chapterMouseArea
+                                anchors.fill: parent
+                                hoverEnabled: true
+                                onClicked: {
+                                    console.log("选择了: " + modelData.name)
+                                    
+                                    // 获取该章节的所有可执行文件
+                                    var executables = executableFinder.getExecutablesForChapter(modelData.path)
+                                    parent.parent.chapterExecutables = executables
+                                    
+                                    if (executables.length === 0) {
+                                        console.log("未找到对应的可执行文件: " + modelData.name)
+                                        console.log("章节示例可能尚未编译或开发中...")
+                                        return
+                                    }
+                                    
+                                    if (executables.length === 1) {
+                                        // 只有一个可执行文件，直接启动
+                                        var success = executableFinder.launchExecutable(executables[0])
+                                        if (success) {
+                                            console.log("成功启动: " + modelData.name)
+                                        } else {
+                                            console.log("启动失败: " + modelData.name)
+                                        }
+                                    } else {
+                                        // 多个可执行文件，展开/收起子菜单
+                                        parent.parent.expanded = !parent.parent.expanded
+                                    }
+                                }
                             }
                         }
+
+                        // 子菜单项
+                        Column {
+                            width: parent.width
+                            visible: parent.expanded && parent.chapterExecutables && parent.chapterExecutables.length > 1
+                            spacing: 1
+
+                            Repeater {
+                                model: parent.parent.chapterExecutables
+
+                                Rectangle {
+                                    width: parent.width
+                                    height: 40
+                                    color: subMouseArea.containsMouse ? "#f0f8ff" : "#fafafa"
+                                    radius: 3
+
+                                    Rectangle {
+                                        width: 2
+                                        height: parent.height - 10
+                                        color: "#2196F3"
+                                        anchors.left: parent.left
+                                        anchors.leftMargin: 25
+                                        anchors.verticalCenter: parent.verticalCenter
+                                    }
+
+                                    Text {
+                                        text: executableFinder.getExecutableDisplayName(modelData)
+                                        anchors.left: parent.left
+                                        anchors.leftMargin: 35
+                                        anchors.verticalCenter: parent.verticalCenter
+                                        font.pixelSize: 13
+                                        color: "#555"
+                                    }
+
+                                    MouseArea {
+                                        id: subMouseArea
+                                        anchors.fill: parent
+                                        hoverEnabled: true
+                                        onClicked: {
+                                            console.log("启动可执行文件: " + modelData)
+                                            var success = executableFinder.launchExecutable(modelData)
+                                            if (success) {
+                                                console.log("成功启动: " + executableFinder.getExecutableDisplayName(modelData))
+                                            } else {
+                                                console.log("启动失败: " + executableFinder.getExecutableDisplayName(modelData))
+                                            }
+                                        }
+                                    }
+                                }
+                            }
+                        }
+
+                        
                     }
                 }
             }
@@ -93,9 +249,12 @@ ApplicationWindow {
             Layout.fillHeight: true
             color: "white"
 
+            // 默认欢迎页面
             Column {
+                id: welcomePage
                 anchors.centerIn: parent
                 spacing: 30
+                visible: true
 
                 Text {
                     text: "Qt Quick 6 完整编程指南"
@@ -141,6 +300,15 @@ ApplicationWindow {
                         }
                     }
                 }
+            }
+
+            // 章节内容显示区域
+            Text {
+                anchors.centerIn: parent
+                text: "请点击左侧章节查看示例"
+                font.pixelSize: 18
+                color: "#666"
+                visible: welcomePage.visible
             }
         }
     }

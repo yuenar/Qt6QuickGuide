@@ -2,7 +2,10 @@ cmake_minimum_required(VERSION 3.16)
 
 project(Chapter14Project VERSION 1.0.0 LANGUAGES CXX)
 
-find_package(Qt6 REQUIRED COMPONENTS Core Quick QuickControls2)
+set(CMAKE_CXX_STANDARD 17)
+set(CMAKE_CXX_STANDARD_REQUIRED ON)
+
+find_package(Qt6 REQUIRED COMPONENTS Core Quick QuickControls2 Multimedia)
 
 qt_standard_project_setup()
 
@@ -13,13 +16,17 @@ qt_add_executable(MusicPlayer
 )
 
 qt_add_qml_module(MusicPlayer
-    URI Chapter14.MusicPlayer
+    URI MusicPlayer
     VERSION 1.0
-    QML_FILES
-        main.qml
-        IconButton.qml
+    QML_FILES main.qml IconButton.qml
+    SOURCES MusicApiManager.h MusicApiManager.cpp
 )
 
-target_link_libraries(MusicPlayer PRIVATE Qt6::Core Qt6::Quick Qt6::QuickControls2)
+target_link_libraries(MusicPlayer PRIVATE Qt6::Core Qt6::Quick Qt6::QuickControls2 Qt6::Multimedia)
 
-qt_finalize_executable(MusicPlayer)
+# 设置可执行文件属性
+set_target_properties(MusicPlayer
+    PROPERTIES
+        WIN32_EXECUTABLE TRUE
+        MACOSX_BUNDLE TRUE
+)

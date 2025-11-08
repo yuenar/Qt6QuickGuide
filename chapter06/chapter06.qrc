@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/">
+        <file>ModelExample.qml</file>
+        <file>RepeaterExample.qml</file>
+        <file>ListViewExample.qml</file>
+        <file>GridViewExample.qml</file>
+        <file>PathViewExample.qml</file>
+    </qresource>
+</RCC>

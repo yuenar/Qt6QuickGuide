@@ -1,31 +1,24 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
-#include <QIcon>
+#include <QQuickStyle>
+// --- 新增: 包含新的 C++ 类头文件 ---
+#include "MusicApiManager.h"
 
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
-    
-    // 设置应用程序信息
-    app.setApplicationName("QtQuickMusicPlayer");
-    app.setApplicationVersion("1.0");
-    app.setOrganizationName("QtQuickGuide");
-    
-    // 设置应用图标
-    app.setWindowIcon(QIcon(":/app_icon.png"));
-    
+    // 设置非原生样式，消除 Slider 警告
+    QQuickStyle::setStyle("Fusion");
+
+    // --- 新增: 注册 C++ 类型到 QML ---
+    qmlRegisterType<MusicApiManager>("Chapter14.MusicApi", 1, 0, "MusicApiManager");
+
     QQmlApplicationEngine engine;
-    
-    // 加载主QML文件
-    const QUrl url(u"qrc:/main.qml"_qs);
-    QObject::connect(
-        &engine,
-        &QQmlApplicationEngine::objectCreationFailed,
-        &app,
-        []() { QCoreApplication::exit(-1); },
-        Qt::QueuedConnection
-    );
+    const QUrl url(u"qrc:/qt/qml/MusicPlayer/main.qml"_qs);
+
+    QObject::connect(&engine, &QQmlApplicationEngine::objectCreationFailed,
+                     &app, []() { QCoreApplication::exit(-1); }, Qt::QueuedConnection);
+
     engine.load(url);
-    
     return app.exec();
 }

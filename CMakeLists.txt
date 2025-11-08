@@ -13,6 +13,9 @@ if(NOT DEFINED CMAKE_BUILD_PARALLEL_LEVEL)
         set(CMAKE_BUILD_PARALLEL_LEVEL ${N})
     endif()
 endif()
+
+
+
 # 查找Qt6包
 find_package(Qt6  REQUIRED COMPONENTS Core Quick QuickControls2 Widgets Qml)
 
@@ -23,6 +26,22 @@ qt_standard_project_setup()
 set(QT_NO_PRIVATE_MODULE_WARNING ON)
 # 设置Qt Quick编译器
 qt_policy(SET QTP0001 NEW)
+
+# 设置UIC搜索路径
+set(CMAKE_AUTOUIC_SEARCH_PATHS ${CMAKE_CURRENT_SOURCE_DIR})
+
+# 设置输出目录为根目录下的bin目录
+set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
+set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
+set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR}/bin)
+
+#  对于多配置生成器（如Visual Studio），也设置相应的目录
+foreach(OUTPUTCONFIG ${CMAKE_CONFIGURATION_TYPES})
+    string(TOUPPER ${OUTPUTCONFIG} OUTPUTCONFIG)
+         set(CMAKE_RUNTIME_OUTPUT_DIRECTORY_${OUTPUTCONFIG} ${CMAKE_SOURCE_DIR}/bin)
+     set(CMAKE_LIBRARY_OUTPUT_DIRECTORY_${OUTPUTCONFIG} ${CMAKE_SOURCE_DIR}/bin)
+     set(CMAKE_ARCHIVE_OUTPUT_DIRECTORY_${OUTPUTCONFIG} ${CMAKE_SOURCE_DIR}/bin)
+endforeach()
 
 # 添加子目录 - 第3章到第18章
 add_subdirectory(chapter03)
@@ -46,6 +65,8 @@ add_subdirectory(chapter19)
 # 创建一个主程序来展示所有示例
 qt_add_executable(QtQuickGuideMain
     main.cpp
+    ExecutableFinder.h
+    ExecutableFinder.cpp
     MANUAL_FINALIZATION
 )
 
@@ -60,6 +81,7 @@ target_link_libraries(QtQuickGuideMain PRIVATE
     Qt6::Core
     Qt6::Quick
     Qt6::QuickControls2
+    Qt6::Qml
 )
 
 # 设置部署

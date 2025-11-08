@@ -1,0 +1,9 @@
+<RCC>
+    <qresource prefix="/">
+        <file>JavaScriptExample.qml</file>
+        <file>utils.js</file>
+        <file>CppIntegrationExample.qml</file>
+        <file>WorkerScriptExample.qml</file>
+        <file>worker.js</file>
+    </qresource>
+</RCC>

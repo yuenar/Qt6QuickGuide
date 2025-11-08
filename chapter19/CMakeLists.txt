@@ -57,6 +57,9 @@ qt_add_qml_module(rhitextureitem
         shaders/blend.frag.qsb
     NO_RESOURCE_TARGET_PATH)
 
+
+add_subdirectory(19.5)
+
 install(TARGETS rhitextureitem
     BUNDLE  DESTINATION .
     RUNTIME DESTINATION ${CMAKE_INSTALL_BINDIR}

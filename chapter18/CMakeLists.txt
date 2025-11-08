@@ -1,4 +1,3 @@
-# 第18章：架构设计与工程实践
 cmake_minimum_required(VERSION 3.16)
 
 project(Chapter18Architecture VERSION 1.0.0 LANGUAGES CXX)
@@ -10,103 +9,69 @@ find_package(Qt6 REQUIRED COMPONENTS Core Quick Qml QuickControls2 Test QuickTes
 
 qt_standard_project_setup()
 
-# 设置Qt策略以消除QML模块警告
-qt_policy(SET QTP0004 NEW)
-
 # MVVM架构示例
-qt_add_executable(mvvm_example
+qt_add_executable(MVVMExample
     mvvm_example.cpp
     viewmodel.h
     viewmodel.cpp
     usermodel.h
     usermodel.cpp
-    MANUAL_FINALIZATION
 )
 
-qt_add_qml_module(mvvm_example
-    URI Chapter18.MVVM
+qt_add_qml_module(MVVMExample
+    URI MVVMExample
     VERSION 1.0
-    QML_FILES
-        MVVMExample.qml
-        UserView.qml
-        UserListView.qml
-    RESOURCE_PREFIX /
+    QML_FILES MVVMExample.qml UserView.qml UserListView.qml
 )
 
-target_link_libraries(mvvm_example PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-
-)
+target_link_libraries(MVVMExample PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
 # 单例模式示例
-qt_add_executable(singleton_example
+qt_add_executable(SingletonExample
     singleton_example.cpp
-    MANUAL_FINALIZATION
 )
 
-qt_add_qml_module(singleton_example
-    URI Chapter18.Singleton
+qt_add_qml_module(SingletonExample
+    URI SingletonExample
     VERSION 1.0
-    QML_FILES
-        SingletonExample.qml
-    RESOURCE_PREFIX /
+    QML_FILES SingletonExample.qml
 )
 
-target_link_libraries(singleton_example PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-)
+target_link_libraries(SingletonExample PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
 # 异步编程示例
-qt_add_executable(async_example
+qt_add_executable(AsyncExample
     async_example.cpp
-    MANUAL_FINALIZATION
 )
 
-qt_add_qml_module(async_example
-    URI Chapter18.Async
+qt_add_qml_module(AsyncExample
+    URI AsyncExample
     VERSION 1.0
-    QML_FILES
-    AsyncExample.qml
-    TaskView.qml
-    RESOURCE_PREFIX /
+    QML_FILES AsyncExample.qml TaskView.qml
 )
 
-target_link_libraries(async_example PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-)
-
-add_subdirectory(tests)
+target_link_libraries(AsyncExample PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
 # 国际化示例
-qt_add_executable(i18n_example
+qt_add_executable(I18nExample
     i18n_example.cpp
-    MANUAL_FINALIZATION
 )
 
-qt_add_qml_module(i18n_example
-    URI Chapter18.I18n
+qt_add_qml_module(I18nExample
+    URI I18nExample
     VERSION 1.0
-    QML_FILES
-        I18nExample.qml
-    RESOURCES
-        translations/app_zh_CN.qm
-        translations/app_en_US.qm
-    RESOURCE_PREFIX /
+    QML_FILES I18nExample.qml
+    RESOURCES translations/app_zh_CN.qm translations/app_en_US.qm
 )
 
-target_link_libraries(i18n_example PRIVATE
-    Qt6::Core
-    Qt6::Quick
-    Qt6::Qml
-)
+target_link_libraries(I18nExample PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
-qt_finalize_executable(mvvm_example)
-qt_finalize_executable(singleton_example)
-qt_finalize_executable(async_example)
-qt_finalize_executable(i18n_example)
+add_subdirectory(ToDoApp)
+add_subdirectory(tests)
+
+# 设置可执行文件属性
+set_target_properties(MVVMExample SingletonExample AsyncExample I18nExample
+    PROPERTIES
+        WIN32_EXECUTABLE TRUE
+        MACOSX_BUNDLE TRUE
+)

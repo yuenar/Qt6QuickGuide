@@ -9,21 +9,22 @@ find_package(Qt6 REQUIRED COMPONENTS Core Quick)
 
 qt_standard_project_setup()
 
-qt_add_executable(Chapter08States
+# States 示例
+qt_add_executable(StateExample
     main.cpp
-    MANUAL_FINALIZATION
 )
 
-qt_add_qml_module(Chapter08States
-    URI Chapter08.States
+qt_add_qml_module(StateExample
+    URI StateExample
     VERSION 1.0
-    QML_FILES
-        StateExample.qml
+    QML_FILES StateExample.qml
 )
 
-target_link_libraries(Chapter08States PRIVATE 
-    Qt6::Core 
-    Qt6::Quick
-)
+target_link_libraries(StateExample PRIVATE Qt6::Core Qt6::Quick)
 
-qt_finalize_executable(Chapter08States)
+# 设置可执行文件属性
+set_target_properties(StateExample
+    PROPERTIES
+        WIN32_EXECUTABLE TRUE
+        MACOSX_BUNDLE TRUE
+)

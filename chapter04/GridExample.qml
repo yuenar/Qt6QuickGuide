@@ -1,142 +1,181 @@
+
+/**************************************************************************
+ * Copyright(C), 2025, BNE
+ * 模块名称:   Grid网格布局示例
+ * 文件名:     GridExample.qml
+ * 模块功能:
+ *          - 展示Grid布局的基本用法
+ *          - 演示不同列数和间距
+ *          - 展示图标网格和动态网格
+ * 创建者:     zhangyu
+ * 创建日期:   2025-11-06
+ * 版本号:     V1.0.0
+ * 说明:      Qt Quick布局教程第4章示例
+ * 历史记录:
+ * 1、修改者:   zhangyu
+ *    修改日期: 2025-11-06
+ *    修改内容: 初版,创建文件
+ ***************************************************************************/
 import QtQuick
 import QtQuick.Window
 
 Window {
+    id: root
+
+    // 窗口属性
     width: 900
     height: 800
     visible: true
     title: qsTr("Grid 网格布局示例")
     color: "#f5f5f5"
-    
+
     Flickable {
         anchors.fill: parent
-        contentHeight: column.height + 60
-        
+        contentHeight: mainColumn.height + 60
+
         Column {
-            id: column
-            anchors.left: parent.left
-            anchors.right: parent.right
-            anchors.margins: 30
+            id: mainColumn
+
+            anchors {
+                left: parent.left
+                right: parent.right
+                margins: 30
+            }
+
             spacing: 40
-            
+
+            // 标题
             Text {
-                text: "Grid 网格布局示例"
-                font.pixelSize: 28
-                font.bold: true
+                text: qsTr("Grid 网格布局示例")
+                font {
+                    pixelSize: 28
+                    bold: true
+                }
                 color: "#333"
             }
-            
-            // 基本网格（自动列数）
+
+            // 1. 基本网格(4列)
             Column {
-                spacing: 15
                 width: parent.width
-                
+                spacing: 15
+
                 Text {
-                    text: "1. 基本网格布局 (4列)"
-                    font.pixelSize: 18
-                    font.bold: true
+                    text: qsTr("1. 基本网格布局 (4列)")
+                    font {
+                        pixelSize: 18
+                        bold: true
+                    }
                     color: "#2196F3"
                 }
-                
+
                 Grid {
                     columns: 4
                     spacing: 10
-                    
+
                     Repeater {
                         model: 12
+
                         Rectangle {
                             width: 70
                             height: 70
-                            color: "#2196F3"
                             radius: 5
-                            
+                            color: "#2196F3"
+
                             Text {
                                 text: index + 1
                                 anchors.centerIn: parent
                                 color: "white"
-                                font.pixelSize: 20
-                                font.bold: true
+                                font {
+                                    pixelSize: 20
+                                    bold: true
+                                }
                             }
                         }
                     }
                 }
-                
+
                 Text {
-                    text: "columns: 4, spacing: 10 - 固定4列，统一间距"
+                    text: qsTr("columns: 4, spacing: 10 - 固定4列,统一间距")
                     font.pixelSize: 12
                     color: "#666"
                 }
             }
-            
-            // 自定义行列间距
+
+            // 2. 自定义行列间距
             Column {
-                spacing: 15
                 width: parent.width
-                
+                spacing: 15
+
                 Text {
-                    text: "2. 自定义行列间距"
-                    font.pixelSize: 18
-                    font.bold: true
+                    text: qsTr("2. 自定义行列间距")
+                    font {
+                        pixelSize: 18
+                        bold: true
+                    }
                     color: "#2196F3"
                 }
-                
+
                 Grid {
                     columns: 3
                     rows: 3
                     rowSpacing: 20
                     columnSpacing: 30
-                    
+
                     Repeater {
                         model: 9
+
                         Rectangle {
                             width: 80
                             height: 60
-                            color: "#4CAF50"
                             radius: 8
-                            
+                            color: "#4CAF50"
+
                             Text {
-                                text: "格子\n" + (index + 1)
+                                text: qsTr("格子\n%1").arg(index + 1)
                                 anchors.centerIn: parent
                                 color: "white"
-                                horizontalAlignment: Text.AlignHCenter
                                 font.bold: true
+                                horizontalAlignment: Text.AlignHCenter
                             }
                         }
                     }
                 }
-                
+
                 Text {
-                    text: "rowSpacing: 20, columnSpacing: 30 - 不同的行列间距"
+                    text: qsTr("rowSpacing: 20, columnSpacing: 30 - 不同的行列间距")
                     font.pixelSize: 12
                     color: "#666"
                 }
             }
-            
-            // 流式布局（Flow 方向）
+
+            // 3. 垂直流向布局
             Column {
-                spacing: 15
                 width: parent.width
-                
+                spacing: 15
+
                 Text {
-                    text: "3. 垂直流向布局"
-                    font.pixelSize: 18
-                    font.bold: true
+                    text: qsTr("3. 垂直流向布局")
+                    font {
+                        pixelSize: 18
+                        bold: true
+                    }
                     color: "#2196F3"
                 }
-                
+
                 Grid {
                     columns: 5
                     spacing: 10
-                    flow: Grid.TopToBottom  // 从上到下填充
-                    
+                    flow: Grid.TopToBottom
+
                     Repeater {
                         model: 10
+
                         Rectangle {
                             width: 50
                             height: 50
-                            color: "#FF9800"
                             radius: 25
-                            
+                            color: "#FF9800"
+
                             Text {
                                 text: index + 1
                                 anchors.centerIn: parent
@@ -146,202 +185,225 @@ Window {
                         }
                     }
                 }
-                
+
                 Text {
-                    text: "flow: Grid.TopToBottom - 先填充第一列，再填充第二列"
+                    text: qsTr("flow: Grid.TopToBottom - 先填充第一列,再填充第二列")
                     font.pixelSize: 12
                     color: "#666"
                 }
             }
-            
-            // 不同大小的网格项
+
+            // 4. 不同大小的网格项
             Column {
-                spacing: 15
                 width: parent.width
-                
+                spacing: 15
+
                 Text {
-                    text: "4. 不同大小的网格项"
-                    font.pixelSize: 18
-                    font.bold: true
+                    text: qsTr("4. 不同大小的网格项")
+                    font {
+                        pixelSize: 18
+                        bold: true
+                    }
                     color: "#2196F3"
                 }
-                
+
                 Grid {
                     columns: 4
                     spacing: 15
-                    
-                    Rectangle {
-                        width: 60; height: 60; color: "#9C27B0"; radius: 5
-                        Text { text: "小"; anchors.centerIn: parent; color: "white"; font.bold: true }
-                    }
-                    Rectangle {
-                        width: 100; height: 60; color: "#9C27B0"; radius: 5
-                        Text { text: "宽"; anchors.centerIn: parent; color: "white"; font.bold: true }
-                    }
-                    Rectangle {
-                        width: 60; height: 80; color: "#9C27B0"; radius: 5
-                        Text { text: "高"; anchors.centerIn: parent; color: "white"; font.bold: true }
-                    }
-                    Rectangle {
-                        width: 80; height: 80; color: "#9C27B0"; radius: 5
-                        Text { text: "大"; anchors.centerIn: parent; color: "white"; font.bold: true }
-                    }
-                    Rectangle {
-                        width: 70; height: 50; color: "#9C27B0"; radius: 5
-                        Text { text: "中"; anchors.centerIn: parent; color: "white"; font.bold: true }
-                    }
-                    Rectangle {
-                        width: 90; height: 70; color: "#9C27B0"; radius: 5
-                        Text { text: "较大"; anchors.centerIn: parent; color: "white"; font.bold: true }
-                    }
-                }
-                
-                Text {
-                    text: "Grid 中的每个项目可以有不同的大小"
-                    font.pixelSize: 12
-                    color: "#666"
-                }
-            }
-            
-            // 图标网格
-            Column {
-                spacing: 15
-                width: parent.width
-                
-                Text {
-                    text: "5. 图标网格 (应用程序风格)"
-                    font.pixelSize: 18
-                    font.bold: true
-                    color: "#2196F3"
-                }
-                
-                Grid {
-                    columns: 6
-                    spacing: 20
-                    
-                    property var icons: ["📱", "💻", "🎵", "📷", "🎮", "📧", 
-                                       "🌐", "📝", "📊", "⚙️", "🔒", "🗂️"]
-                    property var colors: ["#F44336", "#E91E63", "#9C27B0", "#673AB7",
-                                        "#3F51B5", "#2196F3", "#03A9F4", "#00BCD4",
-                                        "#009688", "#4CAF50", "#8BC34A", "#CDDC39"]
-                    
+
                     Repeater {
-                        model: 12
-                        
+                        model: [{
+                                "text": qsTr("小"),
+                                "width": 60,
+                                "height": 60
+                            }, {
+                                "text": qsTr("宽"),
+                                "width": 100,
+                                "height": 60
+                            }, {
+                                "text": qsTr("高"),
+                                "width": 60,
+                                "height": 80
+                            }, {
+                                "text": qsTr("大"),
+                                "width": 80,
+                                "height": 80
+                            }, {
+                                "text": qsTr("中"),
+                                "width": 70,
+                                "height": 50
+                            }, {
+                                "text": qsTr("较大"),
+                                "width": 90,
+                                "height": 70
+                            }]
+
                         Rectangle {
-                            width: 80
-                            height: 80
-                            color: parent.colors[index]
-                            radius: 15
-                            
-                            Column {
+                            width: modelData.width
+                            height: modelData.height
+                            radius: 5
+                            color: "#9C27B0"
+
+                            Text {
+                                text: modelData.text
                                 anchors.centerIn: parent
-                                spacing: 5
-                                
-                                Text {
-                                    text: parent.parent.icons[index]
-                                    font.pixelSize: 32
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                }
-                                
-                                Text {
-                                    text: "应用" + (index + 1)
-                                    color: "white"
-                                    font.pixelSize: 10
-                                    font.bold: true
-                                    anchors.horizontalCenter: parent.horizontalCenter
-                                }
-                            }
-                            
-                            MouseArea {
-                                anchors.fill: parent
-                                onClicked: {
-                                    console.log("点击了应用 " + (index + 1))
-                                }
+                                color: "white"
+                                font.bold: true
                             }
                         }
                     }
                 }
-                
+
                 Text {
-                    text: "模拟手机应用图标网格布局"
+                    text: qsTr("Grid 中的每个项目可以有不同的大小")
                     font.pixelSize: 12
                     color: "#666"
                 }
             }
-            
-            // 动态网格
+
+            // 5. 图标网格
             Column {
-                spacing: 15
                 width: parent.width
-                
+                spacing: 15
+
                 Text {
-                    text: "6. 动态网格"
-                    font.pixelSize: 18
-                    font.bold: true
+                    text: qsTr("5. 图标网格 (应用程序风格)")
+                    font {
+                        pixelSize: 18
+                        bold: true
+                    }
                     color: "#2196F3"
                 }
-                
+
+                Grid {
+                    columns: 6
+                    spacing: 20
+
+                    property var icons: ["📱", "💻", "🎵", "📷", "🎮", "📧", "🌐", "📁", "📊", "⚙️", "🔒", "🗂️"]
+                    property var colors: ["#F44336", "#E91E63", "#9C27B0", "#673AB7", "#3F51B5", "#2196F3", "#03A9F4", "#00BCD4", "#009688", "#4CAF50", "#8BC34A", "#CDDC39"]
+
+                    Repeater {
+                        model: 12
+
+                        Rectangle {
+                            width: 80
+                            height: 80
+                            radius: 15
+                            color: parent.colors[index]
+
+                            Column {
+                                anchors.centerIn: parent
+                                spacing: 5
+
+                                Text {
+                                    text: parent.parent.parent.icons[index]
+                                    font.pixelSize: 32
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                }
+
+                                Text {
+                                    text: qsTr("应用%1").arg(index + 1)
+                                    color: "white"
+                                    font {
+                                        pixelSize: 10
+                                        bold: true
+                                    }
+                                    anchors.horizontalCenter: parent.horizontalCenter
+                                }
+                            }
+
+                            MouseArea {
+                                anchors.fill: parent
+                                onClicked: console.log("点击了应用", index + 1)
+                            }
+                        }
+                    }
+                }
+
+                Text {
+                    text: qsTr("模拟手机应用图标网格布局")
+                    font.pixelSize: 12
+                    color: "#666"
+                }
+            }
+
+            // 6. 动态网格
+            Column {
+                width: parent.width
+                spacing: 15
+
+                Text {
+                    text: qsTr("6. 动态网格")
+                    font {
+                        pixelSize: 18
+                        bold: true
+                    }
+                    color: "#2196F3"
+                }
+
                 Row {
                     spacing: 10
-                    
+
                     Text {
-                        text: "列数:"
+                        text: qsTr("列数:")
                         anchors.verticalCenter: parent.verticalCenter
                         font.pixelSize: 14
                     }
-                    
+
                     Repeater {
                         model: [2, 3, 4, 5, 6]
-                        
+
                         Rectangle {
                             width: 30
                             height: 30
-                            color: dynamicGrid.columns === modelData ? "#2196F3" : "#e0e0e0"
                             radius: 5
-                            
+                            color: dynamicGrid.columns === modelData ? "#2196F3" : "#e0e0e0"
+
                             Text {
                                 text: modelData
                                 anchors.centerIn: parent
                                 color: parent.color === "#2196F3" ? "white" : "#666"
                                 font.bold: true
                             }
-                            
+
                             MouseArea {
                                 anchors.fill: parent
-                                onClicked: {
-                                    dynamicGrid.columns = modelData
+                                onClicked: dynamicGrid.columns = modelData
+                            }
+                        }
+                    }
+                }
+
+                Grid {
+                    id: dynamicGrid
+
+                    columns: 4
+                    spacing: 8
+
+                    Repeater {
+                        model: 24
+
+                        Rectangle {
+                            width: 40
+                            height: 40
+                            radius: 3
+                            color: "#607D8B"
+
+                            Text {
+                                text: index + 1
+                                anchors.centerIn: parent
+                                color: "white"
+                                font {
+                                    pixelSize: 12
+                                    bold: true
                                 }
                             }
                         }
                     }
                 }
-                
-                Grid {
-                    id: dynamicGrid
-                    columns: 4
-                    spacing: 8
-                    
-                    Repeater {
-                        model: 24
-                        Rectangle {
-                            width: 40
-                            height: 40
-                            color: "#607D8B"
-                            radius: 3
-                                                      Text {
-                                text: index + 1
-                                anchors.centerIn: parent
-                                color: "white"
-                                font.pixelSize: 12
-                                font.bold: true
-                            }
-                        }
-                    }
-                }
-                
+
                 Text {
-                    text: "点击上方数字可以动态改变网格的列数"
+                    text: qsTr("点击上方数字可以动态改变网格的列数")
                     font.pixelSize: 12
                     color: "#666"
                 }

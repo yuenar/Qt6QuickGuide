@@ -34,7 +34,10 @@ qt_add_executable(tst_qml
 # 设置 QUICK_TEST_SOURCE_DIR 宏
 target_compile_definitions(tst_qml PRIVATE QUICK_TEST_SOURCE_DIR="${CMAKE_CURRENT_SOURCE_DIR}")
 
-target_link_libraries(tst_qml PRIVATE Qt6::Core Qt6::QuickTest Qt6::Qml)
+# 启用 MOC 自动处理
+set_target_properties(tst_qml PROPERTIES AUTOMOC ON)
+
+target_link_libraries(tst_qml PRIVATE Qt6::Core Qt6::QuickTest Qt6::Qml Qt6::Concurrent)
 
 # 添加 QML 测试文件
 qt_add_qml_module(tst_qml
@@ -43,8 +46,20 @@ qt_add_qml_module(tst_qml
     QML_FILES
         qml/tst_UserListView.qml
         qml/tst_UserView.qml
+        qml/UserListView.qml
+        qml/UserView.qml
+    SOURCES
+        ../viewmodel.cpp
+        ../viewmodel.h
+        ../usermodel.cpp
+        ../usermodel.h
+        src/asyncservice.cpp
+        ../include/asyncservice.h
     RESOURCE_PREFIX /
 )
+
+# 包含头文件目录
+target_include_directories(tst_qml PRIVATE ../include ..)
 
 # 添加测试
 add_test(NAME tst_usermodel COMMAND tst_usermodel)

@@ -1,0 +1,10 @@
+<RCC>
+    <qresource prefix="/">
+        <file>RowExample.qml</file>
+        <file>ColumnExample.qml</file>
+        <file>GridExample.qml</file>
+        <file>FlowExample.qml</file>
+        <file>AnchorExample.qml</file>
+        <file>LayoutExample.qml</file>
+    </qresource>
+</RCC>
