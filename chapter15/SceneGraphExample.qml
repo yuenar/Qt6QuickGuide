@@ -49,15 +49,17 @@ ApplicationWindow {
             height: 100
             color: "red"
             
-            SequentialAnimation on color {
+            SequentialAnimation {
+                id: colorAnimation
+                
                 // 颜色循环动画
                 running: true
                 loops: Animation.Infinite
                 
                 // 红 -> 蓝 -> 绿 -> 红的颜色循环
-                ColorAnimation { to: "blue"; duration: 1000 }
-                ColorAnimation { to: "green"; duration: 1000 }
-                ColorAnimation { to: "red"; duration: 1000 }
+                ColorAnimation { target: fastRect; property: "color"; to: "blue"; duration: 1000 }
+                ColorAnimation { target: fastRect; property: "color"; to: "green"; duration: 1000 }
+                ColorAnimation { target: fastRect; property: "color"; to: "red"; duration: 1000 }
             }
             
             RotationAnimation on rotation {
@@ -78,19 +80,46 @@ ApplicationWindow {
             Button {
                 // 红色按钮
                 text: "红色"
-                onClicked: fastRect.color = "red"
+                onClicked: {
+                    colorAnimation.stop()
+                    fastRect.color = "red"
+                }
             }
             
             Button {
                 // 蓝色按钮
                 text: "蓝色"
-                onClicked: fastRect.color = "blue"
+                onClicked: {
+                    colorAnimation.stop()
+                    fastRect.color = "blue"
+                }
             }
             
             Button {
                 // 绿色按钮
                 text: "绿色"
-                onClicked: fastRect.color = "green"
+                onClicked: {
+                    colorAnimation.stop()
+                    fastRect.color = "green"
+                }
+            }
+        }
+
+        Row {
+            // 动画控制按钮组
+            spacing: 10
+            anchors.horizontalCenter: parent.horizontalCenter
+            
+            Button {
+                // 启动动画按钮
+                text: "启动动画"
+                onClicked: colorAnimation.start()
+            }
+            
+            Button {
+                // 停止动画按钮
+                text: "停止动画"
+                onClicked: colorAnimation.stop()
             }
         }
 

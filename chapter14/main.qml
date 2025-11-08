@@ -85,10 +85,10 @@ ApplicationWindow {
 
     // 当前播放歌曲信息
     property var currentSong: {
-        title: "夜曲",
-        artist: "周杰伦",
-        album: "十一月的萧邦",
-        songMid: "002F44S90K5x7V",
+        title: "夜曲"
+        artist: "周杰伦"
+        album: "十一月的萧邦"
+        songMid: "002F44S90K5x7V"
         duration: "4:15"
     }
 
