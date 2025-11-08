@@ -67,6 +67,8 @@ qt_add_executable(QtQuickGuideMain
     main.cpp
     ExecutableFinder.h
     ExecutableFinder.cpp
+    ChapterTreeModel.h
+    ChapterTreeModel.cpp
     MANUAL_FINALIZATION
 )
 

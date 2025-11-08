@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Window
 import QtQuick.Controls
 import QtQuick.Layouts
+import QtQuick.Controls.Basic
+import Qt.labs.qmlmodels
 import QtQuickGuide 1.0
 
 ApplicationWindow {
@@ -14,6 +16,160 @@ ApplicationWindow {
     // 可执行文件查找器
     ExecutableFinder {
         id: executableFinder
+    }
+
+    // 章节树形模型
+    ChapterTreeModel {
+        id: chapterTreeModel
+        
+        Component.onCompleted: {
+            setExecutableFinder(executableFinder)
+            buildModel(chapterList)
+        }
+    }
+
+    // 章节项组件
+    component ChapterItem: Column {
+        id: chapterItem
+        spacing: 2
+        
+        property var chapterData
+        property var executableFinder
+        property bool expanded: false
+        property var chapterExecutables: executableFinder ? executableFinder.getExecutablesForChapter(chapterData.path) : []
+
+        // 章节标题
+        Rectangle {
+            width: parent.width
+            height: 50
+            color: chapterMouseArea.containsMouse ? "#e3f2fd" : "transparent"
+            radius: 5
+
+            Row {
+                anchors.left: parent.left
+                anchors.leftMargin: 15
+                anchors.verticalCenter: parent.verticalCenter
+                spacing: 10
+
+                // 展开/收起图标
+                Text {
+                    text: chapterItem.expanded ? "▼" : "▶"
+                    font.pixelSize: 12
+                    color: "#666"
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: chapterItem.chapterExecutables && chapterItem.chapterExecutables.length > 1
+                }
+
+                // 章节名称
+                Text {
+                    text: chapterItem.chapterData.name
+                    font.pixelSize: 14
+                    color: "#333"
+                    anchors.verticalCenter: parent.verticalCenter
+                    wrapMode: Text.WordWrap
+                    width: Math.min(implicitWidth, chapterItem.width - 80)
+                }
+
+                // 示例数量标识
+                Rectangle {
+                    width: countText.width + 12
+                    height: 20
+                    color: "#2196F3"
+                    radius: 10
+                    anchors.verticalCenter: parent.verticalCenter
+                    visible: chapterItem.chapterExecutables && chapterItem.chapterExecutables.length > 0
+
+                    Text {
+                        id: countText
+                        text: chapterItem.chapterExecutables ? chapterItem.chapterExecutables.length : 0
+                        color: "white"
+                        font.pixelSize: 11
+                        anchors.centerIn: parent
+                    }
+                }
+            }
+
+            MouseArea {
+                id: chapterMouseArea
+                anchors.fill: parent
+                hoverEnabled: true
+                onClicked: {
+                    console.log("选择了: " + chapterItem.chapterData.name)
+                    
+                    if (chapterItem.chapterExecutables.length === 0) {
+                        console.log("未找到对应的可执行文件: " + chapterItem.chapterData.name)
+                        console.log("章节示例可能尚未编译或开发中...")
+                        return
+                    }
+                    
+                    if (chapterItem.chapterExecutables.length === 1) {
+                        // 只有一个可执行文件，直接启动
+                        var success = chapterItem.executableFinder.launchExecutable(chapterItem.chapterExecutables[0])
+                        if (success) {
+                            console.log("成功启动: " + chapterItem.chapterData.name)
+                        } else {
+                            console.log("启动失败: " + chapterItem.chapterData.name)
+                        }
+                    } else {
+                        // 多个可执行文件，展开/收起子菜单
+                        chapterItem.expanded = !chapterItem.expanded
+                    }
+                }
+            }
+        }
+
+        // 子菜单项
+        Column {
+            width: parent.width
+            visible: chapterItem.expanded && chapterItem.chapterExecutables && chapterItem.chapterExecutables.length > 1
+            spacing: 1
+
+            Repeater {
+                model: chapterItem.chapterExecutables
+
+                Rectangle {
+                    width: parent.width
+                    height: 40
+                    color: subMouseArea.containsMouse ? "#f0f8ff" : "#fafafa"
+                    radius: 3
+
+                    Rectangle {
+                        width: 2
+                        height: parent.height - 10
+                        color: "#2196F3"
+                        anchors.left: parent.left
+                        anchors.leftMargin: 25
+                        anchors.verticalCenter: parent.verticalCenter
+                    }
+
+                    Text {
+                        text: chapterItem.executableFinder.getExecutableDisplayName(modelData)
+                        anchors.left: parent.left
+                        anchors.leftMargin: 35
+                        anchors.verticalCenter: parent.verticalCenter
+                        font.pixelSize: 13
+                        color: "#555"
+                        wrapMode: Text.WordWrap
+                        width: parent.width - 45
+                    }
+
+                    MouseArea {
+                        id: subMouseArea
+                        anchors.fill: parent
+                        hoverEnabled: true
+                        onClicked: {
+                            console.log("启动可执行文件: " + modelData)
+                            var success = chapterItem.executableFinder.launchExecutable(modelData)
+                            if (success) {
+                                console.log("成功启动: " + chapterItem.executableFinder.getExecutableDisplayName(modelData))
+                            } else {
+                                console.log("启动失败: " + chapterItem.executableFinder.getExecutableDisplayName(modelData))
+                            }
+                        }
+                    }
+                }
+            }
+        }
     }
 
     property var chapterList: [{
@@ -71,9 +227,7 @@ ApplicationWindow {
 
     RowLayout {
         anchors.fill: parent
-        spacing: 0
-
-        // 左侧导航栏
+        spacing: 0        // 左侧导航栏
         Rectangle {
             Layout.preferredWidth: 300
             Layout.fillHeight: true
@@ -86,6 +240,7 @@ ApplicationWindow {
                 anchors.margins: 10
                 spacing: 5
 
+                // 标题栏（固定不滚动）
                 Text {
                     text: "章节导航"
                     font.pixelSize: 18
@@ -95,155 +250,145 @@ ApplicationWindow {
                     bottomPadding: 10
                 }
 
-                Repeater {
-                    model: chapterList
-
-                    Column {
-                        width: parent.width - 20
-                        spacing: 2
+                // TreeView 章节列表
+                TreeView {
+                    id: treeView
+                    width: parent.width
+                    height: parent.height - 50 // 减去标题的高度
+                    clip: true
+                    
+                    model: chapterTreeModel
+                    
+                    delegate: Item {
+                        implicitWidth: padding + label.x + label.implicitWidth + padding
+                        implicitHeight: model.isChapter ? 50 : 40
                         
-                        property bool expanded: false
-                        property var chapterExecutables: executableFinder.getExecutablesForChapter(modelData.path)
-
-                        // 章节标题
+                        readonly property real indentation: 20
+                        readonly property real padding: 5
+                        
+                        // TreeView 提供的必需属性
+                        required property TreeView treeView
+                        required property bool isTreeNode
+                        required property bool expanded
+                        required property bool hasChildren
+                        required property int depth
+                        required property int row
+                        required property int column
+                        required property bool current
+                        
                         Rectangle {
-                            width: parent.width
-                            height: 50
-                            color: chapterMouseArea.containsMouse ? "#e3f2fd" : "transparent"
-                            radius: 5
-
-                            Row {
-                                anchors.left: parent.left
-                                anchors.leftMargin: 15
+                            id: background
+                            anchors.fill: parent
+                            color: delegateMouseArea.containsMouse ? (model.isChapter ? "#e3f2fd" : "#f0f8ff") : "transparent"
+                            radius: model.isChapter ? 5 : 3
+                        }
+                        
+                        // 左侧缩进指示器（仅子项显示）
+                        Rectangle {
+                            width: 2
+                            height: parent.height - 10
+                            color: "#2196F3"
+                            anchors.left: parent.left
+                            anchors.leftMargin: padding + (depth * indentation) + 15
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: !model.isChapter
+                        }
+                        
+                        Row {
+                            anchors.left: parent.left
+                            anchors.leftMargin: padding + (depth * indentation) + (model.isChapter ? 15 : 35)
+                            anchors.verticalCenter: parent.verticalCenter
+                            spacing: 10
+                            
+                            // 展开/收起指示器（仅章节且有子项时显示）
+                            Text {
+                                id: indicator
+                                text: expanded ? "▼" : "▶"
+                                font.pixelSize: 12
+                                color: "#666"
                                 anchors.verticalCenter: parent.verticalCenter
-                                spacing: 10
-
-                                // 展开/收起图标
-                                Text {
-                                    text: parent.parent.parent.expanded ? "▼" : "▶"
-                                    font.pixelSize: 12
-                                    color: "#666"
-                                    anchors.verticalCenter: parent.verticalCenter
-                                }
-
-                                // 章节名称
-                                Text {
-                                    text: modelData.name
-                                    font.pixelSize: 14
-                                    color: "#333"
-                                    anchors.verticalCenter: parent.verticalCenter
-                                }
-
-                                // 示例数量标识
-                                Rectangle {
-                                    width: countText.width + 12
-                                    height: 20
-                                    color: "#2196F3"
-                                    radius: 10
-                                    anchors.verticalCenter: parent.verticalCenter
-                                    visible: parent.parent.parent.chapterExecutables && parent.parent.parent.chapterExecutables.length > 0
-
-                                    Text {
-                                        id: countText
-                                        text: parent.parent.parent.chapterExecutables ? parent.parent.parent.chapterExecutables.length : 0
-                                        color: "white"
-                                        font.pixelSize: 11
-                                        anchors.centerIn: parent
-                                    }
-                                }
+                                visible: isTreeNode && hasChildren && model.isChapter
                             }
-
-                            MouseArea {
-                                id: chapterMouseArea
-                                anchors.fill: parent
-                                hoverEnabled: true
-                                onClicked: {
-                                    console.log("选择了: " + modelData.name)
+                            
+                            // 章节/示例名称
+                            Text {
+                                id: label
+                                text: model.name
+                                font.pixelSize: model.isChapter ? 14 : 13
+                                color: model.isChapter ? "#333" : "#555"
+                                font.bold: model.isChapter
+                                anchors.verticalCenter: parent.verticalCenter
+                                width: Math.min(implicitWidth, treeView.width - parent.x - countBadge.width - 20)
+                                wrapMode: Text.WordWrap
+                            }
+                        }
+                        
+                        // 示例数量标识（仅章节显示）
+                        Rectangle {
+                            id: countBadge
+                            width: countText.width + 12
+                            height: 20
+                            color: "#2196F3"
+                            radius: 10
+                            anchors.right: parent.right
+                            anchors.rightMargin: padding
+                            anchors.verticalCenter: parent.verticalCenter
+                            visible: model.isChapter && model.executables && model.executables.length > 0
+                            
+                            Text {
+                                id: countText
+                                text: model.executables ? model.executables.length : 0
+                                color: "white"
+                                font.pixelSize: 11
+                                anchors.centerIn: parent
+                            }
+                        }
+                        
+                        // 鼠标区域处理点击
+                        MouseArea {
+                            id: delegateMouseArea
+                            anchors.fill: parent
+                            hoverEnabled: true
+                            
+                            onClicked: {
+                                if (model.isChapter) {
+                                    console.log("选择了: " + model.name)
                                     
-                                    // 获取该章节的所有可执行文件
-                                    var executables = executableFinder.getExecutablesForChapter(modelData.path)
-                                    parent.parent.chapterExecutables = executables
-                                    
-                                    if (executables.length === 0) {
-                                        console.log("未找到对应的可执行文件: " + modelData.name)
+                                    if (!model.executables || model.executables.length === 0) {
+                                        console.log("未找到对应的可执行文件: " + model.name)
                                         console.log("章节示例可能尚未编译或开发中...")
                                         return
                                     }
                                     
-                                    if (executables.length === 1) {
+                                    if (model.executables.length === 1) {
                                         // 只有一个可执行文件，直接启动
-                                        var success = executableFinder.launchExecutable(executables[0])
+                                        var success = executableFinder.launchExecutable(model.executables[0])
                                         if (success) {
-                                            console.log("成功启动: " + modelData.name)
+                                            console.log("成功启动: " + model.name)
                                         } else {
-                                            console.log("启动失败: " + modelData.name)
+                                            console.log("启动失败: " + model.name)
                                         }
                                     } else {
-                                        // 多个可执行文件，展开/收起子菜单
-                                        parent.parent.expanded = !parent.parent.expanded
+                                        // 多个可执行文件，展开/收起
+                                        treeView.toggleExpanded(row)
+                                    }
+                                } else {
+                                    // 启动具体的示例
+                                    console.log("启动可执行文件: " + model.path)
+                                    var success = executableFinder.launchExecutable(model.path)
+                                    if (success) {
+                                        console.log("成功启动: " + model.name)
+                                    } else {
+                                        console.log("启动失败: " + model.name)
                                     }
                                 }
                             }
                         }
-
-                        // 子菜单项
-                        Column {
-                            width: parent.width
-                            visible: parent.expanded && parent.chapterExecutables && parent.chapterExecutables.length > 1
-                            spacing: 1
-
-                            Repeater {
-                                model: parent.parent.chapterExecutables
-
-                                Rectangle {
-                                    width: parent.width
-                                    height: 40
-                                    color: subMouseArea.containsMouse ? "#f0f8ff" : "#fafafa"
-                                    radius: 3
-
-                                    Rectangle {
-                                        width: 2
-                                        height: parent.height - 10
-                                        color: "#2196F3"
-                                        anchors.left: parent.left
-                                        anchors.leftMargin: 25
-                                        anchors.verticalCenter: parent.verticalCenter
-                                    }
-
-                                    Text {
-                                        text: executableFinder.getExecutableDisplayName(modelData)
-                                        anchors.left: parent.left
-                                        anchors.leftMargin: 35
-                                        anchors.verticalCenter: parent.verticalCenter
-                                        font.pixelSize: 13
-                                        color: "#555"
-                                    }
-
-                                    MouseArea {
-                                        id: subMouseArea
-                                        anchors.fill: parent
-                                        hoverEnabled: true
-                                        onClicked: {
-                                            console.log("启动可执行文件: " + modelData)
-                                            var success = executableFinder.launchExecutable(modelData)
-                                            if (success) {
-                                                console.log("成功启动: " + executableFinder.getExecutableDisplayName(modelData))
-                                            } else {
-                                                console.log("启动失败: " + executableFinder.getExecutableDisplayName(modelData))
-                                            }
-                                        }
-                                    }
-                                }
-                            }
-                        }
-
-                        
                     }
                 }
             }
         }
-
-        // 右侧内容区域
+// 右侧内容区域
         Rectangle {
             Layout.fillWidth: true
             Layout.fillHeight: true

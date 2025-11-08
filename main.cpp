@@ -1,13 +1,15 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include "ExecutableFinder.h"
+#include "ChapterTreeModel.h"
 
 int main(int argc, char *argv[])
 {
     QGuiApplication app(argc, argv);
 
-    // 注册ExecutableFinder类型到QML
+    // 注册类型到QML
     qmlRegisterType<ExecutableFinder>("QtQuickGuide", 1, 0, "ExecutableFinder");
+    qmlRegisterType<ChapterTreeModel>("QtQuickGuide", 1, 0, "ChapterTreeModel");
 
     QQmlApplicationEngine engine;
     const QUrl url(u"qrc:/qt/qml/QtQuickGuide/main.qml"_qs);
