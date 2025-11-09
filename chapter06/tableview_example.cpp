@@ -7,18 +7,20 @@
  *           - 设置QML引擎和窗口
  *           - 加载TableView示例界面
  * 创建者:     OwenZhang
- * 创建日期:   2025-01-20
+ * 创建日期:   2025-11-10
  * 版本号:     V1.0.0
  * 说明:      TableView表格视图示例，展示带翻页功能的表格数据显示
  * 历史记录:
  * 1、修改者:   OwenZhang
- *    修改日期: 2025-01-20
+ *    修改日期: 2025-11-10
  *    修改内容: 初版，创建文件
  ***************************************************************************/
 
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QIcon>
+#include <QtQml>
+#include "ProjectTableModel.h"
 
 /**
  * @brief 主函数 - TableView表格视图示例程序入口
@@ -34,10 +36,13 @@ int main(int argc, char *argv[])
     // 设置应用程序基本信息
     app.setApplicationName("TableView Example");
     app.setApplicationVersion("1.0.0");
-    app.setOrganizationName("BNE");
+    app.setOrganizationName("OwenZhang");
     
     // 创建QML应用程序引擎
     QQmlApplicationEngine engine;
+    
+    // 注册自定义类型到QML
+    qmlRegisterType<ProjectTableModel>("ProjectModel", 1, 0, "ProjectTableModel");
     
     // 设置QML文件搜索路径
     engine.addImportPath("qrc:/");

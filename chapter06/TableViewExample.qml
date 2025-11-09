@@ -8,18 +8,19 @@
  *           - 实现分页显示大量数据
  *           - 提供用户友好的操作界面
  * 创建者:     OwenZhang
- * 创建日期:   2025-01-20
+ * 创建日期:   2025-11-10
  * 版本号:     V1.0.0
- * 说明:      遵循KISS原则，保持代码简洁易懂
+ * 说明:      保持代码简洁易懂
  * 历史记录:
  * 1、修改者:   OwenZhang
- *    修改日期: 2025-01-20
+ *    修改日期: 2025-11-10
  *    修改内容: 初版，创建文件
  ***************************************************************************/
 
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
+import ProjectModel 1.0
 
 ApplicationWindow {
     id: rootWindow
@@ -33,55 +34,20 @@ ApplicationWindow {
     // 窗口背景色
     color: "#f5f5f5"
 
-    // 完整数据模型 - 存储所有数据
-    ListModel {
-        id: fullDataModel
-
-        /**
-         * @brief 组件完成加载后初始化数据
-         * 动态生成100条模拟项目数据用于演示
-         */
+    // 项目表格模型
+    ProjectTableModel {
+        id: projectModel
+        
         Component.onCompleted: {
             console.log("开始初始化数据...")
-
-            // 生成100条模拟数据
-            for (var i = 1; i <= 100; i++) {
-                append({
-                    col_id: "PRJ-" + String(i).padStart(3, '0'),           // 项目ID，格式化为PRJ-001
-                    col_name: "项目 " + i,                                  // 项目名称
-                    col_status: (i % 3 === 0) ? "已完成" :
-                               (i % 3 === 1) ? "进行中" : "待开始",          // 状态轮换
-                    col_progress: Math.floor(Math.random() * 100),         // 随机进度0-99
-                    col_manager: "负责人" + (i % 10 + 1),                   // 项目负责人
-                    col_deadline: getRandomDate()                          // 随机截止日期
-                });
-            }
-
-            console.log("数据初始化完成，共", fullDataModel.count, "条记录")
-
+            initializeData()
+            paginationLogic.totalItems = totalCount()
+            paginationLogic.totalPages = Math.ceil(paginationLogic.totalItems / paginationLogic.itemsPerPage)
+            console.log("数据初始化完成，共", totalCount(), "条记录")
+            
             // 初始加载第一页数据
-            paginationLogic.updatePagedView();
+            paginationLogic.updatePagedView()
         }
-
-        /**
-         * @brief 生成随机日期字符串
-         * @return 格式化的日期字符串 YYYY-MM-DD
-         */
-        function getRandomDate() {
-            var start = new Date(2024, 0, 1);  // 2024年1月1日
-            var end = new Date(2024, 11, 31);  // 2024年12月31日
-            var randomTime = start.getTime() + Math.random() * (end.getTime() - start.getTime());
-            var randomDate = new Date(randomTime);
-
-            return randomDate.getFullYear() + "-" +
-                   String(randomDate.getMonth() + 1).padStart(2, '0') + "-" +
-                   String(randomDate.getDate()).padStart(2, '0');
-        }
-    }
-
-    // 分页显示模型 - 仅包含当前页数据
-    ListModel {
-        id: pagedDataModel
     }
 
     // 翻页逻辑管理对象
@@ -91,7 +57,7 @@ ApplicationWindow {
         // 分页相关属性
         property int itemsPerPage: 10                                    // 每页显示条数
         property int currentPage: 1                                      // 当前页码
-        property int totalItems: fullDataModel.count                     // 总数据条数
+        property int totalItems: 0                                       // 总数据条数
         property int totalPages: Math.ceil(totalItems / itemsPerPage)    // 总页数
 
         /**
@@ -101,21 +67,16 @@ ApplicationWindow {
         function updatePagedView() {
             console.log("更新分页视图，当前页:", currentPage)
 
-            // 清空当前页数据
-            pagedDataModel.clear();
-
             // 计算数据索引范围
             var startIndex = (currentPage - 1) * itemsPerPage;
             var endIndex = Math.min(startIndex + itemsPerPage, totalItems);
 
             console.log("数据范围:", startIndex, "到", endIndex - 1)
 
-            // 从完整模型复制数据到分页模型
-            for (var i = startIndex; i < endIndex; i++) {
-                pagedDataModel.append(fullDataModel.get(i));
-            }
+            // 更新模型的分页数据
+            projectModel.setPageData(currentPage, itemsPerPage);
 
-            console.log("分页数据更新完成，当前页显示", pagedDataModel.count, "条记录")
+            console.log("分页数据更新完成，当前页显示", projectModel.rowCount(), "条记录")
         }
 
         /**
@@ -195,7 +156,13 @@ ApplicationWindow {
 
                 onClicked: {
                     console.log("添加新项目")
-                    addNewProject()
+                    projectModel.addProject("新项目")
+                    paginationLogic.totalItems = projectModel.totalCount()
+                    paginationLogic.totalPages = Math.ceil(paginationLogic.totalItems / paginationLogic.itemsPerPage)
+                    
+                    // 跳转到最后一页显示新添加的项目
+                    var lastPage = paginationLogic.totalPages
+                    paginationLogic.goToPage(lastPage)
                 }
             }
 
@@ -230,122 +197,6 @@ ApplicationWindow {
                         paginationLogic.currentPage = 1;  // 重置到第一页
                         paginationLogic.updatePagedView();
                         console.log("每页显示条数改为:", currentValue)
-                    }
-                }
-            }
-        }
-
-        // 表格视图容器
-        Rectangle {
-            Layout.fillWidth: true
-            Layout.fillHeight: true
-            color: "white"
-            radius: 8
-            border {
-                color: "#e0e0e0"
-                width: 1
-            }
-
-            // 表格视图
-            TableView {
-                id: tableView
-                anchors {
-                    fill: parent
-                    margins: 1
-                }
-                clip: true
-
-                // 绑定分页数据模型
-                model: pagedDataModel
-
-                // 列宽度设置
-                columnWidthProvider: function(column) {
-                    switch (column) {
-                        case 0: return 100;  // ID列
-                        case 1: return 150;  // 项目名称列
-                        case 2: return 100;  // 状态列
-                        case 3: return 120;  // 进度列
-                        case 4: return 100;  // 负责人列
-                        case 5: return 120;  // 截止日期列
-                        case 6: return 100;  // 操作列
-                        default: return 100;
-                    }
-                }
-
-                // 行高度设置
-                rowHeightProvider: function(row) {
-                    return 40;
-                }
-
-                // 表格单元格委托
-                delegate: Rectangle {
-                    implicitWidth: tableView.columnWidthProvider(column)
-                    implicitHeight: 40
-                    color: row % 2 === 0 ? "#fafafa" : "white"
-                    border {
-                        color: "#e8e8e8"
-                        width: 0.5
-                    }
-
-                    // 获取当前行数据
-                    property var rowData: model
-
-                    // 单元格内容
-                    Item {
-                        anchors {
-                            fill: parent
-                            margins: 8
-                        }
-
-                        // 根据列索引显示不同内容
-                        Loader {
-                            id: loader
-                            anchors.fill: parent
-                            sourceComponent: tableView.getCellComponent(column, rowData)
-
-                            // 传递数据给组件
-                            onLoaded: {
-                                if (item) {
-                                    item.rowData = rowData
-                                    item.row = row
-                                }
-                            }
-                        }
-                    }
-
-                    // 鼠标悬停效果
-                    MouseArea {
-                        anchors.fill: parent
-                        hoverEnabled: true
-
-                        onEntered: parent.color = "#e3f2fd"
-                        onExited: parent.color = row % 2 === 0 ? "#fafafa" : "white"
-
-                        onClicked: {
-                            console.log("点击行:", row, "列:", column)
-                            if (column === 6) { // 操作列
-                                rootWindow.showRowActions(row)
-                            }
-                        }
-                    }
-                }
-
-                /**
-                 * @brief 获取单元格组件
-                 * @param columnIndex 列索引
-                 * @param data 行数据
-                 * @return 对应的组件
-                 */
-                function getCellComponent(columnIndex, data) {
-                    switch (columnIndex) {
-                        case 0: return idCellComponent;
-                        case 1: return nameCellComponent;
-                        case 2: return statusCellComponent;
-                        case 3: return progressCellComponent;
-                        case 4: return managerCellComponent;
-                        case 5: return deadlineCellComponent;
-                        case 6: return actionCellComponent;
-                        default: return textCellComponent;
                     }
                 }
             }
@@ -397,6 +248,102 @@ ApplicationWindow {
                                 bold: true
                             }
                             color: "#333333"
+                        }
+                    }
+                }
+            }
+        }
+
+        // 表格视图容器
+        Rectangle {
+            Layout.fillWidth: true
+            Layout.fillHeight: true
+            color: "white"
+            radius: 8
+            border {
+                color: "#e0e0e0"
+                width: 1
+            }
+
+            // 表格视图
+            TableView {
+                id: tableView
+                anchors {
+                    fill: parent
+                    margins: 1
+                }
+                clip: true
+
+                // 绑定分页数据模型
+                model: projectModel
+
+                // 列宽度设置
+                columnWidthProvider: function(column) {
+                    switch (column) {
+                        case 0: return 100;  // ID列
+                        case 1: return 150;  // 项目名称列
+                        case 2: return 100;  // 状态列
+                        case 3: return 120;  // 进度列
+                        case 4: return 100;  // 负责人列
+                        case 5: return 120;  // 截止日期列
+                        case 6: return 100;  // 操作列
+                        default: return 100;
+                    }
+                }
+
+                // 行高度设置
+                rowHeightProvider: function(row) {
+                    return 40;
+                }
+
+                // 表格单元格委托
+                delegate: Rectangle {
+                    implicitWidth: tableView.columnWidthProvider(column)
+                    implicitHeight: 40
+                    color: row % 2 === 0 ? "#fafafa" : "white"
+                    border {
+                        color: "#e8e8e8"
+                        width: 0.5
+                    }
+
+                    // 单元格内容
+                    Text {
+                        anchors {
+                            fill: parent
+                            margins: 8
+                        }
+                        text: {
+                         // 使用自定义角色名称访问模型数据
+                            switch (column) {
+                                case 0: return model.projectId // 对应 IdRole
+                                case 1: return model.projectName // 对应 NameRole
+                                case 2: return model.projectStatus // 对应 StatusRole
+                                case 3: return model.projectProgress + "%" // 对应 ProgressRole
+                                case 4: return model.projectManager // 对应 ManagerRole
+                                case 5: return model.projectDeadline // 对应 DeadlineRole
+                                case 6: return "编辑/删除" // 操作列
+                                default: return model.display || ""
+                            }
+                        }
+                        font.pixelSize: 12
+                        color: column === 1 ? "#2196F3" : "#333333"
+                        verticalAlignment: Text.AlignVCenter
+                        elide: Text.ElideRight
+                    }
+
+                    // 鼠标悬停效果
+                    MouseArea {
+                        anchors.fill: parent
+                        hoverEnabled: true
+
+                        onEntered: parent.color = "#e3f2fd"
+                        onExited: parent.color = row % 2 === 0 ? "#fafafa" : "white"
+
+                        onClicked: {
+                            console.log("点击行:", row, "列:", column)
+                            if (column === 6) { // 操作列
+                                rootWindow.showRowActions(row)
+                            }
                         }
                     }
                 }
@@ -638,40 +585,12 @@ ApplicationWindow {
     // 业务逻辑函数
 
     /**
-     * @brief 添加新项目
-     */
-    function addNewProject() {
-        var newId = fullDataModel.count + 1
-        var newProject = {
-            col_id: "PRJ-" + String(newId).padStart(3, '0'),
-            col_name: "新项目 " + newId,
-            col_status: "待开始",
-            col_progress: 0,
-            col_manager: "负责人" + (newId % 10 + 1),
-            col_deadline: "2024-12-31"
-        }
-
-        fullDataModel.append(newProject)
-        paginationLogic.totalItems = fullDataModel.count
-        paginationLogic.totalPages = Math.ceil(paginationLogic.totalItems / paginationLogic.itemsPerPage)
-
-        // 跳转到最后一页显示新添加的项目
-        var lastPage = paginationLogic.totalPages
-        paginationLogic.goToPage(lastPage)
-
-        console.log("添加新项目成功:", newProject.col_name)
-    }
-
-    /**
      * @brief 编辑项目
      * @param rowIndex 行索引
      */
     function editProject(rowIndex) {
-        if (rowIndex >= 0 && rowIndex < pagedDataModel.count) {
-            var project = pagedDataModel.get(rowIndex)
-            console.log("编辑项目功能待实现:", project.col_name)
-            // TODO: 实现编辑对话框
-        }
+        console.log("编辑项目功能待实现，行索引:", rowIndex)
+        // TODO: 实现编辑对话框
     }
 
     /**
@@ -679,17 +598,12 @@ ApplicationWindow {
      * @param rowIndex 行索引
      */
     function deleteProject(rowIndex) {
-        if (rowIndex >= 0 && rowIndex < pagedDataModel.count) {
-            var project = pagedDataModel.get(rowIndex)
-
-            // 计算在完整模型中的实际索引
-            var actualIndex = (paginationLogic.currentPage - 1) * paginationLogic.itemsPerPage + rowIndex
-
-            // 从完整模型中删除
-            fullDataModel.remove(actualIndex)
+        if (rowIndex >= 0 && rowIndex < projectModel.rowCount()) {
+            // 从模型中删除
+            projectModel.removeProject(rowIndex)
 
             // 更新统计信息
-            paginationLogic.totalItems = fullDataModel.count
+            paginationLogic.totalItems = projectModel.totalCount()
             paginationLogic.totalPages = Math.ceil(paginationLogic.totalItems / paginationLogic.itemsPerPage)
 
             // 如果当前页没有数据了，跳转到上一页
@@ -700,7 +614,7 @@ ApplicationWindow {
             // 刷新当前页
             paginationLogic.updatePagedView()
 
-            console.log("删除项目成功:", project.col_name)
+            console.log("删除项目成功，行索引:", rowIndex)
         }
     }
 

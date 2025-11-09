@@ -11,7 +11,7 @@ ApplicationWindow {
     width: 1200
     height: 800
     visible: true
-    title: qsTr("Qt Quick 6 完整编程指南")
+    title: qsTr("Qt6 Quick 完整编程指南")
 
     // 可执行文件查找器
     ExecutableFinder {
@@ -469,7 +469,7 @@ ApplicationWindow {
                         }
 
                         Text {
-                            text: "• 点击左侧章节开始学习\n• 每章包含完整的示例代码\n• 所有代码基于Qt6语法\n• 遵循KISS原则设计"
+                            text: "• 点击左侧章节开始学习\n• 每章包含完整的示例代码\n• 所有代码基于Qt6语法\n"
                             font.pixelSize: 14
                             color: "#495057"
                             lineHeight: 1.5

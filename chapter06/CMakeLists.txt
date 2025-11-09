@@ -73,6 +73,8 @@ target_link_libraries(ModelExample PRIVATE Qt6::Core Qt6::Quick)
 # TableView 示例
 qt_add_executable(TableViewExample
     tableview_example.cpp
+    ProjectTableModel.h
+    ProjectTableModel.cpp
 )
 qt_add_qml_module(TableViewExample
     URI TableViewExample
