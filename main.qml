@@ -18,6 +18,11 @@ ApplicationWindow {
         id: executableFinder
     }
 
+    // 文件加载器
+    FileLoader {
+        id: fileLoader
+    }
+
     // 章节树形模型
     ChapterTreeModel {
         id: chapterTreeModel
@@ -373,6 +378,14 @@ ApplicationWindow {
                                 if (model.isChapter) {
                                     console.log("选择了: " + model.name)
                                     
+                                    // 显示章节README内容
+                                    var readmePath = model.path + "/README.md"
+                                    if (model.path === "chapter07") {
+                                        readmePath = model.path + "/ReadMe.md"  // chapter07使用ReadMe.md
+                                    }
+                                    markdownViewer.loadMarkdown(readmePath)
+                                    markdownViewer.visible = true
+                                    
                                     if (!model.executables || model.executables.length === 0) {
                                         console.log("未找到对应的可执行文件: " + model.name)
                                         console.log("章节示例可能尚未编译或开发中...")
@@ -418,7 +431,7 @@ ApplicationWindow {
                 id: welcomePage
                 anchors.centerIn: parent
                 spacing: 30
-                visible: true
+                visible: !markdownViewer.visible
 
                 Text {
                     text: "Qt Quick 6 完整编程指南"
@@ -466,13 +479,12 @@ ApplicationWindow {
                 }
             }
 
-            // 章节内容显示区域
-            Text {
-                anchors.centerIn: parent
-                text: "请点击左侧章节查看示例"
-                font.pixelSize: 18
-                color: "#666"
-                visible: welcomePage.visible
+            // Markdown内容显示区域
+            MarkdownViewer {
+                id: markdownViewer
+                anchors.fill: parent
+                anchors.margins: 20
+                visible: false
             }
         }
     }

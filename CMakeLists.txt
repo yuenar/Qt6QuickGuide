@@ -69,6 +69,8 @@ qt_add_executable(QtQuickGuideMain
     ExecutableFinder.cpp
     ChapterTreeModel.h
     ChapterTreeModel.cpp
+    FileLoader.h
+    FileLoader.cpp
     MANUAL_FINALIZATION
 )
 
@@ -77,6 +79,9 @@ qt_add_qml_module(QtQuickGuideMain
     VERSION 1.0
     QML_FILES
         main.qml
+        MarkdownViewer.qml
+    RESOURCES
+        main.qrc
 )
 
 target_link_libraries(QtQuickGuideMain PRIVATE

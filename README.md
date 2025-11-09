@@ -10,26 +10,26 @@
 
 ```
 QtQuick6Guide/
-├── docs/                    # 完整教程文档
-│   ├── Qt6Quick学习教程.md   # 详细教程(15000+行)
-│   └── QtQuick编码规范.md    # 编码规范与最佳实践
-├── chapter03/               # 基础可视元素
-├── chapter04/               # 定位器和布局
-├── chapter05/               # 用户输入处理
-├── chapter06/               # 模型视图与委托
-├── chapter07/               # 动画系统
-├── chapter08/               # 状态和转换
-├── chapter09/               # 自定义组件
-├── chapter10/               # Qt Quick Controls
-├── chapter11/               # 数据绑定与属性
-├── chapter12/               # JavaScript集成
-├── chapter13/               # Canvas画布
-├── chapter14/               # 实战项目(音乐播放器)
-├── chapter15/               # 场景图机制
-├── chapter16/               # 性能优化
-├── chapter17/               # 高级渲染技术
-├── chapter18/               # 架构设计与工程实践
-└── chapter19/               # RHI渲染与Qt6多媒体
+├── docs/                           # 完整教程文档
+│   ├── Qt6Quick完整编程指南.pdf      # 详细教程(15000+行)
+│   └── QtQuick编码规范.pdf          # 编码规范与最佳实践
+├── chapter03/                      # 基础可视元素
+├── chapter04/                      # 定位器和布局
+├── chapter05/                      # 用户输入处理
+├── chapter06/                      # 模型视图与委托
+├── chapter07/                      # 动画系统
+├── chapter08/                      # 状态和转换
+├── chapter09/                      # 自定义组件
+├── chapter10/                      # Qt Quick Controls
+├── chapter11/                      # 数据绑定与属性
+├── chapter12/                      # JavaScript集成
+├── chapter13/                      # Canvas画布
+├── chapter14/                      # 实战项目(音乐播放器)
+├── chapter15/                      # 场景图机制
+├── chapter16/                      # 性能优化
+├── chapter17/                      # 高级渲染技术
+├── chapter18/                      # 架构设计与工程实践
+└── chapter19/                      # RHI渲染与Qt6多媒体
 ```
 
 ## 核心特性
@@ -99,21 +99,7 @@ cmake --build .
 | 13 | Canvas绘图 | 自定义图形绘制 |
 | 14 | 实战项目 | 完整应用开发 |
 | 15-16 | 性能优化 | 高性能应用 |
-| 17-19 | 高级渲染 | 复杂视觉效果 |
-
-## 实战项目
-
-### 音乐播放器 (Chapter 14)
-- 网络API集成
-- 自定义UI组件
-- 现代化界面设计
-- MVVM架构实践
-
-### RHI渲染演示 (Chapter 19)
-- 跨平台硬件加速渲染
-- 三角形累积渲染
-- Qt6多媒体集成
-- 高DPI支持
+| 17-19 | 高级渲染、单元测试 | 复杂视觉效果 |
 
 ## 编码规范
 
@@ -126,7 +112,7 @@ cmake --build .
 
 ## 项目目标
 
-本项目致力于提升中国开发者学习Qt Quick的能力，通过系统性的教程和丰富的实践案例，帮助开发者快速掌握现代Qt Quick开发技能。
+本项目致力于提升中国开发者学习Qt6 Quick的能力，通过系统性的教程和丰富的实践案例，帮助开发者快速掌握现代Qt6 Quick开发技能。
 
 ## 贡献指南
 
@@ -138,7 +124,7 @@ cmake --build .
 ## 维护者
 
 - **维护者**: yuenar2@gmail.com
-- **项目地址**: https://github.com/yuenar/QtQuickGuide
+- **项目地址**: https://github.com/yuenar/Qt6QuickGuide
 
 ## 许可证
 
