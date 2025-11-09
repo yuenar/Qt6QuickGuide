@@ -105,7 +105,7 @@ QString ExecutableFinder::mapChapterToExecutable(const QString &chapterPath)
         {"chapter15", {"SceneGraphExample", "PerformanceItemExample", "RenderLoopDemo"}},
         {"chapter16", {"BindingOptimization", "ListViewOptimization", "ObjectPoolExample", "PerformanceProfiler"}},
         {"chapter17", {"BlurEffects", "ShaderEffects", "ParticleSystem", "ThreeDEffects", "Transform3D", "LayerEffects", "LayerBlending"}},
-        {"chapter18", {"MVVMExample", "SingletonExample", "AsyncExample", "I18nExample"}},
+        {"chapter18", {"MVVMExample", "SingletonExample", "AsyncExample", "I18nExample", "TodoApp"}},
         {"chapter19", {"rhitextureitem","Qt6MediaPlayer"}}
     };
     
@@ -173,7 +173,7 @@ QStringList ExecutableFinder::getExecutablesForChapter(const QString &chapterPat
         {"chapter15", {"SceneGraphExample", "PerformanceItemExample", "RenderLoopDemo"}},
         {"chapter16", {"BindingOptimization", "ListViewOptimization", "ObjectPoolExample", "PerformanceProfiler"}},
         {"chapter17", {"BlurEffects", "ShaderEffects", "ParticleSystem", "ThreeDEffects", "Transform3D", "LayerEffects", "LayerBlending"}},
-        {"chapter18", {"MVVMExample", "SingletonExample", "AsyncExample", "I18nExample"}},
+        {"chapter18", {"MVVMExample", "SingletonExample", "AsyncExample", "I18nExample", "TodoApp"}},
         {"chapter19", {"rhitextureitem","Qt6MediaPlayer"}}
     };
     
@@ -295,7 +295,8 @@ QString ExecutableFinder::getExecutableDisplayName(const QString &executablePath
         {"SingletonExample", "单例模式示例"},
         {"AsyncExample", "异步编程示例"},
         {"I18nExample", "国际化示例"},
-        {"ArchitectureExample", "架构设计示例"},
+        {"TodoApp", "待办事项示例"},
+        {"Qt6MediaPlayer", "Qt6播放器示例"},
         {"rhitextureitem", "RHI纹理渲染示例"}
     };
     

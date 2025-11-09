@@ -1,17 +1,17 @@
 /**************************************************************************
- * Copyright(C),2025,BNE
+ * Copyright(C),2025, OwenZhang
  * 模块名称:   Qt Quick Controls按钮控件综合示例
  * 文件名:     ButtonControlsExample.qml
  * 模块功能:  
  * 			- 演示各种按钮控件的用法
  * 			- 展示选择控件(CheckBox、RadioButton、Switch)
  * 			- 演示特殊按钮(DelayButton、MenuButton)
- * 创建者:     zhangyu
+ * 创建者:     OwenZhang
  * 创建日期:   2025-11-07
  * 版本号:     V1.0.0
  * 说明:      全面展示Qt Quick Controls按钮控件
  * 历史记录:
- * 1、修改者:   zhangyu
+ * 1、修改者:   OwenZhang
  *    修改日期: 2025-11-07
  *    修改内容: 初版，创建文件
  ***************************************************************************/
