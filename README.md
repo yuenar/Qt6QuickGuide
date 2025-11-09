@@ -31,6 +31,11 @@ QtQuick6Guide/
 ├── chapter18/                      # 架构设计与工程实践
 └── chapter19/                      # RHI渲染与Qt6多媒体
 ```
+## 运行画面
+
+![alt text](image.png)
+
+ - 左侧是章节导航，右侧是章节内容概要，详细教程参考《Qt6Quick完整编程指南.pdf》
 
 ## 核心特性
 
