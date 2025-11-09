@@ -25,9 +25,7 @@ Rectangle {
             color: "#333"
             readOnly: true
             selectByMouse: true
-            background: Rectangle {
-                color: "transparent"
-            }
+            background: null
         }
     }
     

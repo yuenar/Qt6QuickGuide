@@ -80,8 +80,28 @@ qt_add_qml_module(QtQuickGuideMain
     QML_FILES
         main.qml
         MarkdownViewer.qml
-    RESOURCES
-        main.qrc
+)
+
+qt_add_resources(QtQuickGuideMain "main"
+    PREFIX "/"
+    FILES
+        chapter03/README.md
+        chapter04/README.md
+        chapter05/README.md
+        chapter06/README.md
+        chapter07/ReadMe.md
+        chapter08/README.md
+        chapter09/README.md
+        chapter10/README.md
+        chapter11/README.md
+        chapter12/README.md
+        chapter13/README.md
+        chapter14/README.md
+        chapter15/README.md
+        chapter16/README.md
+        chapter17/README.md
+        chapter18/README.md
+        chapter19/README.md
 )
 
 target_link_libraries(QtQuickGuideMain PRIVATE
