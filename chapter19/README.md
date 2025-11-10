@@ -172,10 +172,13 @@ cmake --build .
 
 ## 示例文件
 - `main.qml` - 主界面和RHI渲染演示
+![alt text](image.png)
 - `rhitextureitem.h/cpp` - RHI纹理渲染实现
 - `SettingsDrawer.qml` - 设置抽屉界面
 - `shaders/` - 自定义着色器文件
+
 - `19.5/` - Qt6多媒体播放器完整实现
+![alt text](image-1.png)
 - `19.5/mainwindow.h/cpp` - 多媒体播放器主窗口
 - `19.5/videoprocessor.h/cpp` - 视频处理器
 - `icon_settings*.png` - 多分辨率图标资源

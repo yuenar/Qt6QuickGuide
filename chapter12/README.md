@@ -63,8 +63,14 @@
 
 ## 示例文件
 - `JavaScriptExample.qml`: 展示JavaScript的基本用法。
+![alt text](image-1.png)
 - `utils.js`: 包含JavaScript工具模块。
+
 - `WorkerScriptExample.qml`: 展示如何使用`WorkerScript`。
 - `worker.js`: 实现`WorkerScript`的功能。
+![alt text](image-2.png)
+
 - `CppIntegrationExample.qml`: 展示C++与QML的集成。
+![alt text](image.png)
+
 - `backend.h/cpp`: C++后端的实现。

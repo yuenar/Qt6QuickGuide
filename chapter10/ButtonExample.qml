@@ -18,7 +18,7 @@
 
 import QtQuick
 import QtQuick.Controls
-import QtQuick.Controls.Basic
+import QtQuick.Controls.Material
 
 ApplicationWindow {
     visible: true
@@ -28,73 +28,66 @@ ApplicationWindow {
 
     Column {
         anchors.centerIn: parent
-        spacing: 20
+        spacing: 30
 
-        // 基本按钮 - 最简单的按钮用法
+        // 普通按钮
         Button {
             text: "普通按钮"
+            anchors.horizontalCenter: parent.horizontalCenter
             onClicked: {
                 console.log("按钮被点击")
             }
         }
 
-        // 带图标的按钮 - 可以添加图标增强视觉效果
+        // 刷新按钮
         Button {
             text: "刷新"
-
-            // 移除图标，因为图片文件不存在
-            // icon.source: "refresh.png"
-            // icon.color: "transparent"
+            anchors.horizontalCenter: parent.horizontalCenter
             onClicked: {
                 console.log("刷新")
             }
         }
 
-        // 扁平按钮 - 无背景的按钮样式
+        // 扁平按钮
         Button {
             text: "扁平按钮"
-            flat: true  // 设置为扁平样式，无背景
-
+            flat: true
+            anchors.horizontalCenter: parent.horizontalCenter
             onClicked: {
                 console.log("扁平按钮点击")
             }
         }
 
-        // 高亮按钮 - 突出显示的按钮
+        // 高亮按钮
         Button {
             text: "高亮按钮"
-            highlighted: true  // 高亮显示，通常用于主要操作
-
+            highlighted: true
+            anchors.horizontalCenter: parent.horizontalCenter
             onClicked: {
                 console.log("高亮按钮点击")
             }
         }
 
-        // 禁用按钮 - 不可点击的按钮状态
+        // 禁用按钮
         Button {
             text: "禁用按钮"
-            enabled: false  // 禁用按钮，用户无法点击
+            enabled: false
+            anchors.horizontalCenter: parent.horizontalCenter
         }
 
-        // 自定义样式按钮 - 完全自定义外观
+        // 自定义样式按钮
         Button {
             text: "自定义样式"
-
-            // 自定义背景
+            anchors.horizontalCenter: parent.horizontalCenter
             background: Rectangle {
-                // 根据按钮状态改变颜色
                 color: parent.pressed ? "#1976D2" : parent.hovered ? "#42A5F5" : "#2196F3"
                 radius: 8
-
-                // 颜色变化动画
                 Behavior on color {
                     ColorAnimation {
                         duration: 150
                     }
                 }
             }
-
-            // 自定义文本内容
             contentItem: Text {
                 text: parent.text
                 color: "white"
@@ -104,20 +97,17 @@ ApplicationWindow {
             }
         }
 
-        // 圆形按钮 - 特殊形状的按钮
+        // 圆形按钮
         Button {
             width: 60
             height: 60
             text: "+"
             font.pixelSize: 24
-
-            // 圆形背景
+            anchors.horizontalCenter: parent.horizontalCenter
             background: Rectangle {
                 color: parent.pressed ? "#388E3C" : "#4CAF50"
-                radius: 30  // 半径为宽度的一半，形成圆形
+                radius: 30
             }
-
-            // 居中显示文本
             contentItem: Text {
                 text: parent.text
                 color: "white"
@@ -127,41 +117,33 @@ ApplicationWindow {
             }
         }
 
-        // 按钮组 - 互斥选择的按钮组合
+        // 按钮组
         Row {
             spacing: 10
+            anchors.horizontalCenter: parent.horizontalCenter
 
-            // 左按钮
             Button {
                 text: "左"
-                checkable: true  // 可选中状态
-                ButtonGroup.group: buttonGroup  // 加入按钮组
+                checkable: true
+                ButtonGroup.group: buttonGroup
             }
 
-            // 中按钮
             Button {
                 text: "中"
                 checkable: true
+                checked: true
                 ButtonGroup.group: buttonGroup
             }
 
-            // 右按钮
             Button {
                 text: "右"
                 checkable: true
-                checked: true  // 默认选中
                 ButtonGroup.group: buttonGroup
             }
 
-            // 按钮组定义 - 管理互斥选择
             ButtonGroup {
                 id: buttonGroup
-                exclusive: true  // 互斥选择，只能选中一个
-
-                // 处理选择事件
-                onClicked: function (button) {
-                    console.log("选中:", button.text)
-                }
+                exclusive: true
             }
         }
     }

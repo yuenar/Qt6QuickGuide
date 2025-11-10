@@ -32,13 +32,6 @@ Rectangle {
 - **流向控制**: `flow` (LeftToRight/TopToBottom)
 - **单元格设置**: `rowSpacing`, `columnSpacing`
 
-**示例代码**:
-Grid {
-    rows: 2; columns: 3
-    spacing: 10
-    // 子项自动排列
-}
-```
 
 ### Flow 流式布局
 - **自动换行**: 空间不足时自动换行
@@ -56,20 +49,20 @@ Grid {
 - **响应式**: 结合anchors实现自适应布局
 
 ## 示例文件
-- `AnchorExample.qml` - 锚点布局示例
+- `AnchorExample.qml` - 锚点布局示例 
 ![alt text](image.png)
 
 - `RowExample.qml` - 水平布局
-![alt text](image-1.png)
+![alt text](./image-1.png)
 
 - `ColumnExample.qml` - 垂直布局
-![alt text](image-2.png)
+![alt text](./image-2.png)
 
 - `GridExample.qml` - 网格布局
-![alt text](image-3.png) 
+![alt text](./image-3.png) 
 
 - `FlowExample.qml` - 流式布局
-![alt text](image-4.png) 
+![alt text](./image-4.png) 
 
 - `LayoutExample.qml` - Layout布局系统
-![alt text](image-5.png) 
+![alt text](./image-5.png) 

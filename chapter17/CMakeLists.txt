@@ -47,7 +47,6 @@ qt_add_shaders(ShaderEffects "shaders"
 )
 
 target_link_libraries(ShaderEffects PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
-
 # 粒子系统示例
 qt_add_executable(ParticleSystem
     particle_system.cpp
@@ -82,7 +81,7 @@ qt_add_executable(Transform3D
 qt_add_qml_module(Transform3D
     URI Transform3D
     VERSION 1.0
-    QML_FILES Transform3D.qml CubeExample.qml PerspectiveExample.qml
+    QML_FILES Transform3D.qml CubeExample.qml
 )
 
 target_link_libraries(Transform3D PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
@@ -113,8 +112,21 @@ qt_add_qml_module(LayerBlending
 
 target_link_libraries(LayerBlending PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
 
+# 透视变换示例
+qt_add_executable(PerspectiveExample
+    perspective_example.cpp
+)
+
+qt_add_qml_module(PerspectiveExample
+    URI PerspectiveExample
+    VERSION 1.0
+    QML_FILES PerspectiveExample.qml
+)
+
+target_link_libraries(PerspectiveExample PRIVATE Qt6::Core Qt6::Quick Qt6::Qml)
+
 # 设置可执行文件属性
-set_target_properties(BlurEffects ShaderEffects ParticleSystem ThreeDEffects Transform3D LayerEffects LayerBlending
+set_target_properties(BlurEffects ShaderEffects ParticleSystem ThreeDEffects Transform3D LayerEffects LayerBlending PerspectiveExample
     PROPERTIES
         WIN32_EXECUTABLE TRUE
         MACOSX_BUNDLE TRUE

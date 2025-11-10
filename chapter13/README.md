@@ -63,8 +63,12 @@
 
 ## 示例文件
 - `CanvasDrawingExample.qml` - 基础绘图示例。
+![alt text](image-2.png)
 - `BasicDrawingPage.qml` - 基本形状绘制。
 - `ShapesDrawingPage.qml` - 复杂形状绘制。
 - `EffectsDrawingPage.qml` - 特效绘制示例。
 - `CanvasAdvancedExample.qml` - 高级绘图技术。
+![alt text](image.png) 
+
 - `CanvasAnimationExample.qml` - Canvas动画示例.
+![alt text](image-1.png)

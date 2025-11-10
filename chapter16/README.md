@@ -174,12 +174,21 @@ Rectangle {
 
 ## 示例文件
 - `BindingOptimization.qml` - 绑定优化示例
+![alt text](image.png) 
+
 - `ListViewOptimization.qml` - ListView优化
+![alt text](image-1.png)
+
 - `OptimizedComponent.qml` - 组件优化示例
 - `UnoptimizedComponent.qml` - 未优化组件对比
+
+
 - `ObjectPoolExample.qml` - 对象池使用示例
+![alt text](image-2.png)
 - `objectpool.h/cpp` - 对象池C++实现
+
 - `PerformanceProfiler.qml` - 性能监控组件
+![alt text](image-3.png)
 - `performancemonitor.h/cpp` - 性能监控C++实现
 - `OptimizedDelegate.qml` - 优化的委托组件
 - `optimizedmodel.h/cpp` - 优化的数据模型

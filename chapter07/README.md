@@ -87,3 +87,8 @@ Rectangle {
 
 ## 示例文件
 - `AllAnimationExample.qml` - 各种动画类型综合示例
+![alt text](image.png)
+
+![alt text](8b45b0e5-1034-4823-8497-07006e9299d3.png)
+
+![alt text](image-1.png)

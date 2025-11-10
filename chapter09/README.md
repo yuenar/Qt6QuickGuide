@@ -63,6 +63,12 @@
 - `CustomButton.qml` - 自定义按钮组件
 - `CustomCard.qml` - 自定义卡片组件
 - `CustomDialog.qml` - 自定义对话框组件
+
 - `CustomButtonExample.qml` - 按钮使用示例
+![alt text](image.png)
+
 - `CustomCardExample.qml` - 卡片使用示例
+![alt text](image-1.png)
+
 - `CustomDialogExample.qml` - 对话框使用示例
+![alt text](image-2.png)

@@ -73,9 +73,14 @@
 
 ## 示例文件
 - `SceneGraphExample.qml` - 场景图基础示例
+![alt text](image-3.png)
+
 - `customrenderitem.h/cpp` - 自定义渲染项
 - `PerformanceItemExample.qml` - 性能优化示例
+![alt text](image.png)
 - `performanceitem.h/cpp` - 性能优化项实现
 - `FastRectItem.h/cpp` - 高性能矩形项
+
 - `RenderLoopDemo.qml` - 渲染循环演示
+![alt text](image-2.png)
 - `render_loop_demo.cpp` - 渲染循环C++实现

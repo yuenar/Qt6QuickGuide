@@ -107,6 +107,7 @@ Image {
 
 ## 示例文件
 - `main.qml` - 主界面实现
+![alt text](image.png)
 - `IconButton.qml` - 自定义图标按钮
 - `MusicApiManager.h/cpp` - 网络API管理
 - `main.cpp` - 应用程序入口

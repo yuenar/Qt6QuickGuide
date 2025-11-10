@@ -80,12 +80,22 @@
 
 ## 示例文件
 - `MVVMExample.qml` - MVVM架构示例
+![alt text](image-2.png)
+
 - `viewmodel.h/cpp` - ViewModel实现
 - `usermodel.h/cpp` - 用户数据模型
 - `SingletonExample.qml` - 单例模式示例
+![alt text](image-3.png)
+
 - `AsyncExample.qml` - 异步编程示例
+![alt text](image.png)
+
 - `I18nExample.qml` - 国际化示例
+![alt text](image-1.png)
+
 - `ToDoApp/` - 完整的ToDo应用架构
+![alt text](image-4.png)
+
 - `UserView.qml` - 用户视图组件
 - `UserListView.qml` - 用户列表视图
 - `TaskView.qml` - 任务视图组件

@@ -78,15 +78,26 @@
 
 ## 示例文件
 - `ShaderEffects.qml`: 综合展示着色器效果。
+![alt text](image-1.png)
+
 - `BlurEffect.qml`: 实现模糊效果。
+![alt text](image.png)
+
 - `GlowEffect.qml`: 实现发光效果。
 - `Transform3D.qml`: 展示3D变换效果。
+![alt text](image-4.png)
+
 - `LayerBlending.qml`: 展示图层混合效果。
+![alt text](image-3.png)
+
 - `ParticleSystem.qml`: 实现粒子系统。
+![alt text](image-2.png)
+
 - `FireEffect.qml`: 实现火焰效果。
 - `SnowEffect.qml`: 实现雪花效果。
 - `WaveEffect.qml`: 实现波浪效果。
 - `NoiseEffect.qml`: 实现噪声效果。
 - `CubeExample.qml`: 展示3D立方体。
 - `PerspectiveExample.qml`: 展示透视效果。
+![alt text](image-5.png) 
 - `shaders/`: 存放自定义着色器文件。

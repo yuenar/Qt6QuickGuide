@@ -117,7 +117,17 @@ Rectangle {
 
 ## 示例文件
 - `PropertyBindingExample.qml` - 基础属性绑定
+![alt text](image-2.png)
+
 - `CustomPropertiesExample.qml` - 自定义属性
+![alt text](image-1.png)
+
 - `PropertyGroupExample.qml` - 属性组使用
+![alt text](image-3.png)
+
 - `AttachedPropertiesExample.qml` - 附加属性
+![alt text](image.png)
+
 - `PropertySourceExample.qml` - 属性数据源
+![alt text](image-4.png)
+
