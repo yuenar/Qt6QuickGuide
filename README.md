@@ -4,7 +4,7 @@
 
 ## 项目概述
 
-本项目是一个系统性的Qt Quick 6学习资源，包含从基础语法到高级渲染技术的完整教程。每个章节都配有可运行的示例代码，帮助开发者快速掌握Qt Quick开发技能。
+本项目是一个系统性的Qt6 Quick学习资源，包含从基础语法到高级渲染技术的完整教程。每个章节都配有可运行的示例代码，帮助开发者快速掌握Qt6 Quick开发技能。
 
 ## 目录结构
 
@@ -75,8 +75,8 @@ QtQuick6Guide/
 ### 构建运行
 ```bash
 # 克隆项目
-git clone https://github.com/yuenar/QtQuickGuide.git
-cd QtQuickGuide
+git clone https://github.com/yuenar/Qt6QuickGuide.git
+cd Qt6QuickGuide
 
 # 构建项目
 mkdir build && cd build
@@ -84,7 +84,7 @@ cmake ..
 cmake --build .
 
 # 运行示例
-./QtQuick6Guide
+./Qt6QuickGuide
 ```
 
 ### 学习建议
