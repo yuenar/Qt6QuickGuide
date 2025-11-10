@@ -89,7 +89,7 @@ qt_add_resources(QtQuickGuideMain "main"
         chapter04/README.md
         chapter05/README.md
         chapter06/README.md
-        chapter07/ReadMe.md
+        chapter07/README.md
         chapter08/README.md
         chapter09/README.md
         chapter10/README.md
