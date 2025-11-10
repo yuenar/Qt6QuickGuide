@@ -60,7 +60,12 @@ add_subdirectory(chapter15)
 add_subdirectory(chapter16)
 add_subdirectory(chapter17)
 add_subdirectory(chapter18)
-add_subdirectory(chapter19)
+if(QT_VERSION VERSION_LESS 6.9.1)
+    message("Version < Qt6.9.1 cannot find Qt6GuiPrivate!!!")
+else()
+    add_subdirectory(chapter19)
+endif()
+
 
 # 创建一个主程序来展示所有示例
 qt_add_executable(QtQuickGuideMain
