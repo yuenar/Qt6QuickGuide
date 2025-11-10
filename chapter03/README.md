@@ -46,8 +46,14 @@ Rectangle {
 
 ## 示例文件
 - `RectangleExample.qml` - 矩形的各种用法
+![alt text](image-2.png)
 - `TextExample.qml` - 文本显示与格式化
+![alt text](image-1.png)
 - `ImageExample.qml` - 图像加载与显示
+![alt text](image.png)
 - `ItemExample.qml` - 基础项布局
+![alt text](image-3.png)
 - `MouseAreaExample.qml` - 鼠标交互
+![alt text](image-4.png)
 - `LoaderExample.qml` - 动态组件加载
+![alt text](image-5.png)
