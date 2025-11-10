@@ -57,8 +57,19 @@ Grid {
 
 ## 示例文件
 - `AnchorExample.qml` - 锚点布局示例
+![alt text](image.png)
+
 - `RowExample.qml` - 水平布局
+![alt text](image-1.png)
+
 - `ColumnExample.qml` - 垂直布局
+![alt text](image-2.png)
+
 - `GridExample.qml` - 网格布局
+![alt text](image-3.png) 
+
 - `FlowExample.qml` - 流式布局
+![alt text](image-4.png) 
+
 - `LayoutExample.qml` - Layout布局系统
+![alt text](image-5.png) 

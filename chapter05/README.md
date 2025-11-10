@@ -71,7 +71,16 @@ Rectangle {
 
 ## 示例文件
 - `MouseEventExample.qml` - 鼠标事件处理
+![alt text](image.png)
+
 - `KeyboardExample.qml` - 键盘输入处理
+![alt text](image-1.png)
+
 - `TextInputExample.qml` - 文本输入控件
+![alt text](image-2.png)
+
 - `TextEditExample.qml` - 多行文本编辑
+![alt text](image-3.png)
+
 - `DragDropExample.qml` - 拖拽操作
+![alt text](image-4.png)

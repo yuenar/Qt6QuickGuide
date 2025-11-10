@@ -52,12 +52,25 @@
 
 ## 示例文件
 - `ListViewExample.qml` - 列表视图示例。
+![alt text](image.png)
+
 - `GridViewExample.qml` - 网格视图示例。
+![alt text](image-1.png)
+
 - `TableViewExample.qml` - 表格视图示例，展示带分页功能的项目管理表格。
+![alt text](image-2.png) 
+
 - `ProjectTableModel.h/.cpp` - C++表格模型实现，继承自QAbstractTableModel。
+
 - `PathViewExample.qml` - 路径视图示例。
+![alt text](image-3.png)
+
 - `RepeaterExample.qml` - 重复器示例。
+![alt text](image-4.png)
+
 - `ModelExample.qml` - 数据模型示例。
+![alt text](image-5.png)
+
 
 ## TableView 实现详解
 

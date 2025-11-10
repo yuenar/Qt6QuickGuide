@@ -35,7 +35,7 @@ QtQuick6Guide/
 
 ![alt text](image.png)
 
- - 左侧是章节导航，右侧是章节内容概要，详细教程参考《Qt6Quick完整编程指南.pdf》
+ - 左侧是章节导航，右侧是章节内容概要展示各章节专门的README含截图，详细教程参考《Qt6Quick完整编程指南.pdf》。
 
 ## 核心特性
 
