@@ -380,9 +380,6 @@ ApplicationWindow {
                                     
                                     // 显示章节README内容
                                     var readmePath = model.path + "/README.md"
-                                    if (model.path === "chapter07") {
-                                        readmePath = model.path + "/ReadMe.md"  // chapter07使用ReadMe.md
-                                    }
                                     markdownViewer.loadMarkdown(readmePath)
                                     markdownViewer.visible = true
                                     
