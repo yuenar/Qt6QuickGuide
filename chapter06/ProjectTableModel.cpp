@@ -30,7 +30,7 @@ int ProjectTableModel::rowCount(const QModelIndex &parent) const
 int ProjectTableModel::columnCount(const QModelIndex &parent) const
 {
     Q_UNUSED(parent)
-    return 6; // ID, 名称, 状态, 进度, 负责人, 截止日期
+    return 7; // ID, 名称, 状态, 进度, 负责人, 截止日期, 操作
 }
 
 QVariant ProjectTableModel::data(const QModelIndex &index, int role) const
@@ -93,6 +93,7 @@ QVariant ProjectTableModel::headerData(int section, Qt::Orientation orientation,
         case 3: return "进度";
         case 4: return "负责人";
         case 5: return "截止日期";
+        case 6: return "操作";
         default: return QVariant();
         }
     }
