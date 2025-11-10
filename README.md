@@ -84,7 +84,7 @@ cmake ..
 cmake --build .
 
 # 运行示例
-./Qt6QuickGuide
+./QtQuickGuideMain
 ```
 
 ### 学习建议
