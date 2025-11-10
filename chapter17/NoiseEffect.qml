@@ -84,7 +84,7 @@ Item {
                     // 时间动画：驱动噪声的动态变化
                     NumberAnimation on time {
                         running: animationCheckBox.checked
-                    ps: Animation.Infinite
+                        loops: Animation.Infinite
                         from: 0
                         to: 10
                         duration: 5000
