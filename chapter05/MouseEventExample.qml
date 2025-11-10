@@ -230,7 +230,9 @@ Window {
                                                     mouse.y) + ")"
                                     } else if (mouse.button === Qt.RightButton) {
                                         parent.lastButton = "右键"
-                                        parent.buttonInfo = "右键菜单位置"
+                                        parent.buttonInfo = "右键菜单位置 (" + Math.round(
+                                                    mouse.x) + ", " + Math.round(
+                                                    mouse.y) + ")"
                                     } else if (mouse.button === Qt.MiddleButton) {
                                         parent.lastButton = "中键"
                                         parent.buttonInfo = "滚轮点击"
