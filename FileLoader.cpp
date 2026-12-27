@@ -39,18 +39,19 @@ QString FileLoader::loadFile(const QString &filePath)
     return QString("无法加载文件: %1\n\n请确保文件已正确添加到qrc资源中。\n尝试的路径:\n- %2\n- %3\n- %4").arg(filePath, qrcPath, absolutePath, filePath);
 }
 
+// 读取指定路径的文件内容，以UTF-8编码返回QString
 QString FileLoader::readFileContent(const QString &path)
 {
-    QFile file(path);
-    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) {
-        qDebug() << "无法打开文件:" << path << "错误:" << file.errorString();
-        return QString();
+    QFile file(path); // 创建QFile对象并关联文件路径
+    if (!file.open(QIODevice::ReadOnly | QIODevice::Text)) { // 尝试以只读文本模式打开文件
+        qDebug() << "无法打开文件:" << path << "错误:" << file.errorString(); // 输出调试信息及错误原因
+        return QString(); // 打开失败返回空字符串
     }
     
-    QTextStream in(&file);
-    in.setEncoding(QStringConverter::Utf8);
-    QString content = in.readAll();
-    file.close();
+    QTextStream in(&file); // 创建文本流对象用于读取内容
+    in.setEncoding(QStringConverter::Utf8); // 设置字符编码为UTF-8
+    QString content = in.readAll(); // 一次性读取文件全部内容
+    file.close(); // 关闭文件释放资源
     
-    return content;
+    return content; // 返回读取到的文件内容
 }
