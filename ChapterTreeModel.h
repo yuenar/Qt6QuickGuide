@@ -25,10 +25,10 @@ struct ChapterNode {
     }
 };
 
+/// @brief 章节树模型，用于在 QML 中以树形结构展示项目目录与可执行文件。
 class ChapterTreeModel : public QAbstractItemModel
 {
     Q_OBJECT
-   // QML_ELEMENT
 public:
     enum Roles {
         NameRole = Qt::UserRole + 1,
